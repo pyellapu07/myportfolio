@@ -1,0 +1,247 @@
+"use client";
+
+import Image from "next/image";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useAccent } from "./CaseShell";
+
+const EASE = [0.16, 0.84, 0.24, 1] as const;
+
+/** A section anchor for the sidebar contents. */
+export function Section({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-4 space-y-2">
+      {children}
+    </section>
+  );
+}
+
+/**
+ * A rounded tile that opens from its lower edge as it enters, while what's
+ * inside settles from a slight zoom. Everything visual sits in one of these.
+ */
+export function Tile({
+  children,
+  bg = "#1a1a1c",
+  className = "",
+  aspect,
+  style,
+  parallax = false,
+  fill = false,
+}: {
+  children: ReactNode;
+  bg?: string;
+  className?: string;
+  aspect?: string;
+  style?: CSSProperties;
+  parallax?: boolean;
+  /** Children are laid out absolutely over a box sized by className. */
+  fill?: boolean;
+}) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
+  return (
+    <motion.div
+      ref={ref}
+      className={`relative overflow-hidden rounded-[12px] ${className}`}
+      style={{ background: bg, aspectRatio: aspect, ...style }}
+      initial={reduce ? false : { clipPath: "inset(14% 0% 0% 0% round 12px)", opacity: 0.2 }}
+      whileInView={{ clipPath: "inset(0% 0% 0% 0% round 12px)", opacity: 1 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 1.1, ease: EASE }}
+    >
+      <motion.div
+        className={aspect || fill ? "absolute inset-0" : "relative h-full"}
+        initial={reduce ? false : { scale: aspect || fill ? 1.06 : 1.02 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 1.4, ease: EASE }}
+        style={parallax && !reduce ? { y } : undefined}
+      >
+        {children}
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/** A picture or screen recording inside a tile. */
+export function Media({
+  src,
+  alt,
+  bg,
+  aspect = "16/10",
+  fit = "cover",
+  pad = 0,
+  chip,
+  className = "",
+  frame = false,
+}: {
+  src: string;
+  alt: string;
+  bg?: string;
+  aspect?: string;
+  fit?: "cover" | "contain";
+  pad?: number;
+  chip?: string;
+  className?: string;
+  frame?: boolean;
+}) {
+  const isVideo = /\.(mp4|webm)$/.test(src);
+  return (
+    <Tile bg={bg} aspect={aspect} className={className}>
+      <div className="absolute inset-0" style={{ padding: pad ? `clamp(10px, 3.4vw, ${pad}px)` : 0 }}>
+        <div className={`relative h-full w-full ${frame ? "overflow-hidden rounded-[8px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.55)]" : ""}`}>
+          {isVideo ? (
+            <PausableVideo src={src} fit={fit} />
+          ) : (
+            <Image src={src} alt={alt} fill unoptimized={src.endsWith(".gif")} sizes="(min-width:1024px) 70vw, 100vw" className={fit === "cover" ? "object-cover" : "object-contain"} />
+          )}
+        </div>
+      </div>
+      {chip && <Chip>{chip}</Chip>}
+    </Tile>
+  );
+}
+
+function PausableVideo({ src, fit }: { src: string; fit: "cover" | "contain" }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(true);
+  return (
+    <>
+      <video ref={ref} src={src} autoPlay muted loop playsInline className={`h-full w-full ${fit === "cover" ? "object-cover" : "object-contain"}`} />
+      <button
+        aria-label={playing ? "Pause" : "Play"}
+        onClick={() => {
+          const v = ref.current;
+          if (!v) return;
+          if (v.paused) v.play(); else v.pause();
+          setPlaying(!v.paused);
+        }}
+        className="absolute bottom-4 right-4 grid h-8 w-8 place-items-center rounded-full border border-white/40 text-white/80 backdrop-blur transition hover:bg-white/10"
+      >
+        {playing ? (
+          <svg width="10" height="10" viewBox="0 0 10 10"><rect x="2" y="1.5" width="2" height="7" fill="currentColor" /><rect x="6" y="1.5" width="2" height="7" fill="currentColor" /></svg>
+        ) : (
+          <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2.5 1.5 8.5 5l-6 3.5z" fill="currentColor" /></svg>
+        )}
+      </button>
+    </>
+  );
+}
+
+/** A small label pinned to a tile, a coloured square beside the words. */
+export function Chip({ children, tone = "light", className = "absolute bottom-4 left-4" }: { children: ReactNode; tone?: "light" | "dark"; className?: string }) {
+  const accent = useAccent();
+  return (
+    <span className={`z-10 inline-flex items-stretch overflow-hidden rounded-[5px] text-[13px] font-medium ${tone === "light" ? "bg-white text-black" : "bg-black/70 text-white"} ${className}`}>
+      <span className="grid w-6 place-items-center" style={{ background: accent }}>
+        <span className="h-1.5 w-1.5 rounded-full bg-white" />
+      </span>
+      <span className="px-2 py-1">{children}</span>
+    </span>
+  );
+}
+
+/** Heading on the left, the story on the right, a hairline above. */
+export function TextRow({ title, children, kicker }: { title: ReactNode; children: ReactNode; kicker?: string }) {
+  const reduce = useReducedMotion();
+  return (
+    <div className="grid gap-6 border-t border-white/10 px-2 pb-16 pt-6 md:grid-cols-2 md:gap-10 md:px-6 md:pb-24">
+      <div>
+        {kicker && <p className="mb-2 text-[14px] font-medium text-white/45">{kicker}</p>}
+        <motion.h2
+          className="max-w-[16ch] text-[30px] font-semibold leading-[1.08] tracking-tight md:text-[38px]"
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.9, ease: EASE }}
+        >
+          {title}
+        </motion.h2>
+      </div>
+      <motion.div
+        className="max-w-[58ch] space-y-5 text-[17px] leading-[1.6] text-white/70 [&_strong]:font-semibold [&_strong]:text-white"
+        initial={reduce ? false : { opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.9, ease: EASE, delay: 0.08 }}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+export function Grid({ cols = 2, children }: { cols?: 2 | 3; children: ReactNode }) {
+  return <div className={`grid gap-2 ${cols === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>{children}</div>;
+}
+
+/** An oversized number that counts its own weight. */
+export function Stat({ value, label, bg, ink = "#fff" }: { value: string; label: string; bg?: string; ink?: string }) {
+  const accent = useAccent();
+  return (
+    <Tile bg={bg ?? accent} aspect="4/3">
+      <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-8" style={{ color: ink }}>
+        <span className="text-[15px] font-medium opacity-80">{label}</span>
+        <span className="text-[clamp(64px,9vw,148px)] font-semibold leading-[0.85] tracking-[-0.04em]">{value}</span>
+      </div>
+    </Tile>
+  );
+}
+
+/** Words set big on a colour field, for the one sentence a section is about. */
+export function Statement({ children, bg, ink = "#fff", note }: { children: ReactNode; bg?: string; ink?: string; note?: string }) {
+  const accent = useAccent();
+  const reduce = useReducedMotion();
+  return (
+    <Tile bg={bg ?? accent}>
+      <div className="relative flex min-h-[60vh] flex-col justify-end p-6 md:p-12" style={{ color: ink }}>
+        {note && <p className="absolute left-6 top-6 max-w-[34ch] text-[15px] font-medium opacity-75 md:left-12 md:top-12">{note}</p>}
+        <motion.p
+          className="max-w-[18ch] text-[clamp(40px,6.2vw,104px)] font-semibold leading-[0.95] tracking-[-0.035em]"
+          initial={reduce ? false : { y: 40, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 1.1, ease: EASE, delay: 0.15 }}
+        >
+          {children}
+        </motion.p>
+      </div>
+    </Tile>
+  );
+}
+
+/** A labelled list on a dark tile: findings, principles, lessons. */
+export function ListTile({ title, items, bg = "#1a1a1c" }: { title: string; items: { head: string; body: string }[]; bg?: string }) {
+  const accent = useAccent();
+  return (
+    <Tile bg={bg} className="h-full">
+      <div className="relative p-6 md:p-8">
+        <Chip className="relative">{title}</Chip>
+        <ul className="mt-6 space-y-5">
+          {items.map((it) => (
+            <li key={it.head} className="border-t border-white/10 pt-4">
+              <p className="text-[18px] font-semibold leading-snug">
+                <span className="mr-2 inline-block h-2 w-2 -translate-y-0.5 rounded-full" style={{ background: accent }} />
+                {it.head}
+              </p>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-white/60">{it.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Tile>
+  );
+}
+
+/** A marker that says the tile below can be played with. */
+export function TryIt({ children = "Try it" }: { children?: ReactNode }) {
+  return (
+    <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur">
+      {children}
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 2.5 9 6 3 9.5z" fill="currentColor" /></svg>
+    </span>
+  );
+}
