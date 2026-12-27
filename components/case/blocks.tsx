@@ -245,3 +245,23 @@ export function TryIt({ children = "Try it" }: { children?: ReactNode }) {
     </span>
   );
 }
+
+/** A picture that opens another page: the image eases in on hover, an arrow slides. */
+export function LinkTile({ href, src, title, body, bg = "#1a1a1c" }: { href: string; src: string; title: string; body: string; bg?: string }) {
+  return (
+    <Tile bg={bg} className="group h-full">
+      <a href={href} className="relative flex h-full flex-col">
+        <div className="relative aspect-[16/10] overflow-hidden">
+          <Image src={src} alt="" fill sizes="(min-width:1024px) 35vw, 100vw" className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]" />
+        </div>
+        <div className="flex flex-1 flex-col p-5 md:p-6">
+          <p className="flex items-start justify-between gap-4 text-[19px] font-semibold leading-snug tracking-tight">
+            {title}
+            <span className="mt-0.5 transition duration-500 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+          </p>
+          <p className="mt-2 text-[15px] leading-relaxed text-white/60">{body}</p>
+        </div>
+      </a>
+    </Tile>
+  );
+}
