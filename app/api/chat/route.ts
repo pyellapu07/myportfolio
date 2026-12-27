@@ -34,6 +34,7 @@ LEAD WORK:
 4. Hack4Impact recruitment portal, UMD (2024 to 2025). Sole product designer. Turned a 33-page process into a 4-step flow, **80%** less navigation time, **750+** applicants a semester.
 5. MarketCrunch AI, San Francisco (2025). Sole designer at an AI investing startup, from UX audit to shipped React, as monthly active users grew about **16x**. UX audit of 20+ screens, **15%** fewer reporting errors.
 6. Terps Esports, UMD (2024 to 2025). Creative direction: brand, motion and event design.
+7. XylemRadio, Xylem Lab, UMD, for a National Geographic grant with Dr. Catherine Nakalembe (Dec 2026). Product design and front end. A climate alert board for radio presenters in Karamoja, Uganda: 15 standing readings written as on-air messages, sent to presenters over WhatsApp, with machine translation into Karamojong corrected by 34 workshop-agreed climate terms. A working prototype, not yet used on air. Case study at /work/xylemradio.
 
 EARLIER:
 - Technical UX Analyst, Computacenter UK, Bengaluru (2023 to 2024): diagnostic dashboards that cut MTTR by **40%**.

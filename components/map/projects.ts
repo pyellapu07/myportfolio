@@ -22,6 +22,7 @@ export type Project = {
 // Index-grid details for the top-level projects.
 const INDEX: Record<string, { cover: string; blurb: string }> = {
   xylem: { cover: "/xylem-autopilot/01-nairobi-live-demo.webp", blurb: "A 3-day satellite workflow turned into 30-minute food-security bulletins for analysts in 9 countries." },
+  xylemradio: { cover: "/xylemradio/board.webp", blurb: "A climate alert board for radio presenters in Karamoja, built for a National Geographic grant." },
   tgi: { cover: "/tgi/01-hero-full-platform.webp", blurb: "Crop intelligence for conflict-affected regions, built across ASU, UMD and WashU." },
   "jeevy-os": { cover: "/jeevy/cpm-overview-workstreams.webp", blurb: "An operating system for aerospace fabrication: scheduling, materials, CAD and the shop floor." },
   hack4impact: { cover: "/hack4impactpreview.gif", blurb: "A recruitment portal for 750+ applicants a semester, as sole product designer." },
@@ -36,6 +37,7 @@ const UMD = { place: "College Park, MD", lon: -76.9, lat: 39.0 };
 
 export const PROJECTS: Project[] = [
   { id: "xylem", title: "Xylem AutoPilot", role: "Product & pipeline design", href: "/work/xylem-institute", thumb: "/thumbs/xylem-poster.webp", video: "/thumbs/xylem.mp4", place: "Nairobi, Kenya", lon: 36.8, lat: -1.3 },
+  { id: "xylemradio", title: "XylemRadio", role: "Product design, climate alerts", href: "/work/xylemradio", thumb: "/thumbs/xylemradio.webp", place: "Karamoja, Uganda", lon: 34.2, lat: 2.9 },
   { id: "tgi", title: "TGI Crop Intelligence", role: "Product design, conflict-zone cropland", href: "/work/tgi", thumb: "/thumbs/tgi-poster.webp", video: "/thumbs/tgi.mp4", place: "Sudan & Syria", lon: 30.2, lat: 15.5 },
   { id: "jeevy-os", title: "Jeevy OS", role: "Aerospace fabrication OS", href: "/work/jeevy-os", thumb: "/thumbs/jeevy-os-poster.webp", video: "/thumbs/jeevy-os.mp4", ...JEEVY },
   { id: "jeevy-tasking", title: "Tasking & CPM engine", role: "Jeevy OS", href: "/work/jeevy-os/tasking-cpm-engine", thumb: "/thumbs/jeevy-tasking.webp", ...JEEVY, parent: "jeevy-os" },

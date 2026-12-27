@@ -29,6 +29,7 @@ const ALIASES: [string, RegExp][] = [
   ["jeevy-blueprint", /\b(blueprint|cad)\b/i],
   ["jeevy-design-system", /\bindustrial design system\b/i],
   ["jeevy-os", /\bjeevy\b/i],
+  ["xylemradio", /\b(xylem ?radio|karamoja|national geographic|nat ?geo)\b/i],
   ["xylem", /\b(xylem|autopilot|agra)\b/i],
   ["tgi", /\b(tgi|crop intelligence|cropland)\b/i],
   ["hack4impact", /\bhack\s?4\s?impact\b/i],

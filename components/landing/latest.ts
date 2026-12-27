@@ -22,6 +22,16 @@ export type LatestItem = {
 
 export const LATEST: LatestItem[] = [
   {
+    id: "xylemradio",
+    kind: "Project",
+    title: "XylemRadio: climate alerts for radio presenters in Karamoja, Uganda",
+    source: "Xylem Lab · National Geographic",
+    date: "2026-12",
+    when: "Dec 2026",
+    href: "/work/xylemradio",
+    image: "/thumbs/xylemradio.webp",
+  },
+  {
     id: "memory-device",
     kind: "Article",
     title: "I Was Tired of Explaining My Life to AI. So I Built a Little Device That Remembers Everything.",
