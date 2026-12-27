@@ -200,7 +200,8 @@ export function Statement({ children, bg, ink = "#fff", note }: { children: Reac
       <div className="relative flex min-h-[60vh] flex-col justify-end p-6 md:p-12" style={{ color: ink }}>
         {note && <p className="absolute left-6 top-6 max-w-[34ch] text-[15px] font-medium opacity-75 md:left-12 md:top-12">{note}</p>}
         <motion.p
-          className="max-w-[18ch] text-[clamp(40px,6.2vw,104px)] font-semibold leading-[0.95] tracking-[-0.035em]"
+          className={`font-semibold ${typeof children === "string" && children.length > 70 ? "max-w-[24ch] text-[clamp(32px,4.2vw,72px)]" : "max-w-[18ch] text-[clamp(40px,6.2vw,104px)]"}`}
+          style={{ lineHeight: 0.98, letterSpacing: "-0.035em" }}
           initial={reduce ? false : { y: 40, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true, amount: 0.4 }}
@@ -247,12 +248,13 @@ export function TryIt({ children = "Try it" }: { children?: ReactNode }) {
 }
 
 /** A picture that opens another page: the image eases in on hover, an arrow slides. */
-export function LinkTile({ href, src, title, body, bg = "#1a1a1c" }: { href: string; src: string; title: string; body: string; bg?: string }) {
+export function LinkTile({ href, src, title, body, bg = "#1a1a1c", tag }: { href: string; src: string; title: string; body: string; bg?: string; tag?: string }) {
   return (
     <Tile bg={bg} className="group h-full">
       <a href={href} className="relative flex h-full flex-col">
         <div className="relative aspect-[16/10] overflow-hidden">
-          <Image src={src} alt="" fill sizes="(min-width:1024px) 35vw, 100vw" className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]" />
+          <Image src={src} alt="" fill sizes="(min-width:1024px) 35vw, 100vw" className="object-cover object-left-top transition duration-700 ease-out group-hover:scale-[1.04]" />
+          {tag && <Chip className="absolute left-3 top-3">{tag}</Chip>}
         </div>
         <div className="flex flex-1 flex-col p-5 md:p-6">
           <p className="flex items-start justify-between gap-4 text-[19px] font-semibold leading-snug tracking-tight">

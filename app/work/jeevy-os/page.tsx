@@ -26,8 +26,18 @@ const sections = [
   { id: "loop", label: "Closed loop" },
   { id: "system", label: "Design system" },
   { id: "governance", label: "Governance" },
-  { id: "engines", label: "Six engines" },
+  { id: "engines", label: "Deep dives" },
   { id: "outcome", label: "Outcome" },
+];
+
+const LATER = [
+  { href: "/work/jeevy-os/inventory-revamp", src: "/jeevy/inventory-revamp/where-materials-get-lost.webp", title: "Inventory", body: "I redesigned and built everything that happens after a fabrication shop buys something, from knowing a box is coming to handing parts out to a job, and shipped it in a month.", status: "Live" },
+  { href: "/work/jeevy-os/shop-ranking", src: "/jeevy/shop-ranking/ranked-shop-picker.webp", title: "Shop Ranking", body: "I replaced picking the shops you remember with a picker, a dashboard and one shops list that show their working.", status: "In review" },
+  { href: "/work/jeevy-os/telemetry", src: "/thumbs/jeevy-os.webp", title: "UX Telemetry", body: "I gave the product team its first real look at how people use the portal, without letting export-controlled data leave it.", status: "Live" },
+  { href: "/work/jeevy-os/partner-network", src: "/jeevy/partner-network/new-packet-hub.webp", title: "Partner Network", body: "I redesigned how we split jobs into packets and send them to partner shops, from AND/OR shop search to PM sign-off on every offer.", status: "In staging" },
+  { href: "/work/jeevy-os/my-workspace", src: "/jeevy/my-workspace/workspace-dark-overview.webp", title: "My Workspace", body: "I built a personal landing page for shop leads that routes blockers, mentions and due deliveries to the one person who needs them.", status: "Live" },
+  { href: "/work/jeevy-os/bom-trees-tasking", src: "/jeevy/bom-trees-tasking/fire-tower-planning-canvas.webp", title: "BOM Trees & Work Orders", body: "I designed how a fabrication shop plans what it builds as a tree of work orders while the floor keeps working in work streams, with one gate to the kiosk.", status: "Built, not shipped" },
+  { href: "/work/jeevy-os/command-center", src: "/jeevy/command-center/legacy-project-page.webp", title: "Command Center", body: "I turned a static form of project fields into a three tab command center with a live gross profit statement, after building it five times and deleting most of it.", status: "Live" },
 ];
 
 const ENGINES = [
@@ -145,6 +155,16 @@ export default function JeevyCase() {
         <Grid cols={3}>
           {ENGINES.map((e) => (
             <LinkTile key={e.href} {...e} />
+          ))}
+        </Grid>
+        <TextRow title="What I&rsquo;ve built since">
+          <p>
+            The platform kept growing after the first six engines: an inventory counter, a partner network for outsourcing work, telemetry so we decide from evidence, and a personal workspace for everyone on the floor. Newest first, and each one says plainly whether it is <strong>live, in review or not shipped</strong>.
+          </p>
+        </TextRow>
+        <Grid cols={3}>
+          {LATER.map((e) => (
+            <LinkTile key={e.href} href={e.href} src={e.src} title={e.title} body={e.body} tag={e.status} />
           ))}
         </Grid>
       </Section>

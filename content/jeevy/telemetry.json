@@ -1,0 +1,122 @@
+{
+ "slug": "telemetry",
+ "title": "UX Telemetry",
+ "subtitle": "Seeing without exporting",
+ "year": "2026",
+ "blurb": "I gave the product team its first real look at how people use the portal, without letting export-controlled data leave it.",
+ "facts": [
+  {
+   "label": "Role",
+   "value": "Instrumentation and research"
+  },
+  {
+   "label": "Shipped",
+   "value": "PRs #695 to #705"
+  },
+  {
+   "label": "Tools",
+   "value": "PostHog, surveys"
+  },
+  {
+   "label": "Status",
+   "value": "Live"
+  }
+ ],
+ "stats": [
+  {
+   "value": "107 / 129",
+   "label": "Shop profile sessions that bounced to Shops and back"
+  },
+  {
+   "value": "29",
+   "label": "Dead clicks on the Outsourcing tab in the first 30 days"
+  },
+  {
+   "value": "3 PRs",
+   "label": "Merged in three days"
+  }
+ ],
+ "sections": [
+  {
+   "id": "problem",
+   "label": "Problem",
+   "title": "Design decisions were made from calls and memory",
+   "paragraphs": [
+    "Nobody could say how many people used a screen, where they got stuck, or whether a fix changed anything. On a call in early November the gap was put plainly: <strong>we could not see the impact of the bugs we fixed</strong>.",
+    "The hard constraint was export control. Jobs in the portal carry ITAR data, and nothing from those screens can leave the portal in a session recording or an analytics event."
+   ]
+  },
+  {
+   "id": "safe-by-default",
+   "label": "Safety",
+   "title": "Safe by default, not safe by discipline",
+   "paragraphs": [
+    "I built the PostHog integration so that doing the right thing was the only path. In PR #695, <strong>one typed helper sends every event</strong>, so event names and properties cannot drift between screens and nobody can accidentally attach a raw field.",
+    "Session replay masks every input, and on export-controlled screens it masks the rendered text too. Autocapture runs on an allowlist instead of capturing everything. Funnel tracking, heatmaps and dead-click detection went onto every screen on top of that base."
+   ],
+   "list": {
+    "title": "Guardrails",
+    "items": [
+     {
+      "head": "Typed event helper",
+      "body": "One entry point for every event, so the schema stays consistent."
+     },
+     {
+      "head": "Masked replay",
+      "body": "All inputs masked everywhere; text masked on ITAR screens."
+     },
+     {
+      "head": "Allowlisted autocapture",
+      "body": "Only approved elements are captured automatically."
+     }
+    ]
+   }
+  },
+  {
+   "id": "outcomes",
+   "label": "Outcomes",
+   "title": "Track whether the work happened, not just the click",
+   "paragraphs": [
+    "A click says someone pressed a button. An outcome says whether the thing worked: a PO raised, a delivery received, a QC passed or failed, a search that ended in a pick or a dismissal.",
+    "PR #696 added <strong>outcome events across the core flows</strong>: global search, Raise PO, File Manager, receiving and QC, the shop-floor kiosk, materials entry, the planner, the dashboard, PM review and messages. With those in place a funnel can show where work actually stops, not just where attention goes."
+   ]
+  },
+  {
+   "id": "surveys",
+   "label": "Surveys",
+   "title": "Numbers say where, people say why",
+   "paragraphs": [
+    "PR #705 let PostHog show short surveys inside the portal. The first one asked estimators how they pick shops for outsourcing, which went on to shape the shop ranking work.",
+    "Because people type freely into survey answers, the free-text fields <strong>warn people not to enter customer names, pricing or part numbers</strong>. The same export-control thinking applied to what users tell us, not only what we capture."
+   ]
+  },
+  {
+   "id": "what-changed",
+   "label": "Impact",
+   "title": "The first two decisions made from evidence",
+   "paragraphs": [
+    "PostHog showed <strong>107 of 129 sessions on Shop profiles bouncing to Shops and back</strong>. People were already using two admin tabs as one screen, so we merged them into one list (PR #731).",
+    "The estimator survey decided what the shop picker shows (equipment, certifications, response speed, quality, then price), the default number of shops per packet (five), and the top ask: say why each shop was picked. That fed directly into shop ranking and the AI split (PRs #713, #730).",
+    "In the first 30 days the numbers also pointed at the next problem: the Outsourcing tab had 475 views from 11 people and 29 dead clicks, far more than My Workspace (275 views, 84 people, 6 dead clicks) or Platform (711 views, 11 people, 10 dead clicks)."
+   ]
+  },
+  {
+   "id": "open",
+   "label": "Open",
+   "title": "What I am still careful about",
+   "paragraphs": [
+    "No errors have been recorded since late October. Either the bugs were fixed or exception capture broke, so the error view needs checking before anyone trusts it. Internal staff are not yet filtered out of the numbers, and the three PostHog dashboards from the spec are not built yet.",
+    "I also kept the honesty rule in the write-up: the case-study figures in the original telemetry spec were illustrative targets, nothing has measured them, and they are not quoted here."
+   ]
+  }
+ ],
+ "statement": "Telemetry earned its place the first time it changed a decision, not the day it was installed.",
+ "caveats": [
+  "The telemetry spec's example figures (34% drop-off, 42% faster, 91% completion) were illustrative targets, never measured; excluded from stats and copy.",
+  "Numbers come from short windows; click tracking only started around 5 Nov 2026.",
+  "Internal staff are not filtered out of the counts.",
+  "Exception capture may be broken (no errors since 23–24 Oct); three planned dashboards not built.",
+  "The Notion page has no embedded images, so no images were saved for this slug."
+ ],
+ "missing_images": []
+}

@@ -1,0 +1,161 @@
+{
+ "slug": "shop-ranking",
+ "title": "Shop Ranking",
+ "subtitle": "Every number shows its sample",
+ "year": "2026",
+ "blurb": "I replaced picking the shops you remember with a picker, a dashboard and one shops list that show their working.",
+ "facts": [
+  {
+   "label": "Role",
+   "value": "Research, design, build"
+  },
+  {
+   "label": "PRs",
+   "value": "#713, #730, #731"
+  },
+  {
+   "label": "For",
+   "value": "PMs sending RFQs"
+  },
+  {
+   "label": "Status",
+   "value": "In review"
+  }
+ ],
+ "stats": [
+  {
+   "value": "8.7%",
+   "label": "Invites that got a quote (28 of 322) in production bid history"
+  },
+  {
+   "value": "6 of 41",
+   "label": "Packets that ended in an award"
+  },
+  {
+   "value": "70+",
+   "label": "Invited shops with no pricing history"
+  }
+ ],
+ "sections": [
+  {
+   "id": "problem",
+   "label": "Problem",
+   "title": "The same few shops got every RFQ",
+   "paragraphs": [
+    "Deciding which fabrication shops receive each outsourcing packet was eating our operations lead's time. The picker listed shops with no record next to them, so whoever sent a packet relied on memory, and <strong>the same few shops got every RFQ while the rest of the network never heard from us</strong>.",
+    "What he asked for was concrete: every shop with RFQs sent, bids received and jobs awarded, sortable; views for \"never got an RFQ\", \"got one but never answered\" and \"bid but never won\"; and a click on any shop that shows every packet sent to it."
+   ]
+  },
+  {
+   "id": "evidence",
+   "label": "Evidence",
+   "title": "I checked what the data could support first",
+   "paragraphs": [
+    "Before ranking anything I asked for a read-only count of production bid history: 41 packets and 6 awards, 322 invites and 28 quotes (8.7%), only 3 rounds with three or more quotes, and 80 shops invited, more than 70 of them with no pricing history.",
+    "That settled two rules. A single combined score would be built mostly on nothing, so <strong>there is no combined score</strong>. And every ratio has to show how many data points sit behind it, because \"100% on time\" from one job means very little.",
+    "An in-product survey of four estimators plus leadership set the priorities: equipment and certifications, response speed and quality mattered to all four, price to three. Their top ask was to see <strong>why each shop was picked</strong>. Leadership added a hard rule: never send a different revision, unrelated files or sensitive information."
+   ],
+   "list": {
+    "title": "Survey said",
+    "items": [
+     {
+      "head": "Filters",
+      "body": "Equipment, certifications, response speed and quality (4 of 4), price (3 of 4)."
+     },
+     {
+      "head": "Packet size",
+      "body": "Most wanted 4 to 5 shops per packet; production dispatches had invited 3, 10 and 12."
+     },
+     {
+      "head": "Visibility",
+      "body": "Why each shop was picked, response and win rates, and how much of our work a shop already holds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "picker",
+   "label": "Picker",
+   "title": "Filter first, then rank one metric at a time",
+   "paragraphs": [
+    "Capabilities, certifications, equipment, build type and status are pass or fail. Shops marked Do not use are excluded; Probation shops are allowed with a badge. Among the shops that pass, you sort by one metric: response, win rate, price gap, turnaround, lead time or on time.",
+    "Every number carries its sample. Response reads \"8 / 1 / 0 of 9\" (answered, no-bid, ignored, out of invites), win rate reads \"4 of 6\", price reads \"+11% (7)\", the gap to the awarded quote across seven quotes. <strong>A tone colour only appears with three or more data points.</strong>",
+    "Rotation is part of the list, not an afterthought. The top of the picker is <strong>Rotation picks</strong>: shops with no invite in 30 days, or that quoted and never won, so new and quiet shops get a turn by default. A packet can now also start from the Outsourcing page, not only from inside a project."
+   ],
+   "images": [
+    {
+     "file": "/jeevy/shop-ranking/ranked-shop-picker.webp",
+     "alt": "New outsourcing packet with Rotation picks above a ranked list of shops, each figure showing its count",
+     "chip": "Ranked shop picker",
+     "aspect": "1485/812"
+    },
+    {
+     "file": "/jeevy/shop-ranking/packet-from-outsourcing.webp",
+     "alt": "Which project dialog opened from the Packet button on the Outsourcing page",
+     "chip": "Start from Outsourcing",
+     "aspect": "1485/812"
+    }
+   ]
+  },
+  {
+   "id": "dashboard",
+   "label": "Dashboard",
+   "title": "A Shops view built from the operations lead's ask",
+   "paragraphs": [
+    "The Shops view on Outsourcing turns his table into one-click presets: All shops, Never got an RFQ, Never replied, Due for rotation, Bid never won. Four tiles sit above it (RFQs sent, Bids received, Awards and Shops in play), each with a weekly trend and a range switch from 30 days to 12 months.",
+    "Clicking any shop name, anywhere in the product, opens <strong>one shared slide-over</strong>: address and distance, NDA, network status, capabilities, equipment, certifications, a map, then its record and every RFQ and bid. A new network status (Active, Probation, Do not use) is set right there, backed by a new migration."
+   ],
+   "images": [
+    {
+     "file": "/jeevy/shop-ranking/shop-dashboard.webp",
+     "alt": "Outsourcing Shops view with four trend tiles, preset filters and a table of each shop's record",
+     "chip": "Shops dashboard",
+     "aspect": "1485/812"
+    },
+    {
+     "file": "/jeevy/shop-ranking/shop-slide-over.webp",
+     "alt": "Shop slide-over showing status, capabilities, equipment, certifications and a map",
+     "chip": "Shop slide-over",
+     "aspect": "1485/812"
+    }
+   ]
+  },
+  {
+   "id": "one-list",
+   "label": "One list",
+   "title": "Three admin tabs merged into one shops list",
+   "paragraphs": [
+    "On the Platform side, three tabs described the same shops: Shops (accounts, with Configure), Shop profiles (searchable capabilities) and Network applications (shops that applied to join). To answer \"which shops can do laser cutting, and which are set up?\" you searched in one tab and acted in another.",
+    "PostHog showed <strong>107 of the 129 sessions that opened Shop profiles also went back and forth to Shops, 257 hops in all</strong>. People were already using them as one screen, so PR #731 merged them. Before building I listed every control on all three tabs, including ones hidden behind row expands or role checks, so nothing would be lost.",
+    "Every row is now a shop, a self-listed shop, a prospect or an applicant, with a State filter and live counts; the capability filters, including All (AND) and Any (OR), came across unchanged. Configure became a tabbed drawer instead of a row that expands, the old forms moved onto the design system, and old routes redirect to the new list."
+   ],
+   "images": [
+    {
+     "file": "/jeevy/shop-ranking/platform-shops-list.webp",
+     "alt": "Platform Shops list with State column, search, All/Any match switch and capability filters",
+     "chip": "One shops list",
+     "aspect": "1485/812"
+    }
+   ]
+  },
+  {
+   "id": "ai-split",
+   "label": "AI split",
+   "title": "AI split: built and tested, not shipped",
+   "paragraphs": [
+    "The real time sink is splitting a job into packets and choosing who gets each one. I built an AI split that reads a job's work streams, works out what each needs, groups streams the same shops can do, and gives each packet a ranked bidder list where <strong>every suggested bidder says why it was picked</strong>.",
+    "Tested on one real project with 8 streams and 11 shops, it reached recall 0.90 and precision 1.00 on what each stream needs. After synonym matching and a stricter prompt, the needs were stable across runs on 7 of 8 streams, up from 4 of 8. An early \"heavy share\" slider did nothing above 30%, so I removed it and replaced it with <strong>shops to invite per packet</strong>, default 5, from the survey.",
+    "It is held on its own branch until the network status work merges, because excluding Do not use shops depends on it. The honest limit is profile data: a match can only be as good as what a shop has listed, and several profiles are thin."
+   ]
+  }
+ ],
+ "statement": "With 28 quotes across 322 invites, the honest design was to show the sample behind every number, not hide it in a score.",
+ "caveats": [
+  "AI split is built but not shipped; held on a separate branch. Its recall/precision figures come from one test project (8 streams, 11 shops).",
+  "PRs #713, #730 and #731 were open and stacked (waiting on merge) at the time of the Notion write-up; not yet live.",
+  "Screenshots are from local dev data, not production; shop names in them are dev records.",
+  "Production bid-history numbers are a read-only audit; outcome metrics (shops reached, rotation share, time to pick) are proposed, not measured.",
+  "Two Notion screenshots (Configure drawer details and modules) were left out because they show partial contact emails and phone numbers; New shop screenshot not downloaded."
+ ],
+ "missing_images": []
+}
