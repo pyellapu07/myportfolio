@@ -69,9 +69,12 @@ export default function StoryPage({ story, next }: { story: Story; next?: { href
               ))}
             </TextRow>
             {imgs.length === 1 && <Media src={imgs[0].file} alt={imgs[0].alt} bg={BGS[imgN++ % 4]} aspect={wide(imgs[0].aspect) ? imgs[0].aspect : "16/9"} fit="contain" pad={32} chip={imgs[0].chip} />}
+            {imgs.length >= 3 && imgs.length % 2 === 1 && (
+              <Media src={imgs[0].file} alt={imgs[0].alt} bg={BGS[imgN++ % 4]} aspect="16/9" fit="contain" pad={32} chip={imgs[0].chip} />
+            )}
             {imgs.length >= 2 && (
               <Grid>
-                {imgs.slice(0, 4).map((im) => (
+                {(imgs.length % 2 === 1 ? imgs.slice(1, 5) : imgs.slice(0, 4)).map((im) => (
                   <Media key={im.file} src={im.file} alt={im.alt} bg={BGS[imgN++ % 4]} aspect="4/3" fit="contain" pad={24} chip={im.chip} />
                 ))}
               </Grid>

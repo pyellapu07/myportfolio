@@ -40,7 +40,7 @@ export default function XylemRadioCase() {
   return (
     <CaseShell meta={meta} sections={sections}>
       <Section id="challenge">
-        <Media src="/xylemradio/board.webp" alt="XylemRadio board: an alert rail beside a map of Karamoja's nine districts" bg={Y} aspect="16/10" fit="contain" pad={44} frame chip="The live board" />
+        <Media src="/xylemradio/walkthrough.mp4" alt="Walking through the XylemRadio board: alerts, a reading opened, the WhatsApp sheet" bg={Y} aspect="16/10" fit="contain" pad={44} frame chip="The live board, recorded" />
         <TextRow title="The forecast exists. The last mile doesn't.">
           <p>
             Karamoja already has seasonal outlooks, IPC hunger figures, government drought declarations and satellite rainfall. What it doesn&rsquo;t have is a way for that to reach a herder. Most people there hear it on <strong>FM radio</strong>, from a presenter with a five-minute segment, often in Ngakarimojong, with listeners calling in.

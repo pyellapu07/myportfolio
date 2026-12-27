@@ -119,7 +119,7 @@ function PausableVideo({ src, fit }: { src: string; fit: "cover" | "contain" }) 
           if (v.paused) v.play(); else v.pause();
           setPlaying(!v.paused);
         }}
-        className="absolute bottom-4 right-4 grid h-8 w-8 place-items-center rounded-full border border-white/40 text-white/80 backdrop-blur transition hover:bg-white/10"
+        className="absolute bottom-4 right-4 grid h-8 w-8 place-items-center rounded-full border border-white/40 bg-black/45 text-white/90 backdrop-blur transition hover:bg-white/10"
       >
         {playing ? (
           <svg width="10" height="10" viewBox="0 0 10 10"><rect x="2" y="1.5" width="2" height="7" fill="currentColor" /><rect x="6" y="1.5" width="2" height="7" fill="currentColor" /></svg>
