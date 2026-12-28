@@ -361,7 +361,7 @@ export function RetrospectiveAntiPatterns() {
       {ANTI_PATTERNS.map((a, i) => (
         <div key={a.fault} className="space-y-2 py-6 first:pt-0 last:pb-0">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-            <h3 className="text-[18px] font-semibold tracking-tight text-white">
+            <h3 className="text-[18px] font-medium tracking-tight text-white">
               {i + 1}. {a.fault}
             </h3>
             <span className="font-mono text-[12px] text-neutral-400">{a.tag}</span>

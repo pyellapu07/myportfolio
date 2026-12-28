@@ -120,14 +120,14 @@ function Panel({ open, onClose }: { open: DetailOpen; onClose: () => void }) {
       >
         <div className="flex items-start justify-between gap-8">
           <div className="min-w-0">
-            <h2 className="text-[22px] font-bold leading-tight tracking-[-0.035em] text-black sm:text-[26px]">{p.title}</h2>
+            <h2 className="text-[22px] font-normal leading-tight tracking-[-0.035em] text-black sm:text-[26px]">{p.title}</h2>
             <p className="mt-1.5 text-[13px] font-medium tracking-[-0.02em] text-black/50">
               {p.role} · {p.place}
             </p>
           </div>
           <Link
             href={p.href}
-            className="shrink-0 whitespace-nowrap bg-black px-4 py-2.5 text-[13px] font-semibold tracking-[-0.02em] text-white transition-opacity hover:opacity-80"
+            className="shrink-0 whitespace-nowrap bg-black px-4 py-2.5 text-[13px] font-medium tracking-[-0.02em] text-white transition-opacity hover:opacity-80"
           >
             View case study →
           </Link>

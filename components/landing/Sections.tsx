@@ -20,7 +20,7 @@ const EASE = [0.16, 0.84, 0.24, 1] as const;
 
 const WRAP = "mx-auto w-full max-w-[1320px] px-5 sm:px-8";
 const KICKER = "text-[14px] font-medium tracking-[-0.01em]";
-const HEADLINE = "text-[clamp(2.8rem,8.6vw,8.8rem)] font-extrabold leading-[0.9] tracking-[-0.055em]";
+const HEADLINE = "text-[clamp(2.8rem,8.6vw,8.8rem)] font-light leading-[0.9] tracking-[-0.035em]";
 
 /** A point on a figure: a solid core in a soft halo. */
 function Node({ x = 0, y = 0, color, r = 5 }: { x?: number; y?: number; color: string; r?: number }) {
@@ -61,7 +61,7 @@ function AutoTabs({
             type="button"
             onClick={() => onPick(i, true)}
             aria-pressed={on}
-            className="relative overflow-hidden rounded-full border px-4 py-2 text-[14px] font-semibold tracking-[-0.01em] transition-colors"
+            className="relative overflow-hidden rounded-full border px-4 py-2 text-[14px] font-medium tracking-[-0.01em] transition-colors"
             style={{ borderColor: on ? ink : `color-mix(in srgb, ${ink} 25%, transparent)`, color: ink, opacity: on ? 1 : 0.7 }}
           >
             {on && !reduce && (
@@ -131,7 +131,7 @@ export function Journey() {
                   style={{ opacity: on ? 1 : 0.38 }}
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <span className="text-[clamp(1.5rem,2.6vw,2.2rem)] font-bold leading-tight tracking-[-0.035em]">{r.org}</span>
+                    <span className="text-[clamp(1.5rem,2.6vw,2.2rem)] font-normal leading-tight tracking-[-0.035em]">{r.org}</span>
                     <span className="text-[15px] font-medium tabular-nums text-white/60">{r.years}</span>
                   </div>
                   <p className="mt-1 text-[15px] text-white/65">
@@ -176,7 +176,7 @@ function Loop({ step, reduce }: { step: number; reduce: boolean }) {
     [],
   );
   const fill = "rgba(54,81,230,0.09)";
-  const label = { fontSize: 17, fontWeight: 600, fontFamily: "var(--font-manrope), sans-serif", fill: INK, letterSpacing: "-0.01em" } as const;
+  const label = { fontSize: 17, fontWeight: 500, fontFamily: "var(--font-geist), sans-serif", fill: INK, letterSpacing: "-0.01em" } as const;
   return (
     <svg viewBox="-520 -210 1040 420" className="h-full w-full overflow-visible" aria-hidden="true">
       <path d={paths.left} fill={step === 0 ? fill : "transparent"} style={{ transition: "fill .6s" }} />
@@ -241,7 +241,7 @@ export function Method() {
                 exit={{ opacity: 0, y: -10, filter: "blur(6px)" }}
                 transition={{ duration: 0.45, ease: EASE }}
               >
-                <p className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-bold tracking-[-0.035em]">{m.title}</p>
+                <p className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-normal tracking-[-0.035em]">{m.title}</p>
                 <p className="mt-3 text-[17px] leading-relaxed text-black/70">{m.body}</p>
               </motion.div>
             </AnimatePresence>
@@ -306,7 +306,7 @@ export function KindWords() {
             tone="light"
           />
         </div>
-        <div className="mt-14 min-h-[3.5em] text-[clamp(2rem,5.2vw,5.2rem)] font-extrabold leading-[1] tracking-[-0.045em]">
+        <div className="mt-14 min-h-[3.5em] text-[clamp(2rem,5.2vw,5.2rem)] font-light leading-[1] tracking-[-0.045em]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.blockquote
               key={q.name}
@@ -342,7 +342,7 @@ export function KindWords() {
               {/* eslint-disable-next-line @next/next/no-img-element -- small, local */}
               <img src={q.avatar} alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover grayscale" />
               <div>
-                <p className="text-[19px] font-bold tracking-[-0.02em]">{q.name}</p>
+                <p className="text-[19px] font-normal tracking-[-0.02em]">{q.name}</p>
                 <p className="text-[15px] text-black/70">
                   {q.role}, {q.tag}
                 </p>
@@ -353,7 +353,7 @@ export function KindWords() {
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
-            className="rounded-full border border-black px-5 py-2.5 text-[15px] font-semibold transition-colors hover:bg-black hover:text-white"
+            className="rounded-full border border-black px-5 py-2.5 text-[15px] font-medium transition-colors hover:bg-black hover:text-white"
           >
             {open ? "Show less" : "Read the whole note"}
           </button>
@@ -406,9 +406,9 @@ function AgentCard() {
       >
         {near ? <AgentOrb size={360} bg={BLUE} mood={hover ? "listening" : "idle"} active={inView} /> : <span className="h-[220px] w-[220px] rounded-full bg-white/10" />}
       </button>
-      <p className="mt-2 text-[20px] font-bold tracking-[-0.02em]">Or ask my agent.</p>
+      <p className="mt-2 text-[20px] font-normal tracking-[-0.02em]">Or ask my agent.</p>
       <p className="mt-1 max-w-[300px] text-[15px] leading-snug text-white/75">It has read every case study. Ask it a question, or paste a job description to check the fit.</p>
-      <button type="button" onClick={ask} className="mt-5 rounded-full bg-white px-5 py-2.5 text-[15px] font-semibold text-[color:var(--blue)] transition-transform hover:scale-[1.03]">
+      <button type="button" onClick={ask} className="mt-5 rounded-full bg-white px-5 py-2.5 text-[15px] font-medium text-[color:var(--blue)] transition-transform hover:scale-[1.03]">
         Ask it now
       </button>
     </div>
@@ -425,7 +425,7 @@ export function Closing() {
       setTimeout(() => setCopied(false), 1800);
     } catch {}
   };
-  const btn = "rounded-full border border-white/50 px-5 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-white hover:text-[color:var(--blue)]";
+  const btn = "rounded-full border border-white/50 px-5 py-2.5 text-[15px] font-medium text-white transition-colors hover:bg-white hover:text-[color:var(--blue)]";
 
   return (
     <footer id="contact" data-header="dark" className="overflow-hidden pb-36 pt-28 text-white sm:pb-40 sm:pt-36" style={{ background: BLUE, ["--blue" as string]: BLUE }}>
@@ -446,7 +446,7 @@ export function Closing() {
             </h2>
             <a
               href={`mailto:${CONTACT.email}`}
-              className="mt-10 inline-block break-all text-[clamp(1.3rem,3.2vw,2.6rem)] font-semibold tracking-[-0.035em] underline decoration-white/40 decoration-2 underline-offset-[0.18em] hover:decoration-white"
+              className="mt-10 inline-block break-all text-[clamp(1.3rem,3.2vw,2.6rem)] font-medium tracking-[-0.035em] underline decoration-white/40 decoration-2 underline-offset-[0.18em] hover:decoration-white"
             >
               {CONTACT.email}
             </a>
@@ -465,14 +465,14 @@ export function Closing() {
         <div className="mt-20 grid gap-8 border-t border-white/25 pt-8 sm:grid-cols-3">
           <div>
             <p className={`${KICKER} text-white/65`}>My time</p>
-            <p className="mt-2 text-[24px] font-bold tabular-nums tracking-[-0.02em]">{time || " "}</p>
+            <p className="mt-2 text-[24px] font-normal tabular-nums tracking-[-0.02em]">{time || " "}</p>
           </div>
           <div className="sm:col-span-2">
             <p className={`${KICKER} text-white/65`}>Elsewhere</p>
             <ul className="mt-2 flex flex-wrap gap-x-7 gap-y-2">
               {CONTACT.links.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-[24px] font-bold tracking-[-0.02em] underline decoration-white/30 underline-offset-4 hover:decoration-white">
+                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-[24px] font-normal tracking-[-0.02em] underline decoration-white/30 underline-offset-4 hover:decoration-white">
                     {l.label} ↗
                   </a>
                 </li>
@@ -482,7 +482,7 @@ export function Closing() {
         </div>
 
         {/* Sign-off: the name across the full width. */}
-        <p aria-hidden="true" className="mt-24 select-none whitespace-nowrap text-[clamp(2.6rem,11.2vw,10.5rem)] font-extrabold leading-[0.95] tracking-[-0.06em]">
+        <p aria-hidden="true" className="mt-24 select-none whitespace-nowrap text-[clamp(2.6rem,11.2vw,10.5rem)] font-light leading-[0.95] tracking-[-0.035em]">
           Pradeep Yellapu
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/25 pt-5 text-[14px] font-medium text-white/70">

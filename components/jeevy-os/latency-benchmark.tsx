@@ -39,7 +39,7 @@ export function InspectionLatencyBenchmark() {
           <div className="text-[12px] font-normal text-neutral-400">
             Drawing retrieval and inspection latency
           </div>
-          <div className="mt-1 text-[18px] font-semibold tracking-tight text-white">
+          <div className="mt-1 text-[18px] font-medium tracking-tight text-white">
             Sub-second browser rendering versus desktop SolidWorks boot
           </div>
         </div>

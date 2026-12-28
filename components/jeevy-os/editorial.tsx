@@ -33,7 +33,7 @@ export const P = ({ children }: { children: React.ReactNode }) => (
 );
 
 export const H2 = ({ children, id }: { children: React.ReactNode; id?: string }) => (
-  <h2 id={id} className="text-[28px] font-semibold leading-tight tracking-tight text-white">
+  <h2 id={id} className="text-[28px] font-medium leading-tight tracking-tight text-white">
     {children}
   </h2>
 );
@@ -332,7 +332,7 @@ export function DotCodedMatrix({
                 />
               ))}
             </div>
-            <div className="text-[18px] font-semibold leading-snug tracking-tight text-white">
+            <div className="text-[18px] font-medium leading-snug tracking-tight text-white">
               {b.title}
             </div>
             <p className="text-[14px] font-normal leading-[22px] text-neutral-400">
@@ -489,7 +489,7 @@ export function FieldNotesWall({ notes }: { notes: FieldNote[] }) {
                 {/* Attribution stays sentence case in the body face, uppercase
                     mono read as a system label rather than a person. */}
                 <div className="mt-4 border-t border-black/10 pt-3">
-                  <p className="font-sans text-[12px] font-semibold tracking-normal text-neutral-900">
+                  <p className="font-sans text-[12px] font-medium tracking-normal text-neutral-900">
                     {n.speaker}
                   </p>
                   {n.role && (
@@ -521,7 +521,7 @@ export function WideCallout({ label, items }: { label: string; items: CalloutIte
     <div className="mx-auto my-16 max-w-[960px] px-4">
       <div className="rounded-2xl border border-white/[0.08] bg-[#061723]/60 p-8 md:p-12">
         <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12">
-          <h3 className="text-[18px] font-semibold tracking-tight text-white md:col-span-4">
+          <h3 className="text-[18px] font-medium tracking-tight text-white md:col-span-4">
             {label}
           </h3>
           <ul className="space-y-4 md:col-span-8">
@@ -530,7 +530,7 @@ export function WideCallout({ label, items }: { label: string; items: CalloutIte
                 key={it.lead}
                 className="text-[18px] font-normal leading-[28px] text-neutral-300"
               >
-                <span className="font-semibold text-white">{it.lead}</span> {it.body}
+                <span className="font-medium text-white">{it.lead}</span> {it.body}
               </li>
             ))}
           </ul>
@@ -596,7 +596,7 @@ const RUNGS = [
 export const MonotonicSurfaceLadder = () => (
   <div className="mx-auto my-12 max-w-[720px] space-y-4 px-6">
     <div>
-      <div className="text-[18px] font-semibold tracking-tight text-white">
+      <div className="text-[18px] font-medium tracking-tight text-white">
         The monotonic surface ladder
       </div>
       <p className="mt-1 text-[14px] font-normal leading-[22px] text-neutral-400">
@@ -659,7 +659,7 @@ export function EngineeringSyncConsensus({
       <div className="grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
         {columns.map((c) => (
           <div key={c.topic} className="space-y-2">
-            <h3 className="text-[18px] font-semibold tracking-tight text-white">{c.topic}</h3>
+            <h3 className="text-[18px] font-medium tracking-tight text-white">{c.topic}</h3>
             <p className="text-[14px] font-normal leading-[22px] text-neutral-400">{c.decision}</p>
           </div>
         ))}

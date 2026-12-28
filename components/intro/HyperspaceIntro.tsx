@@ -264,7 +264,7 @@ const SUBTITLE_CLASS =
 const DOCK_WEIGHT = 500;
 
 export const HEADLINE_CLASS =
-  "font-sans font-extrabold leading-[0.92] tracking-[-0.045em] text-[clamp(1.5rem,6.6vw,6.5rem)]";
+  "font-sans font-light leading-[0.92] tracking-[-0.045em] text-[clamp(1.5rem,6.6vw,6.5rem)]";
 
 function Headline({ wordRefs, lineRefs, lineShift, motions, settled, speed, dockTransition }: {
   wordRefs?: MutableRefObject<(HTMLSpanElement | null)[]>;

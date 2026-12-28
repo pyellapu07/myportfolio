@@ -39,7 +39,7 @@ function AnimatedCounter({
   const display = value % 1 !== 0 ? count.toFixed(2) : count;
 
   return (
-    <span className="font-display text-4xl font-bold text-text md:text-5xl">
+    <span className="font-display text-4xl font-normal text-text md:text-5xl">
       {display}
       <span className="text-primary">{suffix}</span>
     </span>

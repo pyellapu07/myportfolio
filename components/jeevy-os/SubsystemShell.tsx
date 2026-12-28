@@ -127,7 +127,7 @@ export default function SubsystemShell({ slug }: { slug: string }) {
               <span className="font-mono text-[14px] uppercase leading-relaxed tracking-widest text-text-muted">
                 ← Previous engine
               </span>
-              <span className="mt-2 block text-[14px] font-semibold leading-relaxed text-text-secondary transition-colors duration-300 group-hover:text-text">
+              <span className="mt-2 block text-[14px] font-medium leading-relaxed text-text-secondary transition-colors duration-300 group-hover:text-text">
                 {prev.title}
               </span>
             </Link>
@@ -137,7 +137,7 @@ export default function SubsystemShell({ slug }: { slug: string }) {
               <span className="font-mono text-[14px] uppercase leading-relaxed tracking-widest text-text-muted">
                 Next engine →
               </span>
-              <span className="mt-2 block text-[14px] font-semibold leading-relaxed text-text-secondary transition-colors duration-300 group-hover:text-text">
+              <span className="mt-2 block text-[14px] font-medium leading-relaxed text-text-secondary transition-colors duration-300 group-hover:text-text">
                 {next.title}
               </span>
             </Link>

@@ -34,17 +34,17 @@ export function GlossaryLookup() {
   const t = CHART[pick];
   return (
     <Tile bg={Y} className="min-h-[560px]">
-      <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-black/80 px-3 py-1.5 text-[12.5px] font-semibold text-white">Pick a word ▸</span>
+      <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-black/80 px-3 py-1.5 text-[12.5px] font-medium text-white">Pick a word ▸</span>
       <div className="relative grid h-full min-h-[560px] gap-8 p-6 text-[#1a1400] pt-16 md:grid-cols-[1fr_1.1fr] md:p-10">
         <div>
-          <p className="text-[26px] font-semibold tracking-tight">Words you may be asked</p>
+          <p className="text-[26px] font-medium tracking-tight">Words you may be asked</p>
           <p className="text-[15px] opacity-70">Agreed at local translation workshops. The board puts these back into every machine draft.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {CHART.map((c, i) => (
               <button
                 key={c.en}
                 onClick={() => setPick(i)}
-                className={`rounded-full px-3.5 py-1.5 text-[14px] font-semibold transition ${i === pick ? "bg-[#1a1400] text-white" : "bg-black/[0.08] hover:bg-black/[0.14]"}`}
+                className={`rounded-full px-3.5 py-1.5 text-[14px] font-medium transition ${i === pick ? "bg-[#1a1400] text-white" : "bg-black/[0.08] hover:bg-black/[0.14]"}`}
               >
                 {c.en}
                 {c.api && <span className="ml-1.5 inline-block h-1.5 w-1.5 -translate-y-0.5 rounded-full bg-[#d4380d]" />}
@@ -56,13 +56,13 @@ export function GlossaryLookup() {
           <AnimatePresence mode="wait">
             <motion.div key={t.en} initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -16, opacity: 0 }} transition={{ duration: 0.4, ease: EASE }}>
               <p className="text-[14px] font-medium opacity-60">English</p>
-              <p className="text-[24px] font-semibold capitalize">{t.en}</p>
+              <p className="text-[24px] font-medium capitalize">{t.en}</p>
               <p className="mt-6 text-[14px] font-medium opacity-60">Say it this way</p>
               <p className="font-serif text-[44px] leading-tight md:text-[56px]" style={{ fontFamily: "var(--font-instrument-serif), Georgia, serif" }}>{t.say}</p>
               {t.alts && <p className="mt-1 text-[15px] opacity-70">Also agreed: {t.alts.join(", ")}</p>}
               {t.api ? (
                 <div className="mt-8 rounded-[8px] bg-[#d4380d]/10 p-4 text-[15px] leading-relaxed">
-                  <p className="font-semibold text-[#a82a06]">The model said {t.api}.</p>
+                  <p className="font-medium text-[#a82a06]">The model said {t.api}.</p>
                   <p className="mt-1">Fluent Karamojong, just not the word the audience was taught. Across fifteen readings the model used a workshop term zero times in eight chances, so the glossary pass runs on every response.</p>
                 </div>
               ) : (
@@ -95,11 +95,11 @@ export function UpdatesVsConditions() {
     <Tile bg="#141416" className="min-h-[560px]">
       <TryIt>Move through the week</TryIt>
       <div className="relative flex h-full min-h-[560px] flex-col p-6 pt-16 md:p-10">
-        <p className="text-[26px] font-semibold tracking-tight">No new news is not no news</p>
+        <p className="text-[26px] font-medium tracking-tight">No new news is not no news</p>
         <p className="text-[15px] text-white/55">Karamoja is rated act now all season. Watch what each model leaves on screen.</p>
         <div className="mt-6 inline-flex self-start rounded-full bg-white/10 p-1">
           {(["notify", "condition"] as const).map((m) => (
-            <button key={m} onClick={() => setModel(m)} className="relative z-10 px-4 py-1.5 text-[14px] font-semibold">
+            <button key={m} onClick={() => setModel(m)} className="relative z-10 px-4 py-1.5 text-[14px] font-medium">
               {model === m && <motion.span layoutId="xr-tg" className="absolute inset-0 -z-10 rounded-full bg-white" transition={{ duration: 0.45, ease: EASE }} />}
               <span className={model === m ? "text-black" : "text-white/75"}>{m === "notify" ? "As notifications" : "As conditions"}</span>
             </button>
@@ -118,7 +118,7 @@ export function UpdatesVsConditions() {
                 className="flex items-center gap-3 rounded-[8px] bg-white/[0.06] px-4 py-3.5"
               >
                 <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: r.tone }} />
-                <span className="text-[16px] font-semibold">{r.t}</span>
+                <span className="text-[16px] font-medium">{r.t}</span>
                 <span className="ml-auto text-[12.5px] text-white/50">{r.standing && model === "condition" ? "Pinned, goes out again weekly" : day === 1 ? "New" : ""}</span>
               </motion.div>
             ))}

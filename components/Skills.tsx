@@ -103,7 +103,7 @@ function Toolbox() {
             <rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" />
           </svg>
         </div>
-        <h3 className="font-display text-lg font-bold text-text tracking-wide uppercase">
+        <h3 className="font-display text-lg font-normal text-text tracking-wide uppercase">
           Toolbox
         </h3>
       </div>
@@ -144,7 +144,7 @@ function Toolbox() {
               color: "#fff",
               padding: "4px 9px",
               fontSize: 10,
-              fontWeight: 700,
+              fontWeight: 500,
               letterSpacing: "0.12em",
               fontFamily: "monospace",
               borderRadius: 0,
@@ -178,7 +178,7 @@ export default function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="mt-4 font-display text-3xl font-bold text-text md:text-4xl"
+          className="mt-4 font-display text-3xl font-normal text-text md:text-4xl"
         >
           Skills &amp; Expertise
         </motion.h2>
@@ -199,7 +199,7 @@ export default function Skills() {
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/8 text-primary">
                 <cat.Icon size={20} />
               </div>
-              <h3 className="font-display text-lg font-bold text-text">{cat.title}</h3>
+              <h3 className="font-display text-lg font-normal text-text">{cat.title}</h3>
             </div>
             <ul className="space-y-2.5">
               {cat.skills.map((skill) => (

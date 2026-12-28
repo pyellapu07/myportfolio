@@ -254,7 +254,7 @@ export default function Contact() {
         <motion.h2
           initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }} transition={{ delay: 0.1 }}
-          className="mt-4 font-display text-3xl font-bold text-text md:text-4xl"
+          className="mt-4 font-display text-3xl font-normal text-text md:text-4xl"
         >
           Here&apos;s your Receipt
         </motion.h2>
@@ -347,7 +347,7 @@ export default function Contact() {
 
             {/* Store header */}
             <div style={{ textAlign: "center", marginBottom: 14 }}>
-              <div style={{ fontSize: 18, fontWeight: 700, letterSpacing: "0.1em", color: "#111", textTransform: "uppercase" }}>
+              <div style={{ fontSize: 18, fontWeight: 500, letterSpacing: "0.1em", color: "#111", textTransform: "uppercase" }}>
                 Pradeep Yellapu
               </div>
               <div style={{ fontSize: 10, letterSpacing: "0.16em", color: "#555", marginTop: 2, textTransform: "uppercase" }}>
@@ -363,7 +363,7 @@ export default function Contact() {
 
             {/* Receipt of Acknowledgement */}
             <div style={{ marginBottom: 12 }}>
-              <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#111", textAlign: "center", marginBottom: 6 }}>
+              <div style={{ fontSize: 10, fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "#111", textAlign: "center", marginBottom: 6 }}>
                 Receipt of Acknowledgement
               </div>
               <div style={{ fontSize: 10, letterSpacing: "0.08em", textTransform: "uppercase", color: "#555", textAlign: "center", marginBottom: 10 }}>
@@ -380,7 +380,7 @@ export default function Contact() {
                 "Explored UX Processes and Methods",
                 "Discovered Real-World Projects",
               ].map((item) => (
-                <div key={item} style={{ display: "flex", gap: 7, marginBottom: 4, fontSize: 11, color: "#111", fontWeight: 600 }}>
+                <div key={item} style={{ display: "flex", gap: 7, marginBottom: 4, fontSize: 11, color: "#111", fontWeight: 500 }}>
                   <span>[OK]</span>
                   <span>{item}</span>
                 </div>
@@ -388,7 +388,7 @@ export default function Contact() {
 
               <div style={{ borderTop: "1px dashed #999", margin: "8px 0" }} />
 
-              <div style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#555", marginBottom: 5 }}>
+              <div style={{ fontSize: 9, fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "#555", marginBottom: 5 }}>
                 Pending — visit when ready:
               </div>
               {NOT_YET.map((link) => (
@@ -408,10 +408,10 @@ export default function Contact() {
 
             {/* Contact */}
             <div style={{ textAlign: "center", marginBottom: 10 }}>
-              <div style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#555", marginBottom: 4 }}>
+              <div style={{ fontSize: 9, fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "#555", marginBottom: 4 }}>
                 Contact
               </div>
-              <div style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif", fontSize: 12, fontWeight: 700, color: "#111" }}>
+              <div style={{ fontFamily: "var(--font-geist), system-ui, sans-serif", fontSize: 12, fontWeight: 500, color: "#111" }}>
                 {SITE.email}
               </div>
             </div>
@@ -427,7 +427,7 @@ export default function Contact() {
               <div key={k}>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#111" }}>
                   <span style={{ color: "#555" }}>{k}</span>
-                  <span style={{ fontWeight: 600 }}>{v}</span>
+                  <span style={{ fontWeight: 500 }}>{v}</span>
                 </div>
                 {i < 2 && <Divider />}
               </div>
@@ -436,7 +436,7 @@ export default function Contact() {
             <Divider />
 
             {/* Services table */}
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#555", marginBottom: 8 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9, fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "#555", marginBottom: 8 }}>
               <span>Service</span>
               <span>Projects</span>
             </div>
@@ -444,7 +444,7 @@ export default function Contact() {
             {RECEIPT_ITEMS.map((item, i) => (
               <div key={item.service}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: "#111", whiteSpace: "nowrap", flexShrink: 0 }}>
+                  <span style={{ fontSize: 12, fontWeight: 500, color: "#111", whiteSpace: "nowrap", flexShrink: 0 }}>
                     {item.service}
                   </span>
                   <span style={{ fontSize: 10, color: "#555", textAlign: "right", lineHeight: 1.5 }}>
@@ -460,21 +460,21 @@ export default function Contact() {
             {/* Summary */}
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#111", marginBottom: 6 }}>
               <span style={{ color: "#555" }}>Total Experience</span>
-              <span style={{ fontWeight: 600 }}>3+ Years</span>
+              <span style={{ fontWeight: 500 }}>3+ Years</span>
             </div>
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#111" }}>
               <span style={{ color: "#555" }}>Satisfaction</span>
-              <span style={{ fontWeight: 600 }}>Measurable</span>
+              <span style={{ fontWeight: 500 }}>Measurable</span>
             </div>
 
             <Divider thick />
 
             {/* Amount due */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
-              <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#111" }}>
+              <span style={{ fontSize: 14, fontWeight: 500, letterSpacing: "0.08em", textTransform: "uppercase", color: "#111" }}>
                 Amount Due
               </span>
-              <span style={{ fontSize: 12, fontWeight: 700, color: "#111", textAlign: "right", lineHeight: 1.35 }}>
+              <span style={{ fontSize: 12, fontWeight: 500, color: "#111", textAlign: "right", lineHeight: 1.35 }}>
                 One Good<br />Conversation
               </span>
             </div>
@@ -487,7 +487,7 @@ export default function Contact() {
               style={{
                 display: "block", width: "100%", background: "#0A66C2", color: "white",
                 textAlign: "center", padding: "12px 0", fontSize: 13,
-                fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase",
+                fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase",
                 textDecoration: "none", borderRadius: 2,
               }}
             >
@@ -506,10 +506,10 @@ export default function Contact() {
             <Divider />
 
             {/* Chai latte */}
-            <div style={{ textAlign: "center", ...R, fontWeight: 700, color: "#111" }}>
+            <div style={{ textAlign: "center", ...R, fontWeight: 500, color: "#111" }}>
               Next time we are in the same city,
             </div>
-            <div style={{ textAlign: "center", fontSize: 13, fontWeight: 700, color: "#111", letterSpacing: "0.04em" }}>
+            <div style={{ textAlign: "center", fontSize: 13, fontWeight: 500, color: "#111", letterSpacing: "0.04em" }}>
               chai latte is on me.
             </div>
 

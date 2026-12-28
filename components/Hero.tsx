@@ -160,7 +160,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25 }}
-          className="max-w-[900px] font-display text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold leading-[1.05] tracking-tight text-neutral-900"
+          className="max-w-[900px] font-display text-[clamp(2.5rem,7vw,5.5rem)] font-light leading-[1.05] tracking-tight text-neutral-900"
         >
           A product designer{" "}
           <br className="hidden md:block" />
@@ -293,7 +293,7 @@ export default function Hero() {
                       <path d="M 7,4 L 13,7" stroke="#9CA3AF" strokeWidth="1.5" strokeLinecap="round"/>
                     </svg>
                     <div className="rounded-2xl bg-white px-3.5 py-2.5" style={{ border: "1px solid #e5e7eb" }}>
-                      <p className="font-mono text-[11px] font-semibold leading-snug text-neutral-800">
+                      <p className="font-mono text-[11px] font-medium leading-snug text-neutral-800">
                         🏆 Microsoft MLSA
                       </p>
                       <p className="mt-0.5 font-mono text-[10px] leading-snug text-neutral-500">
@@ -340,7 +340,7 @@ export default function Hero() {
                       <path d="M 29,4 L 23,7" stroke="#9CA3AF" strokeWidth="1.5" strokeLinecap="round"/>
                     </svg>
                     <div className="rounded-2xl bg-white px-3.5 py-2.5" style={{ border: "1px solid #e5e7eb" }}>
-                      <p className="font-mono text-[11px] font-semibold leading-snug text-neutral-800">
+                      <p className="font-mono text-[11px] font-medium leading-snug text-neutral-800">
                         🔒 DHS Trusted Tester
                       </p>
                       <p className="mt-0.5 font-mono text-[10px] leading-snug text-neutral-500">
@@ -480,12 +480,12 @@ export default function Hero() {
             {/* Title — Caveat with orange color-duplicate 2px below */}
             <div className="relative leading-snug">
               <span
-                className={`${caveat.className} pointer-events-none absolute inset-0 translate-y-[2px] select-none text-[13px] font-bold leading-snug text-[#FF5210]`}
+                className={`${caveat.className} pointer-events-none absolute inset-0 translate-y-[2px] select-none text-[13px] font-normal leading-snug text-[#FF5210]`}
                 aria-hidden
               >
                 Why UX Designers Matter in the Age of AI
               </span>
-              <span className={`${caveat.className} relative text-[13px] font-bold leading-snug text-white`}>
+              <span className={`${caveat.className} relative text-[13px] font-normal leading-snug text-white`}>
                 Why UX Designers Matter in the Age of AI
               </span>
             </div>

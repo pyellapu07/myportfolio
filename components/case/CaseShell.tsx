@@ -83,7 +83,7 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
         <div className="sticky top-0 z-40 px-3 pt-3 lg:hidden">
           <div className="rounded-2xl bg-[#1a1a1c]/90 backdrop-blur-md">
             <div className="flex items-center gap-3 px-4 py-3">
-              <Link href="/#work" className="text-[15px] font-bold tracking-tight">pradeep.</Link>
+              <Link href="/#work" className="text-[15px] font-normal tracking-tight">pradeep.</Link>
               <button onClick={() => setMenu((m) => !m)} className="ml-auto flex items-center gap-2 text-[14px] text-white/80" aria-expanded={menu}>
                 <span className="h-1.5 w-1.5 rounded-full" style={{ background: meta.accent }} />
                 {current?.label}
@@ -111,9 +111,9 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
         <div className="mx-auto flex max-w-[1680px] gap-4 px-3 pb-4 lg:px-4">
           <aside className="sticky top-0 z-40 hidden h-screen w-[300px] shrink-0 flex-col gap-3 overflow-y-auto overscroll-contain py-4 [scrollbar-width:none] lg:flex xl:w-[330px] [&::-webkit-scrollbar]:hidden">
             <div className="flex shrink-0 items-center gap-4 rounded-2xl bg-white/[0.05] px-5 py-4">
-              <Link href="/" className="text-[17px] font-bold tracking-tight">pradeep.</Link>
+              <Link href="/" className="text-[17px] font-normal tracking-tight">pradeep.</Link>
               <nav className="flex items-center gap-2 text-[13px]">
-                <Link href="/#work" className="font-semibold text-white/85 transition hover:text-white">Work</Link>
+                <Link href="/#work" className="font-medium text-white/85 transition hover:text-white">Work</Link>
                 <span className="text-white/25">/</span>
                 <span className="text-white/45">{meta.title}</span>
               </nav>

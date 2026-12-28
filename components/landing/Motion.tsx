@@ -77,7 +77,7 @@ export function ReelStage({ reels }: { reels: Reel[] }) {
         {/* The pinned caption with its vertical rule. */}
         <div className="absolute bottom-[clamp(7rem,14vh,9rem)] left-5 max-w-[360px] border-l border-white pl-4 text-white sm:left-8">
           <motion.div key={r.label} initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}>
-            <p className="text-[15px] font-semibold tracking-[-0.01em]">{r.label}</p>
+            <p className="text-[15px] font-medium tracking-[-0.01em]">{r.label}</p>
             <p className="mt-1.5 text-[16px] leading-snug tracking-[-0.01em] text-white/85">{r.caption}</p>
           </motion.div>
           <div className="mt-4 flex gap-1.5">

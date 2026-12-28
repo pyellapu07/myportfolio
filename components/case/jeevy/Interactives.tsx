@@ -28,7 +28,7 @@ export function SteelSchedule() {
     <Tile bg="#141416" className="min-h-[560px]">
       <TryIt>Drag the truck</TryIt>
       <div className="relative p-6 md:p-10">
-        <p className="text-[26px] font-semibold tracking-tight">Steel dictates the schedule</p>
+        <p className="text-[26px] font-medium tracking-tight">Steel dictates the schedule</p>
         <p className="text-[15px] text-white/55">Move the flange&rsquo;s dock date. The weld can&rsquo;t start before the steel does.</p>
 
         <div className="mt-8 overflow-x-auto">
@@ -47,7 +47,7 @@ export function SteelSchedule() {
                   <span className="pr-3 text-[14px] text-white/75">{t.name}</span>
                   <div className="relative h-9 rounded-[6px] bg-white/[0.03]">
                     <motion.div
-                      className="absolute inset-y-1 flex items-center rounded-[5px] px-2 text-[12px] font-semibold"
+                      className="absolute inset-y-1 flex items-center rounded-[5px] px-2 text-[12px] font-medium"
                       animate={{ left: `${(t.start / 10) * 100}%`, width: `${(Math.max(t.len, 0.35) / 10) * 100}%` }}
                       transition={{ duration: 0.6, ease: EASE }}
                       style={{
@@ -69,7 +69,7 @@ export function SteelSchedule() {
             <span className="text-[14px] text-white/60">Flange arrives at the dock: <strong className="text-white">{DAYS[arrive]}{arrive > 4 ? " next week" : ""}</strong></span>
             <input type="range" min={1} max={6} value={arrive} onChange={(e) => setArrive(+e.target.value)} className="mt-3 w-full accent-[#C25E43]" aria-label="Dock date" />
           </label>
-          <motion.div key={String(late)} initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`rounded-[10px] px-5 py-3 text-[15px] font-semibold ${late ? "bg-[#e5484d]" : "bg-white text-black"}`}>
+          <motion.div key={String(late)} initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`rounded-[10px] px-5 py-3 text-[15px] font-medium ${late ? "bg-[#e5484d]" : "bg-white text-black"}`}>
             {late ? `Misses the ship date by ${ship - 8} day${ship - 8 > 1 ? "s" : ""}` : "Ships on time"}
           </motion.div>
         </div>
@@ -112,7 +112,7 @@ export function GloveTargets() {
       <div className="relative flex h-full min-h-[520px] flex-col p-6 md:p-10">
         <div className="inline-flex self-start rounded-full bg-black/25 p-1">
           {[true, false].map((v) => (
-            <button key={String(v)} onClick={() => { setContract(v); setHits({ ok: 0, miss: 0 }); }} className="relative z-10 px-4 py-1.5 text-[14px] font-semibold">
+            <button key={String(v)} onClick={() => { setContract(v); setHits({ ok: 0, miss: 0 }); }} className="relative z-10 px-4 py-1.5 text-[14px] font-medium">
               {contract === v && <motion.span layoutId="glove-tg" className="absolute inset-0 -z-10 rounded-full bg-white" transition={{ duration: 0.45, ease: EASE }} />}
               <span className={contract === v ? "text-black" : "text-white/80"}>{v ? "44px contract" : "28px only"}</span>
             </button>
@@ -133,7 +133,7 @@ export function GloveTargets() {
               <span className="text-black/70">{row}</span>
               <span className="flex gap-3">
                 {["Start", "Block"].map((a) => (
-                  <span key={a} data-target className="relative grid h-[28px] place-items-center rounded-[6px] border border-black/25 px-3 text-[13px] font-semibold">
+                  <span key={a} data-target className="relative grid h-[28px] place-items-center rounded-[6px] border border-black/25 px-3 text-[13px] font-medium">
                     {contract && <span className="pointer-events-none absolute -inset-2 rounded-[8px] border border-dashed" style={{ borderColor: T }} />}
                     {a}
                   </span>
@@ -168,12 +168,12 @@ export function GlareLadder() {
     <Tile bg="#0f0f10" className="min-h-[520px]">
       <TryIt>Turn up the lights</TryIt>
       <div className="relative flex h-full min-h-[520px] flex-col p-6 md:p-10">
-        <p className="text-[26px] font-semibold tracking-tight">Shadows versus a surface ladder</p>
+        <p className="text-[26px] font-medium tracking-tight">Shadows versus a surface ladder</p>
         <p className="text-[15px] text-white/55">Same three cards, two ways to show depth.</p>
         <div className="relative mt-6 grid flex-1 grid-cols-2 gap-3">
           {[false, true].map((isLadder) => (
             <div key={String(isLadder)} className="relative overflow-hidden rounded-[10px] p-4" style={{ background: isLadder ? ladder[0] : "#2a2a2d" }}>
-              <p className="text-[13px] font-semibold text-white/70">{isLadder ? "Stepped lightness" : "Drop shadows"}</p>
+              <p className="text-[13px] font-medium text-white/70">{isLadder ? "Stepped lightness" : "Drop shadows"}</p>
               <div className="mt-4 space-y-3">
                 {[1, 2, 3].map((lvl) => (
                   <div

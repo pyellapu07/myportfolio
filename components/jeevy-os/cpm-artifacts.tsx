@@ -106,7 +106,7 @@ export function MaterialCardStates() {
       {CARD_STATES.map((c) => (
         <div key={c.label} className="space-y-2 py-6 first:pt-0 last:pb-0">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-            <h3 className="text-[18px] font-semibold tracking-tight" style={{ color: c.hex }}>
+            <h3 className="text-[18px] font-medium tracking-tight" style={{ color: c.hex }}>
               {c.label}
             </h3>
             <span className="text-[12px] tabular-nums text-neutral-400">
@@ -159,7 +159,7 @@ export function PilotMigrationFindings() {
       {PILOT_FIXES.map((f) => (
         <div key={f.fault} className="space-y-2 py-6 first:pt-0 last:pb-0">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-            <h3 className="text-[18px] font-semibold tracking-tight text-white">{f.fault}</h3>
+            <h3 className="text-[18px] font-medium tracking-tight text-white">{f.fault}</h3>
             <span className="text-[12px] text-neutral-400">{f.tag}</span>
           </div>
           <p className="text-[14px] font-normal leading-[22px] text-neutral-400">{f.body}</p>

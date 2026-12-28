@@ -289,7 +289,7 @@ export default function MacFinderWindow({ onClose }: MacFinderWindowProps) {
           <div className="flex min-h-0 flex-1">
             {/* Sidebar — desktop only */}
             <div className="hidden w-[130px] shrink-0 flex-col gap-0.5 border-r border-black/[0.06] bg-white/35 p-2.5 pt-3 sm:flex">
-              <p className="mb-1.5 px-2 font-mono text-[8.5px] font-semibold uppercase tracking-widest text-neutral-400">
+              <p className="mb-1.5 px-2 font-mono text-[8.5px] font-medium uppercase tracking-widest text-neutral-400">
                 Favorites
               </p>
               {SIDEBAR_ITEMS.map((item) => (
@@ -298,7 +298,7 @@ export default function MacFinderWindow({ onClose }: MacFinderWindowProps) {
                   onClick={() => setActiveCategory(item.label)}
                   className={`flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left font-mono text-[11px] transition-colors ${
                     activeCategory === item.label
-                      ? "bg-accent/10 font-semibold text-accent"
+                      ? "bg-accent/10 font-medium text-accent"
                       : "text-neutral-600 hover:bg-black/[0.04]"
                   }`}
                 >
@@ -427,7 +427,7 @@ export default function MacFinderWindow({ onClose }: MacFinderWindowProps) {
                     <img src={preview.src} alt={preview.name} className="h-full w-full rounded-2xl object-cover" />
                   )}
                   <div className="absolute bottom-0 left-0 right-0 rounded-b-2xl bg-gradient-to-t from-black/70 via-black/30 to-transparent px-5 pb-5 pt-10">
-                    <p className="font-mono text-sm font-semibold text-white">{preview.name}</p>
+                    <p className="font-mono text-sm font-medium text-white">{preview.name}</p>
                     <p className="mt-0.5 font-mono text-[11px] text-white/60">
                       {preview.category}, {preview.year}{preview.size && ` · ${preview.size}`}
                     </p>

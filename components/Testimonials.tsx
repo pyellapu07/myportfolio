@@ -85,7 +85,7 @@ function TestimonialModal({
               <Image src={t.avatar} alt={t.name} fill sizes="48px" className="object-cover" />
             </div>
             <div>
-              <p className="font-semibold text-neutral-900">{t.name}</p>
+              <p className="font-medium text-neutral-900">{t.name}</p>
               <p className="font-mono text-[11px]" style={{ color: t.accentColor }}>{t.role}</p>
               <p className="font-mono text-[10px] text-neutral-400">{t.company} · {t.period}</p>
             </div>
@@ -140,7 +140,7 @@ export default function Testimonials() {
         className="mb-4 flex items-start gap-4"
       >
         <div>
-          <h2 className="font-heading text-3xl font-bold text-text md:text-4xl">
+          <h2 className="font-heading text-3xl font-normal text-text md:text-4xl">
             What others say!
           </h2>
           <p className="mt-1 text-sm italic text-text-secondary">
@@ -169,7 +169,7 @@ export default function Testimonials() {
                 <Image src={t.avatar} alt={t.name} fill sizes="40px" className="object-cover" />
               </div>
               <div>
-                <p className="text-[12px] font-semibold leading-tight text-neutral-900">{t.name}</p>
+                <p className="text-[12px] font-medium leading-tight text-neutral-900">{t.name}</p>
                 <p className="text-[10px] font-mono" style={{ color: t.accentColor }}>{t.role}</p>
                 <p className="text-[9px] font-mono text-neutral-400">{t.company}</p>
               </div>
@@ -177,7 +177,7 @@ export default function Testimonials() {
             <p className="text-[12px] leading-relaxed text-neutral-500">&ldquo;{t.quote}&rdquo;</p>
             <button
               onClick={() => setExpanded(i)}
-              className="mt-4 font-mono text-[10px] font-semibold text-neutral-400 underline underline-offset-2"
+              className="mt-4 font-mono text-[10px] font-medium text-neutral-400 underline underline-offset-2"
             >
               read full testimonial →
             </button>
@@ -234,7 +234,7 @@ export default function Testimonials() {
                     <Image src={t.avatar} alt={t.name} fill sizes="40px" className="object-cover" />
                   </div>
                   <div>
-                    <p className="text-[12px] font-semibold leading-tight text-neutral-900">{t.name}</p>
+                    <p className="text-[12px] font-medium leading-tight text-neutral-900">{t.name}</p>
                     <p
                       className="text-[10px] font-mono"
                       style={{ color: isActive ? t.accentColor : "#9ca3af", transition: "color 0.3s" }}
@@ -248,7 +248,7 @@ export default function Testimonials() {
                 <div style={{ opacity: isActive ? 1 : 0, transition: "opacity 0.25s" }} className="mt-4">
                   <button
                     onClick={(e) => { e.stopPropagation(); setExpanded(i); }}
-                    className="font-mono text-[10px] font-semibold text-neutral-400 underline underline-offset-2 hover:text-neutral-700 transition-colors"
+                    className="font-mono text-[10px] font-medium text-neutral-400 underline underline-offset-2 hover:text-neutral-700 transition-colors"
                   >
                     read full testimonial →
                   </button>

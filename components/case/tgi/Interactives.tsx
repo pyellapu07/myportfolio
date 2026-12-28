@@ -62,7 +62,7 @@ export function SeasonScrubber() {
         </div>
         <div className="flex flex-col">
           <p className="text-[15px] text-white/55">Al Jazirah, 2022</p>
-          <motion.p key={t.m} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.45, ease: EASE }} className="mt-2 text-[clamp(56px,7vw,104px)] font-semibold leading-none tracking-tight tabular-nums">
+          <motion.p key={t.m} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.45, ease: EASE }} className="mt-2 text-[clamp(56px,7vw,104px)] font-medium leading-none tracking-tight tabular-nums">
             {t.area === 0 ? "0" : `${t.area.toFixed(2)}M`}
             <span className="ml-2 text-[0.35em] font-medium text-white/50">ha</span>
           </motion.p>
@@ -73,7 +73,7 @@ export function SeasonScrubber() {
           <div className="mt-auto pt-8">
             <div className="flex rounded-full bg-white/[0.08] p-1">
               {MONTHS.map((mm, k) => (
-                <button key={mm.m} onClick={() => setI(k)} className="relative z-10 flex-1 py-2 text-[14px] font-semibold">
+                <button key={mm.m} onClick={() => setI(k)} className="relative z-10 flex-1 py-2 text-[14px] font-medium">
                   {k === i && <motion.span layoutId="tgi-month" className="absolute inset-0 -z-10 rounded-full" style={{ background: LEAF }} transition={{ duration: 0.45, ease: EASE }} />}
                   <span className={k === i ? "text-[#0f1409]" : "text-white/70"}>{mm.m}</span>
                 </button>
@@ -101,21 +101,21 @@ export function OneWrongLabel() {
   const shown = flipped === null ? base : base + perLabel / 1e6;
   return (
     <Tile bg="#f3efe6" className="min-h-[560px]">
-      <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-black/80 px-3 py-1.5 text-[12.5px] font-semibold text-white">Flip any point ▸</span>
+      <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-black/80 px-3 py-1.5 text-[12.5px] font-medium text-white">Flip any point ▸</span>
       <div className="relative grid h-full min-h-[560px] gap-6 p-6 pt-16 text-[#15180f] md:grid-cols-[1fr_1.15fr] md:p-10">
         <div className="flex flex-col">
-          <p className="text-[26px] font-semibold tracking-tight">One wrong label</p>
+          <p className="text-[26px] font-medium tracking-tight">One wrong label</p>
           <p className="mt-1 text-[15px] opacity-70">Relabel a single reference point from non-crop to crop and watch the published figure.</p>
           <div className="mt-6 inline-flex self-start rounded-full bg-black/[0.07] p-1">
             {(["sandbox", "production"] as const).map((k) => (
-              <button key={k} onClick={() => { setSet(k); setFlipped(null); }} className="relative z-10 px-4 py-1.5 text-[14px] font-semibold">
+              <button key={k} onClick={() => { setSet(k); setFlipped(null); }} className="relative z-10 px-4 py-1.5 text-[14px] font-medium">
                 {set === k && <motion.span layoutId="tgi-set" className="absolute inset-0 -z-10 rounded-full bg-[#15180f]" transition={{ duration: 0.45, ease: EASE }} />}
                 <span className={set === k ? "text-white" : "opacity-70"}>{k === "sandbox" ? "50-point sandbox" : "492 ground points"}</span>
               </button>
             ))}
           </div>
           <p className="mt-8 text-[14px] font-medium opacity-60">Calibrated area</p>
-          <motion.p key={shown} initial={{ scale: 0.96, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.4, ease: EASE }} className="origin-left text-[clamp(48px,6vw,84px)] font-semibold leading-none tracking-tight tabular-nums">
+          <motion.p key={shown} initial={{ scale: 0.96, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.4, ease: EASE }} className="origin-left text-[clamp(48px,6vw,84px)] font-medium leading-none tracking-tight tabular-nums">
             {shown.toFixed(2)}M ha
           </motion.p>
           <p className="mt-3 text-[16px]">

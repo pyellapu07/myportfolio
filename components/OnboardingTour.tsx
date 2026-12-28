@@ -221,7 +221,7 @@ export default function OnboardingTour() {
                 </button>
               </div>
 
-              <h3 className="font-display text-base font-bold text-text mb-1">
+              <h3 className="font-display text-base font-normal text-text mb-1">
                 {STEPS[step].title}
               </h3>
               <p className="text-sm text-text-secondary leading-relaxed">

@@ -106,14 +106,14 @@ function TestimonialPills({ isDarkText }: { isDarkText: boolean }) {
             boxShadow: "0 0 0 1.5px #e5e7eb, 0 1px 4px rgba(0,0,0,0.08)",
           }}
         >
-          <span className="font-mono text-[8px] font-bold text-neutral-600">+{TOTAL}</span>
+          <span className="font-mono text-[8px] font-normal text-neutral-600">+{TOTAL}</span>
         </div>
       </div>
 
       {/* Expanding label */}
       <span
         className={cn(
-          "overflow-hidden whitespace-nowrap rounded-full font-mono text-[11px] font-semibold",
+          "overflow-hidden whitespace-nowrap rounded-full font-mono text-[11px] font-medium",
           "transition-all duration-200 ease-out",
           isDarkText ? "bg-neutral-900 text-white" : "bg-white text-neutral-900",
           hovered ? "max-w-[180px] px-3 py-[5px] opacity-100" : "max-w-0 px-0 py-[5px] opacity-0"
@@ -408,7 +408,7 @@ export default function Header({
                   key={link.href}
                   href={link.href.startsWith("#") ? `/${link.href}` : link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="font-display text-2xl font-semibold text-white transition-colors hover:text-accent"
+                  className="font-display text-2xl font-medium text-white transition-colors hover:text-accent"
                 >
                   {link.label}
                 </a>
@@ -418,7 +418,7 @@ export default function Header({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center gap-1.5 font-display text-2xl font-semibold text-white transition-colors hover:text-accent"
+                className="inline-flex items-center gap-1.5 font-display text-2xl font-medium text-white transition-colors hover:text-accent"
               >
                 Substack
                 <ArrowUpRight size={18} aria-hidden />

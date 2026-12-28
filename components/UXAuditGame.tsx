@@ -217,7 +217,7 @@ export default function UXAuditGame({ onExit }: { onExit: () => void }) {
                         className="flex flex-col items-center gap-6 text-center"
                     >
                         <div className="text-6xl">🔍</div>
-                        <h2 className="font-display text-4xl font-bold text-white">
+                        <h2 className="font-display text-4xl font-normal text-white">
                             UX Audit Mode
                         </h2>
                         <p className="max-w-md font-mono text-sm text-white/50">
@@ -254,11 +254,11 @@ export default function UXAuditGame({ onExit }: { onExit: () => void }) {
                         <div className="absolute left-6 top-6 flex items-center gap-6">
                             <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2">
                                 <span className="font-mono text-xs text-white/40">SCORE</span>
-                                <span className="font-display text-lg font-bold text-white">{score}</span>
+                                <span className="font-display text-lg font-normal text-white">{score}</span>
                             </div>
                             <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2">
                                 <span className="font-mono text-xs text-white/40">TIME</span>
-                                <span className={`font-display text-lg font-bold ${timeLeft <= 5 ? "text-red-400" : "text-white"}`}>
+                                <span className={`font-display text-lg font-normal ${timeLeft <= 5 ? "text-red-400" : "text-white"}`}>
                                     {timeLeft}s
                                 </span>
                             </div>
@@ -334,12 +334,12 @@ export default function UXAuditGame({ onExit }: { onExit: () => void }) {
                         <div className="text-6xl">{score >= totalSpawned * 0.7 ? "🏆" : score >= totalSpawned * 0.4 ? "🔍" : "🎯"}</div>
 
                         <div>
-                            <h2 className="font-display text-4xl font-bold text-white">
+                            <h2 className="font-display text-4xl font-normal text-white">
                                 Audit Complete
                             </h2>
                             <p className="mt-3 font-mono text-lg text-white/70">
                                 You caught{" "}
-                                <span className="font-bold text-accent">{score}</span>
+                                <span className="font-normal text-accent">{score}</span>
                                 {" / "}
                                 <span className="text-white">{totalSpawned}</span>
                                 {" "}usability issues

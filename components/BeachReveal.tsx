@@ -284,7 +284,7 @@ export default function BeachReveal() {
           GOOD_LABELS.map((label, i) => (
             <motion.span
               key={`good-${i}`}
-              className="pointer-events-none absolute z-10 block rounded-lg bg-white/85 px-3 py-1.5 text-[11.5px] font-semibold text-gray-800 shadow-md backdrop-blur-sm"
+              className="pointer-events-none absolute z-10 block rounded-lg bg-white/85 px-3 py-1.5 text-[11.5px] font-medium text-gray-800 shadow-md backdrop-blur-sm"
               style={{ ...label.pos }}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
@@ -325,7 +325,7 @@ export default function BeachReveal() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 4, transition: { duration: 0.12 } }}
               onClick={reveal}
-              className="flex items-center gap-2 rounded-full bg-white/90 px-5 py-2.5 text-sm font-semibold text-gray-900 shadow-lg backdrop-blur-sm transition-transform hover:scale-105 active:scale-95"
+              className="flex items-center gap-2 rounded-full bg-white/90 px-5 py-2.5 text-sm font-medium text-gray-900 shadow-lg backdrop-blur-sm transition-transform hover:scale-105 active:scale-95"
             >
               👓&nbsp;View Me
             </motion.button>
@@ -337,7 +337,7 @@ export default function BeachReveal() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 4, transition: { duration: 0.12 } }}
               onClick={hide}
-              className="flex items-center gap-2 rounded-full bg-black/55 px-5 py-2.5 text-sm font-semibold text-white shadow-lg backdrop-blur-sm transition-transform hover:scale-105 active:scale-95"
+              className="flex items-center gap-2 rounded-full bg-black/55 px-5 py-2.5 text-sm font-medium text-white shadow-lg backdrop-blur-sm transition-transform hover:scale-105 active:scale-95"
             >
               ✕&nbsp;Remove Shades
             </motion.button>
@@ -399,7 +399,7 @@ export default function BeachReveal() {
             <p
               className={`${caveat.className} text-xl md:text-[28px]`}
               style={{
-                fontWeight: 700,
+                fontWeight: 500,
                 color: "#111827",
                 textShadow:
                   "0 1px 0 rgba(255,255,255,0.95), 0 0 14px rgba(255,255,255,0.75)",

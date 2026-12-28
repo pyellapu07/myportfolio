@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Manrope, DM_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, DM_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import ScrollToTop from "@/components/ScrollToTop";
 
-const manrope = Manrope({
+const geist = Geist({
+  weight: ["300", "400", "500"],
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -85,7 +86,7 @@ export default function RootLayout({
       {/* Extensions (e.g. Demoway) stamp attributes on <body> before hydration; this
           only ignores attribute diffs on this element, not on its children. */}
       <body
-        className={`${manrope.variable} ${dmMono.variable} ${instrumentSerif.variable} antialiased`}
+        className={`${geist.variable} ${dmMono.variable} ${instrumentSerif.variable} antialiased`}
         suppressHydrationWarning
       >
         <Analytics />

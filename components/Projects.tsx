@@ -48,7 +48,7 @@ export default function Projects({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="mt-3 font-display text-4xl font-extrabold tracking-tight text-text md:text-5xl"
+          className="mt-3 font-display text-4xl font-light tracking-tight text-text md:text-5xl"
         >
           Case Studies
         </motion.h2>

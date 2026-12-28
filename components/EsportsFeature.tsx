@@ -162,7 +162,7 @@ export default function EsportsFeature() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="mt-3 font-display text-4xl font-extrabold tracking-tight text-text md:text-5xl"
+          className="mt-3 font-display text-4xl font-light tracking-tight text-text md:text-5xl"
         >
           Creative Direction
         </motion.h2>
@@ -183,7 +183,7 @@ export default function EsportsFeature() {
               style={{ backgroundColor: "#E21833", minHeight: 230 }}
             >
               <div className="relative z-10">
-                <p className="font-bold text-white text-lg leading-tight">Graphic Designer</p>
+                <p className="font-normal text-white text-lg leading-tight">Graphic Designer</p>
                 <p className="mt-0.5 font-sans text-sm text-white/80">@ Terps Esports</p>
               </div>
               <div className="relative z-10 mt-6 flex items-end justify-between">
@@ -216,7 +216,7 @@ export default function EsportsFeature() {
                   {item.icon}
                 </div>
                 <div>
-                  <p className="font-bold text-sm text-text">{item.role}</p>
+                  <p className="font-normal text-sm text-text">{item.role}</p>
                   <p className="font-sans text-xs text-text-muted">{item.org}</p>
                 </div>
               </div>
@@ -259,7 +259,7 @@ export default function EsportsFeature() {
                     sizes="148px"
                   />
                 </div>
-                <p className="text-center font-sans text-[11px] font-bold text-white">Watch the Film</p>
+                <p className="text-center font-sans text-[11px] font-normal text-white">Watch the Film</p>
                 <p className="mt-0.5 text-center font-sans text-[9px] text-white/50">Co-Ed Valorant Intro</p>
               </Link>
 

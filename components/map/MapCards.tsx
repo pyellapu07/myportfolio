@@ -432,7 +432,7 @@ export default function MapCards({ delay = 0, children }: { delay?: number; chil
                   <span className="pointer-events-none absolute inset-0 bg-white transition-opacity duration-300" style={{ opacity: `calc(${haze} * var(--haze-k, 1))` }} />
                 </span>
                 <span
-                  className={`pointer-events-none absolute left-1/2 top-full mt-2.5 -translate-x-1/2 whitespace-nowrap text-[11px] font-bold leading-none tracking-[-0.03em] text-black transition-opacity duration-200`}
+                  className={`pointer-events-none absolute left-1/2 top-full mt-2.5 -translate-x-1/2 whitespace-nowrap text-[11px] font-normal leading-none tracking-[-0.03em] text-black transition-opacity duration-200`}
                   // In the globe only; on the flat map the ring's centre names it.
                   style={{ opacity: on ? "calc(1 - var(--haze-k, 1))" : 0 }}
                 >
@@ -489,7 +489,7 @@ export default function MapCards({ delay = 0, children }: { delay?: number; chil
                   />
                 </span>
                 <span
-                  className={`pointer-events-none absolute left-1/2 top-full mt-2.5 -translate-x-1/2 whitespace-nowrap text-[11px] font-bold leading-none tracking-[-0.03em] text-black transition-opacity duration-200`}
+                  className={`pointer-events-none absolute left-1/2 top-full mt-2.5 -translate-x-1/2 whitespace-nowrap text-[11px] font-normal leading-none tracking-[-0.03em] text-black transition-opacity duration-200`}
                   // In the globe only; on the flat map the ring's centre names it.
                   style={{ opacity: on ? "calc(1 - var(--haze-k, 1))" : 0 }}
                 >
@@ -518,7 +518,7 @@ export default function MapCards({ delay = 0, children }: { delay?: number; chil
                 exit={{ opacity: 0, y: -4, filter: "blur(4px)", transition: { duration: 0.15 } }}
                 transition={{ duration: 0.35, ease: SETTLE }}
               >
-                <p className="text-[17px] font-bold leading-tight tracking-[-0.03em] text-black">{shown.title}</p>
+                <p className="text-[17px] font-normal leading-tight tracking-[-0.03em] text-black">{shown.title}</p>
                 <p className="mt-1.5 text-[12.5px] leading-snug tracking-[-0.01em] text-black/60">
                   {shown.blurb ?? (shown.parent ? `Part of ${shown.role}` : shown.role)}
                 </p>

@@ -215,7 +215,7 @@ export default function CareerGlobe({ roles, active, className = "" }: { roles: 
       ctx.restore();
 
       // Places: visited ones as small rings, the current one lit with a pulse and its name.
-      ctx.font = "600 15px var(--font-manrope), Manrope, sans-serif";
+      ctx.font = "600 15px var(--font-geist), Manrope, sans-serif";
       const drawn = new Set<string>();
       for (let k = 0; k <= chrono; k++) {
         const p = project(stops[k].v, 1);

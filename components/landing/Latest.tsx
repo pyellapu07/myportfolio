@@ -72,7 +72,7 @@ export default function Latest() {
                   className="absolute bottom-4 right-4 top-4 w-[min(440px,calc(100vw-32px))] space-y-3.5 overflow-y-auto overscroll-contain pb-4 pr-1 sm:right-6 sm:top-6"
                 >
                   <div className="flex items-center justify-between px-1 pb-2">
-                    <span className="text-[12px] font-semibold tracking-[-0.01em] text-white/75">Latest · {LATEST.length}</span>
+                    <span className="text-[12px] font-medium tracking-[-0.01em] text-white/75">Latest · {LATEST.length}</span>
                     <button
                       type="button"
                       onClick={() => setOpen(false)}
@@ -95,7 +95,7 @@ export default function Latest() {
                           <img src={item.image} alt="" className="h-[104px] w-[104px] shrink-0 rounded-[3px] object-cover" draggable={false} />
                         )}
                         <span className="flex min-w-0 flex-1 flex-col justify-between py-1">
-                          <span className="line-clamp-3 text-[14.5px] font-semibold leading-[1.35] tracking-[-0.02em] text-black">{item.title}</span>
+                          <span className="line-clamp-3 text-[14.5px] font-medium leading-[1.35] tracking-[-0.02em] text-black">{item.title}</span>
                           <span className="mt-3 text-[11.5px] tracking-[-0.01em] text-black/45">
                             {item.kind} · {item.source} · {item.when}
                           </span>

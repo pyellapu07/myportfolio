@@ -28,7 +28,7 @@ function Hi({ children, color = "yellow" }: { children: React.ReactNode; color?:
 /* ─── Cursive accent ────────────────────────────────────────────────────── */
 function Cur({ children }: { children: React.ReactNode }) {
   return (
-    <span className={`${caveat.className} text-primary text-[1.18em] italic font-bold`}>
+    <span className={`${caveat.className} text-primary text-[1.18em] italic font-normal`}>
       {children}
     </span>
   );
@@ -176,7 +176,7 @@ export default function About() {
         transition={{ delay: 0.08 }}
         className="mt-4"
       >
-        <h2 className="font-heading text-4xl font-bold leading-tight text-text md:text-[3.25rem]">
+        <h2 className="font-heading text-4xl font-normal leading-tight text-text md:text-[3.25rem]">
           Hi, I&apos;m Pradeep.
         </h2>
         <p className="mt-2 font-mono text-sm tracking-wide text-text-secondary">

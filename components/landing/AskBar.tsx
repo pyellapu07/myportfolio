@@ -50,7 +50,7 @@ function Rich({ text }: { text: string }) {
     <>
       {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
         part.startsWith("**") && part.endsWith("**") ? (
-          <span key={i} className="rounded-[3px] bg-black/[0.06] px-1 py-px font-semibold text-black">
+          <span key={i} className="rounded-[3px] bg-black/[0.06] px-1 py-px font-medium text-black">
             {part.slice(2, -2)}
           </span>
         ) : (
@@ -84,7 +84,7 @@ function Answer({ turn, onAsk }: { turn: Turn; onAsk: (q: string) => void }) {
     <div>
       {turn.type === "job_match" && (
         <div className="mb-3 flex items-baseline gap-3">
-          <span className="text-[34px] font-semibold leading-none tracking-[-0.04em] text-black">{turn.pct}%</span>
+          <span className="text-[34px] font-medium leading-none tracking-[-0.04em] text-black">{turn.pct}%</span>
           <span className="text-[13px] font-medium tracking-[-0.02em] text-black/55">{turn.level}</span>
         </div>
       )}
@@ -261,7 +261,7 @@ export default function AskBar({ shown, onActive }: { shown: boolean; onActive?:
               transition={{ duration: 0.45, ease: EASE }}
             >
               <div className="flex items-center justify-between border-b border-black/[0.06] px-5 py-3">
-                <span className="flex items-center gap-2 text-[12px] font-semibold tracking-[-0.01em] text-black/50">
+                <span className="flex items-center gap-2 text-[12px] font-medium tracking-[-0.01em] text-black/50">
                   <SparkleSearch className="h-3.5 w-3.5" />
                   Ask Pradeep
                 </span>
@@ -272,7 +272,7 @@ export default function AskBar({ shown, onActive }: { shown: boolean; onActive?:
               <div ref={scrollRef} data-own-scroll className="max-h-[min(58vh,560px)] space-y-6 overflow-y-auto overscroll-contain px-5 py-5">
                 {turns.map((t, i) => (
                   <div key={i}>
-                    <p className="mb-2 line-clamp-2 text-[12.5px] font-semibold tracking-[-0.015em] text-black/45">{t.q}</p>
+                    <p className="mb-2 line-clamp-2 text-[12.5px] font-medium tracking-[-0.015em] text-black/45">{t.q}</p>
                     <Answer turn={t} onAsk={ask} />
                   </div>
                 ))}
@@ -351,7 +351,7 @@ export default function AskBar({ shown, onActive }: { shown: boolean; onActive?:
                 </div>
               )}
             </div>
-            {isJd && <span className="mb-[9px] hidden shrink-0 text-[11px] font-semibold text-black/45 sm:block">Job fit</span>}
+            {isJd && <span className="mb-[9px] hidden shrink-0 text-[11px] font-medium text-black/45 sm:block">Job fit</span>}
             <button
               type="submit"
               disabled={!ready}

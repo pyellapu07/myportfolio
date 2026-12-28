@@ -79,7 +79,7 @@ export default function PasswordGate({
             <p className="font-mono text-[11px] uppercase tracking-widest text-primary">
               Protected
             </p>
-            <h1 className="text-center font-display text-2xl font-bold text-text">
+            <h1 className="text-center font-display text-2xl font-normal text-text">
               {projectName}
             </h1>
             <p className="text-center text-sm text-text-muted max-w-[260px]">

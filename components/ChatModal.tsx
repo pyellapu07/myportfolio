@@ -127,7 +127,7 @@ export default function ChatModal({ isOpen, onClose }: ChatModalProps) {
             {/* Header */}
             <div className="flex items-start justify-between border-b border-border-light px-6 py-5 md:px-10 md:py-6">
               <div>
-                <h2 className="font-display text-xl font-bold text-text md:text-2xl">
+                <h2 className="font-display text-xl font-normal text-text md:text-2xl">
                   {isRecruiterMode
                     ? "AI-Powered Job Match Analysis"
                     : "Chat with Pradeep\u2019s AI Assistant"}
@@ -225,7 +225,7 @@ export default function ChatModal({ isOpen, onClose }: ChatModalProps) {
                 onClick={handleSubmit}
                 disabled={!input.trim() || loading}
                 className={cn(
-                  "inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50",
+                  "inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-medium text-white transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50",
                   isRecruiterMode
                     ? "bg-success hover:bg-success/90"
                     : "bg-primary hover:bg-primary/90"
@@ -273,7 +273,7 @@ export default function ChatModal({ isOpen, onClose }: ChatModalProps) {
                     <p className="text-sm text-red-700">{error}</p>
                     <button
                       onClick={handleSubmit}
-                      className="mt-2 font-mono text-xs font-semibold text-red-600 underline hover:text-red-700"
+                      className="mt-2 font-mono text-xs font-medium text-red-600 underline hover:text-red-700"
                     >
                       Try again
                     </button>
@@ -306,10 +306,10 @@ export default function ChatModal({ isOpen, onClose }: ChatModalProps) {
                           size={20}
                           className="text-success"
                         />
-                        <span className="font-display text-4xl font-bold text-text">
+                        <span className="font-display text-4xl font-normal text-text">
                           {response.matchPercentage}%
                         </span>
-                        <span className="rounded-full bg-success/10 px-3 py-1 font-mono text-xs font-semibold text-success">
+                        <span className="rounded-full bg-success/10 px-3 py-1 font-mono text-xs font-medium text-success">
                           {response.matchLevel}
                         </span>
                       </div>

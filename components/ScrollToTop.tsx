@@ -51,7 +51,7 @@ export default function ScrollToTop() {
           <button
             onClick={scrollToTop}
             aria-label="Jump to top"
-            className="rounded-md px-3 py-1.5 text-[12px] font-semibold text-white whitespace-nowrap transition-all duration-150 hover:brightness-110 active:scale-95"
+            className="rounded-md px-3 py-1.5 text-[12px] font-medium text-white whitespace-nowrap transition-all duration-150 hover:brightness-110 active:scale-95"
             style={{ backgroundColor: "#6366f1" }}
           >
             Jump to Top

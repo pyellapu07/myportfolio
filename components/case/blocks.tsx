@@ -162,7 +162,7 @@ export function TextRow({ title, children, kicker }: { title: ReactNode; childre
         </motion.h2>
       </div>
       <motion.div
-        className="max-w-[58ch] space-y-5 text-[17px] leading-[1.6] text-white/70 [&_strong]:font-semibold [&_strong]:text-white"
+        className="max-w-[58ch] space-y-5 text-[17px] leading-[1.6] text-white/70 [&_strong]:font-medium [&_strong]:text-white"
         initial={reduce ? false : { opacity: 0, y: 24, filter: "blur(8px)" }}
         whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
         viewport={{ once: true, amount: 0.3 }}
@@ -212,7 +212,7 @@ export function Stat({ value, label, bg, ink = "#fff" }: { value: string; label:
         <span className="text-[15px] font-medium opacity-80">{label}</span>
         {/* Sized to the tile, by character count, so a 2-up and a 3-up both fit. */}
         <span
-          className="whitespace-nowrap font-semibold leading-[0.85] tracking-[-0.04em]"
+          className="whitespace-nowrap font-medium leading-[0.85] tracking-[-0.04em]"
           style={{ fontSize: `min(148px, ${Math.min(42, 165 / Math.max(value.length, 2)).toFixed(1)}cqw)` }}
         >
           <CountUp value={value} />
@@ -231,7 +231,7 @@ export function Statement({ children, bg, ink = "#fff", note }: { children: Reac
       <div className="relative flex min-h-[60vh] flex-col justify-end p-6 md:p-12" style={{ color: ink }}>
         {note && <p className="absolute left-6 top-6 max-w-[34ch] text-[15px] font-medium opacity-75 md:left-12 md:top-12">{note}</p>}
         <motion.p
-          className={`font-semibold ${typeof children === "string" && children.length > 70 ? "max-w-[24ch] text-[clamp(32px,4.2vw,72px)]" : "max-w-[18ch] text-[clamp(40px,6.2vw,104px)]"}`}
+          className={`font-medium ${typeof children === "string" && children.length > 70 ? "max-w-[24ch] text-[clamp(32px,4.2vw,72px)]" : "max-w-[18ch] text-[clamp(40px,6.2vw,104px)]"}`}
           style={{ lineHeight: 0.98, letterSpacing: "-0.035em" }}
           initial={reduce ? false : { y: 40, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
@@ -255,7 +255,7 @@ export function ListTile({ title, items, bg = "#1a1a1c" }: { title: string; item
         <ul className="mt-6 space-y-5">
           {items.map((it) => (
             <li key={it.head} className="border-t border-white/10 pt-4">
-              <p className="text-[18px] font-semibold leading-snug">
+              <p className="text-[18px] font-medium leading-snug">
                 <span className="mr-2 inline-block h-2 w-2 -translate-y-0.5 rounded-full" style={{ background: accent }} />
                 {it.head}
               </p>
@@ -271,7 +271,7 @@ export function ListTile({ title, items, bg = "#1a1a1c" }: { title: string; item
 /** A marker that says the tile below can be played with. */
 export function TryIt({ children = "Try it" }: { children?: ReactNode }) {
   return (
-    <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur">
+    <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[12.5px] font-medium text-white backdrop-blur">
       {children}
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 2.5 9 6 3 9.5z" fill="currentColor" /></svg>
     </span>
@@ -288,7 +288,7 @@ export function LinkTile({ href, src, title, body, bg = "#1a1a1c", tag }: { href
           {tag && <Chip className="absolute left-3 top-3">{tag}</Chip>}
         </div>
         <div className="flex flex-1 flex-col p-5 md:p-6">
-          <p className="flex items-start justify-between gap-4 text-[19px] font-semibold leading-snug tracking-tight">
+          <p className="flex items-start justify-between gap-4 text-[19px] font-medium leading-snug tracking-tight">
             {title}
             <span className="mt-0.5 transition duration-500 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
           </p>

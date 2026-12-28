@@ -130,7 +130,7 @@ export default function TestimonialToast() {
         />
       ) : (
         <div
-          className={`flex h-${size} w-${size} items-center justify-center rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 text-[10px] font-bold text-white ring-1 ring-black/8`}
+          className={`flex h-${size} w-${size} items-center justify-center rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 text-[10px] font-normal text-white ring-1 ring-black/8`}
         >
           {t.initials}
         </div>
@@ -177,7 +177,7 @@ export default function TestimonialToast() {
 
                   {/* Sheet header */}
                   <div className="flex items-center justify-between px-5 pb-3 pt-1">
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400">
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-widest text-neutral-400">
                       What people say
                     </p>
                     <button
@@ -210,14 +210,14 @@ export default function TestimonialToast() {
                                   className="rounded-full object-cover ring-1 ring-black/8"
                                 />
                               ) : (
-                                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 text-[10px] font-bold text-white">
+                                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 text-[10px] font-normal text-white">
                                   {item.initials}
                                 </div>
                               )}
                               <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full border border-white bg-green-400" />
                             </div>
                             <div className="min-w-0">
-                              <p className="font-mono text-[11px] font-semibold leading-tight text-neutral-900">
+                              <p className="font-mono text-[11px] font-medium leading-tight text-neutral-900">
                                 {item.name}
                               </p>
                               <p className="font-mono text-[9px] leading-tight text-neutral-400">
@@ -262,7 +262,7 @@ export default function TestimonialToast() {
                             onClick={() =>
                               setSheetExpanded((prev) => ({ ...prev, [i]: !prev[i] }))
                             }
-                            className="mt-2 font-mono text-[10px] font-semibold text-orange-500 transition-colors active:text-orange-400"
+                            className="mt-2 font-mono text-[10px] font-medium text-orange-500 transition-colors active:text-orange-400"
                           >
                             {isExp ? "read less -" : "read more -"}
                           </button>
@@ -307,7 +307,7 @@ export default function TestimonialToast() {
                     <div className="mb-2.5 flex items-center gap-2.5">
                       <Avatar size={8} />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-mono text-[10.5px] font-semibold leading-tight text-neutral-900">
+                        <p className="truncate font-mono text-[10.5px] font-medium leading-tight text-neutral-900">
                           {t.name}
                         </p>
                         <p className="truncate font-mono text-[9px] leading-tight text-neutral-400">
@@ -348,7 +348,7 @@ export default function TestimonialToast() {
                     </AnimatePresence>
                     <button
                       onClick={() => setExpanded((v) => !v)}
-                      className="mt-2 font-mono text-[10px] font-semibold text-accent transition-colors hover:text-accent/70"
+                      className="mt-2 font-mono text-[10px] font-medium text-accent transition-colors hover:text-accent/70"
                     >
                       {expanded ? "- less" : "read more -"}
                     </button>

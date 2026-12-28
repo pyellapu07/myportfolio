@@ -106,7 +106,7 @@ function PhoneSwitch({ view, onChange }: { view: View; onChange: (v: View) => vo
           type="button"
           onClick={() => onChange(v)}
           aria-pressed={view === v}
-          className={`relative rounded-full px-3 py-1 text-[11.5px] font-semibold tracking-[-0.01em] transition-colors ${view === v ? "text-black" : "text-black/45"}`}
+          className={`relative rounded-full px-3 py-1 text-[11.5px] font-medium tracking-[-0.01em] transition-colors ${view === v ? "text-black" : "text-black/45"}`}
         >
           {view === v && <motion.span layoutId="view-pill-phone" className="absolute inset-0 rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.14)]" />}
           <span className="relative">{label}</span>
@@ -497,7 +497,7 @@ export default function Landing({ view, onView, shown, ready, statementRef, chil
             </span>
           </div>
           <div className="flex flex-col items-center gap-1.5">
-            <Link href="/" className="whitespace-nowrap text-[14px] font-bold tracking-[-0.03em] transition-colors sm:text-[15px]">
+            <Link href="/" className="whitespace-nowrap text-[14px] font-normal tracking-[-0.03em] transition-colors sm:text-[15px]">
               Pradeep Yellapu
             </Link>
             <div className="mt-1 sm:hidden">
@@ -508,7 +508,7 @@ export default function Landing({ view, onView, shown, ready, statementRef, chil
               {view === "spatial" ? (coarse ? TOUCH_HINTS : HINTS)[mode] : "Scroll to browse the work"}
             </p>
           </div>
-          <nav className="flex items-center justify-end gap-3 text-[13px] font-semibold tracking-[-0.02em] sm:gap-8 sm:text-[14px]">
+          <nav className="flex items-center justify-end gap-3 text-[13px] font-medium tracking-[-0.02em] sm:gap-8 sm:text-[14px]">
             <Link href="/about" className="hidden sm:inline">
               Info
             </Link>

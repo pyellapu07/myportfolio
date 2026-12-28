@@ -45,14 +45,14 @@
   /* Fonts */
   --font-heading: var(--font-instrument-serif);
   --font-display: var(--font-instrument-serif);
-  --font-sans: var(--font-manrope);
+  --font-sans: var(--font-geist);
   /* Points at the sans face on purpose. `font-mono` is applied 694 times
      across 40 files, mostly as a texture on eyebrows, labels and metadata
      rather than to align anything, and the monospace it used to resolve to
      read as a different voice mid-sentence. Retargeting the token swaps every
      one of those at once; where digits need to line up, `tabular-nums` does
      that job on the sans face. */
-  --font-mono: var(--font-manrope);
+  --font-mono: var(--font-geist);
 }
 
 * {
@@ -65,7 +65,7 @@ html {
 }
 
 body {
-  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-family: var(--font-geist), system-ui, sans-serif;
   background: var(--color-bg);
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
@@ -115,7 +115,7 @@ body {
   background: var(--color-primary);
   color: white;
   border-radius: 0 0 8px 8px;
-  font-weight: 600;
+  font-weight: 500;
   transition: top 0.2s;
 }
 
@@ -393,7 +393,7 @@ body {
     "SF Pro Display",
     "SF Pro Text",
     "Helvetica Neue",
-    var(--font-manrope),
+    var(--font-geist),
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -541,3 +541,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .orbit-comet { animation: none; }
 }
+
+/* One light grotesk; nothing heavier than 500. */
+strong, b { font-weight: 500; }
+h1, h2, h3, h4 { font-weight: 400; }

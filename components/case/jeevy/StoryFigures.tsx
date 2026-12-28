@@ -39,13 +39,13 @@ export function InventoryLeak() {
       <Tile bg="#141416" className="min-h-[520px]">
         <div className="flex h-full min-h-[520px] flex-col p-6 md:p-10">
           <p className="text-[15px] text-white/55">Production data and PostHog, 60 days before I designed anything</p>
-          <p className="mt-2 text-[clamp(28px,3vw,40px)] font-semibold leading-[1.05] tracking-tight text-white">Where our materials got lost</p>
+          <p className="mt-2 text-[clamp(28px,3vw,40px)] font-medium leading-[1.05] tracking-tight text-white">Where our materials got lost</p>
           <div className="mt-auto space-y-6 pt-10">
             {LEAK.map((s, i) => (
               <div key={s.label}>
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="text-[16px] font-medium text-white/85">{s.label}</span>
-                  <span className="text-[clamp(36px,4vw,56px)] font-semibold leading-none tracking-tight tabular-nums text-white">{s.n}</span>
+                  <span className="text-[clamp(36px,4vw,56px)] font-medium leading-none tracking-tight tabular-nums text-white">{s.n}</span>
                 </div>
                 <div className="mt-2 h-3 overflow-hidden rounded-full bg-white/[0.07]">
                   <motion.div
@@ -66,14 +66,14 @@ export function InventoryLeak() {
         <Tile bg={T} className="min-h-[200px]">
           <div className="flex h-full min-h-[200px] flex-col justify-between p-6 md:p-8 text-white">
             <span className="text-[15px] font-medium opacity-85">Still showing as owed to the shop, with no way to say where</span>
-            <span className="text-[clamp(56px,6vw,96px)] font-semibold leading-[0.85] tracking-[-0.04em]">$971k</span>
+            <span className="text-[clamp(56px,6vw,96px)] font-medium leading-[0.85] tracking-[-0.04em]">$971k</span>
           </div>
         </Tile>
         <Tile bg={PAPER}>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-6 p-6 md:p-8 text-[#15140f]">
             {SIDE.map((s) => (
               <div key={s.l}>
-                <dt className="text-[clamp(24px,2.4vw,34px)] font-semibold leading-none tracking-tight tabular-nums">{s.v}</dt>
+                <dt className="text-[clamp(24px,2.4vw,34px)] font-medium leading-none tracking-tight tabular-nums">{s.v}</dt>
                 <dd className="mt-1.5 text-[14px] leading-snug opacity-65">{s.l}</dd>
               </div>
             ))}
@@ -196,10 +196,10 @@ export function StockFlow() {
       <TryIt>Follow a part</TryIt>
       <div ref={ref} className="grid h-full min-h-[620px] gap-8 p-6 pt-16 md:grid-cols-[1fr_1.1fr] md:p-10">
         <div className="flex flex-col">
-          <p className="text-[clamp(26px,2.6vw,34px)] font-semibold leading-tight tracking-tight text-white">Every state has one owner and one way out</p>
+          <p className="text-[clamp(26px,2.6vw,34px)] font-medium leading-tight tracking-tight text-white">Every state has one owner and one way out</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {PATHS.map((pp, k) => (
-              <button key={pp.key} onClick={() => pick(k)} className="relative rounded-full px-4 py-2 text-[14px] font-semibold">
+              <button key={pp.key} onClick={() => pick(k)} className="relative rounded-full px-4 py-2 text-[14px] font-medium">
                 {k === p && <motion.span layoutId="flow-path" className="absolute inset-0 rounded-full" style={{ background: T }} transition={{ duration: 0.45, ease: EASE }} />}
                 <span className={`relative ${k === p ? "text-white" : "text-white/60 hover:text-white"}`}>{pp.label}</span>
               </button>
@@ -210,7 +210,7 @@ export function StockFlow() {
               <motion.div key={`${p}-${i}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4, ease: EASE }}>
                 {cur.via && <p className="mb-4 max-w-[40ch] text-[16px] leading-relaxed text-white/60">{cur.via}</p>}
                 <span className="inline-flex flex-col rounded-[14px] px-6 py-5" style={{ background: c.bg, color: c.ink }}>
-                  <span className="text-[clamp(28px,3vw,40px)] font-semibold leading-none tracking-tight">{cur.s.name}</span>
+                  <span className="text-[clamp(28px,3vw,40px)] font-medium leading-none tracking-tight">{cur.s.name}</span>
                   <span className="mt-2 text-[16px] opacity-80">{cur.s.where}</span>
                 </span>
                 {cur.s.planned && <p className="mt-3 text-[13.5px] text-white/45">Designed, not built yet.</p>}
@@ -279,13 +279,13 @@ export function WorkspaceZones() {
 
   return (
     <Tile bg={PAPER} className="min-h-[600px]">
-      <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-black/80 px-3 py-1.5 text-[12.5px] font-semibold text-white">Tap a zone, then a filter ▸</span>
+      <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-black/80 px-3 py-1.5 text-[12.5px] font-medium text-white">Tap a zone, then a filter ▸</span>
       <div className="grid h-full min-h-[600px] gap-8 p-6 pt-16 text-[#15140f] md:grid-cols-[1fr_1.35fr] md:p-10">
         <div className="flex flex-col">
-          <p className="text-[clamp(26px,2.6vw,34px)] font-semibold leading-tight tracking-tight">One question, split by the attention it needs</p>
+          <p className="text-[clamp(26px,2.6vw,34px)] font-medium leading-tight tracking-tight">One question, split by the attention it needs</p>
           <AnimatePresence mode="wait">
             <motion.div key={z} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: EASE }} className="mt-6">
-              <p className="text-[18px] font-semibold" style={{ color: T }}>{ZONES[z].t}</p>
+              <p className="text-[18px] font-medium" style={{ color: T }}>{ZONES[z].t}</p>
               <p className="mt-2 max-w-[38ch] text-[16px] leading-relaxed opacity-75">{ZONES[z].b}</p>
             </motion.div>
           </AnimatePresence>
@@ -293,7 +293,7 @@ export function WorkspaceZones() {
             <p className="text-[14px] font-medium opacity-60">Card heights</p>
             <div className="mt-2 inline-flex rounded-full bg-black/[0.07] p-1">
               {[true, false].map((f) => (
-                <button key={String(f)} onClick={() => setFixed(f)} className="relative px-4 py-1.5 text-[14px] font-semibold">
+                <button key={String(f)} onClick={() => setFixed(f)} className="relative px-4 py-1.5 text-[14px] font-medium">
                   {fixed === f && <motion.span layoutId="ws-h" className="absolute inset-0 rounded-full bg-[#15140f]" transition={{ duration: 0.4, ease: EASE }} />}
                   <span className={`relative ${fixed === f ? "text-white" : "opacity-70"}`}>{f ? "Fixed, scroll inside" : "Natural height"}</span>
                 </button>
@@ -319,7 +319,7 @@ export function WorkspaceZones() {
                       tabIndex={0}
                       onClick={(e) => { e.stopPropagation(); setFilter(k); setZ("a"); }}
                       onKeyDown={(e) => { if (e.key === "Enter") { setFilter(k); setZ("a"); } }}
-                      className={`rounded-full px-2.5 py-1 text-[12px] font-semibold ${filter === k ? "bg-[#15140f] text-white" : "bg-black/[0.06]"}`}
+                      className={`rounded-full px-2.5 py-1 text-[12px] font-medium ${filter === k ? "bg-[#15140f] text-white" : "bg-black/[0.06]"}`}
                     >
                       {f}
                     </span>

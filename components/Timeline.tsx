@@ -74,7 +74,7 @@ export default function Timeline() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="mt-4 font-display text-3xl font-bold text-text md:text-4xl"
+          className="mt-4 font-display text-3xl font-normal text-text md:text-4xl"
         >
           Experience & Education
         </motion.h2>
@@ -127,7 +127,7 @@ export default function Timeline() {
                 >
                   {item.period}
                 </span>
-                <h3 className="mt-1.5 font-display text-lg font-bold text-text">
+                <h3 className="mt-1.5 font-display text-lg font-normal text-text">
                   {item.role}
                 </h3>
                 <p className="font-mono text-xs text-text-muted">

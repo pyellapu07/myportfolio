@@ -38,7 +38,7 @@ function RichText({ text, recruiter }: { text: string; recruiter: boolean }) {
             <mark
               key={i}
               className={cn(
-                "rounded-md px-1.5 py-0.5 font-semibold not-italic",
+                "rounded-md px-1.5 py-0.5 font-medium not-italic",
                 recruiter
                   ? "bg-violet-100/80 text-violet-700"
                   : "bg-primary/10 text-primary"
@@ -220,7 +220,7 @@ export default function ChatBar() {
                     : "border-b border-border-light/50"
                 )}>
                   <div>
-                    <h2 className="font-display text-base font-bold text-text">
+                    <h2 className="font-display text-base font-normal text-text">
                       {isRecruiterMode ? "AI Job Match Analysis" : "Chat with Pradeep's AI"}
                     </h2>
                     <p className="mt-0.5 font-mono text-[11px] text-text-muted">
@@ -318,7 +318,7 @@ export default function ChatBar() {
                         <p className="text-xs text-red-700">{error}</p>
                         <button
                           onClick={handleSubmit}
-                          className="mt-1 font-mono text-[11px] font-semibold text-red-600 underline hover:text-red-700"
+                          className="mt-1 font-mono text-[11px] font-medium text-red-600 underline hover:text-red-700"
                         >
                           Try again
                         </button>
@@ -347,11 +347,11 @@ export default function ChatBar() {
                         )}>
                           <div className="mb-3 flex items-center gap-2.5">
                             <SparkIcon size={16} />
-                            <span className="font-display text-2xl font-bold text-text">
+                            <span className="font-display text-2xl font-normal text-text">
                               {response.matchPercentage}%
                             </span>
                             <span className={cn(
-                              "rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold",
+                              "rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium",
                               isRecruiterMode ? "bg-violet-100 text-violet-700" : "bg-success/10 text-success"
                             )}>
                               {response.matchLevel}
