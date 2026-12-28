@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import AgentOrb from "@/components/agent/AgentOrb";
 import { LAND_GRID } from "@/components/map/landGrid";
 import { naturalEarth } from "@/components/map/projection";
 import { PROJECTS } from "@/components/map/projects";
@@ -195,22 +194,14 @@ interface Props {
 type Stage = { draw: (t: number) => number; wave: () => number; dispose: () => void };
 
 export default function GlobeStage({ play, speed, onFlat, onWave, onReady }: Props) {
-  const [orbDone, setOrbDone] = useState(false);
-  // The agent fills most of the globe's inside (its canvas is ~1.45 R; the
-  // bubble takes about two thirds of that).
-  const orbSize = useSyncExternalStore(
-    () => () => {},
-    () => Math.round(Math.min(window.innerHeight * 0.3, window.innerWidth * 0.4) * 1.45),
-    () => 0,
-  );
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<Stage | null>(null);
   const failedRef = useRef(false);
   const onFlatRef = useRef(onFlat);
   const onReadyRef = useRef(onReady);
-  // Three things must land before the intro starts: the scene, the card
-  // textures and the agent. Each ticks this off; the last calls onReady.
-  const pendingRef = useRef(3);
+  // Two things must land before the intro starts: the scene and the card
+  // textures. Each ticks this off; the last calls onReady.
+  const pendingRef = useRef(2);
   const tick = useCallback(() => {
     if (--pendingRef.current === 0) {
       performance.mark("intro:warm");
@@ -679,27 +670,6 @@ export default function GlobeStage({ play, speed, onFlat, onWave, onReady }: Pro
   return (
     <>
       <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
-      {/* The agent sits at the globe's centre while it forms (drawn over the
-          blocks so it stays visible); it leaves as the globe flattens. */}
-      {orbSize > 0 && !orbDone && (
-        <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-          initial={{ opacity: 0, scale: 0.4 }}
-          animate={play ? { opacity: [0, 1, 1, 0], scale: [0.4, 1, 1, 0.6] } : { opacity: 0, scale: 0.4 }}
-          transition={{
-            duration: (GLOBE_FLATTEN_AT + 0.35) / speed,
-            times: [0, 0.45, 0.85, 1],
-            ease: [0.2, 0.6, 0.35, 1],
-            delay: (G.assemble * 0.25) / speed,
-          }}
-          onAnimationComplete={() => play && setOrbDone(true)}
-        >
-          {/* Built from the start (shaders compiled while the intro is quiet),
-              rendered only while the globe is on. */}
-          <AgentOrb size={orbSize} interactive={false} active={play} onReady={tick} />
-        </motion.div>
-      )}
       {/* Lens haze round the frame edges while the blocks drift in */}
       <motion.div
         aria-hidden="true"

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import CustomCursor from "@/components/CustomCursor";
 
 export const metadata: Metadata = {
   title: "TGI In-Season Crop Intelligence Workbench · Pradeep Yellapu",
@@ -10,9 +9,6 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <>
-      <CustomCursor />
-      {children}
-    </>
+<>{children}</>
   );
 }

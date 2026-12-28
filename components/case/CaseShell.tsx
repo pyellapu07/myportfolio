@@ -31,6 +31,32 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
   const [active, setActive] = useState(sections[0]?.id);
   const [menu, setMenu] = useState(false);
   const lenis = useRef<Lenis | null>(null);
+  // The facts card shows only when the whole sidebar fits, so "Next case"
+  // is never pushed below the fold on a short window or a long contents list.
+  const asideRef = useRef<HTMLElement>(null);
+  const factsRef = useRef<HTMLDListElement>(null);
+  const factsH = useRef(0);
+  const [factsOn, setFactsOn] = useState(true);
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const a = asideRef.current;
+    if (!a) return;
+    const fit = () => {
+      if (factsRef.current) factsH.current = factsRef.current.offsetHeight + 12;
+      setFactsOn((on) => {
+        const spare = a.clientHeight - a.scrollHeight;
+        if (on) return spare >= 0;
+        return spare >= factsH.current;
+      });
+    };
+    fit();
+    // Still too tall without the facts: drop the subtitle and kind lines too.
+    const squeeze = () => setCompact(window.innerHeight < 700 && a.scrollHeight > a.clientHeight + 1);
+    requestAnimationFrame(squeeze);
+    const ro = new ResizeObserver(() => { setCompact(false); fit(); requestAnimationFrame(squeeze); });
+    ro.observe(a);
+    return () => ro.disconnect();
+  }, []);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
@@ -108,8 +134,8 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
         </div>
 
         <div className="mx-auto flex max-w-[1680px] gap-4 px-3 pb-4 lg:px-4">
-          <aside className="sticky top-0 hidden h-screen w-[300px] shrink-0 flex-col py-4 lg:flex xl:w-[330px]">
-            <div className="flex items-center gap-4 rounded-2xl bg-white/[0.05] px-5 py-4">
+          <aside ref={asideRef} className="sticky top-0 hidden h-screen w-[300px] shrink-0 flex-col gap-3 overflow-y-auto overscroll-contain py-4 [scrollbar-width:none] lg:flex xl:w-[330px] [&::-webkit-scrollbar]:hidden">
+            <div className="flex shrink-0 items-center gap-4 rounded-2xl bg-white/[0.05] px-5 py-4">
               <Link href="/" className="text-[17px] font-bold tracking-tight">pradeep.</Link>
               <nav className="flex items-center gap-2 text-[13px]">
                 <Link href="/#work" className="font-semibold text-white/85 transition hover:text-white">Work</Link>
@@ -118,20 +144,24 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
               </nav>
             </div>
 
-            <div className="mt-14 pl-5">
+            <div className="mt-[clamp(12px,4.5vh,48px)] pl-5">
               <h1 className="text-[27px] font-semibold leading-[1.12] tracking-tight">{meta.title}</h1>
-              <p className="text-[27px] font-medium leading-[1.12] tracking-tight text-white/40">{meta.subtitle}</p>
-              <p className="mt-4 text-[13px] font-medium text-white/60">
-                {meta.kind} · {meta.year}
-              </p>
+              {!compact && (
+                <>
+                  <p className="text-[27px] font-medium leading-[1.12] tracking-tight text-white/40">{meta.subtitle}</p>
+                  <p className="mt-4 text-[13px] font-medium text-white/60">
+                    {meta.kind} · {meta.year}
+                  </p>
+                </>
+              )}
             </div>
 
-            <div className="relative mt-12 pl-5">
+            <div className="relative mt-[clamp(8px,3.5vh,40px)] pl-5">
               {/* A rail that fills as you read. */}
               <div className="absolute bottom-1 left-0 top-1 w-[3px] overflow-hidden rounded-full bg-white/[0.07]">
                 <motion.div className="h-full w-full origin-top rounded-full" style={{ scaleY: progress, background: meta.accent }} />
               </div>
-              <ul className="space-y-[6px]">
+              <ul className="space-y-[clamp(0px,0.5vh,6px)]">
                 {sections.map((s) => {
                   const on = s.id === active;
                   return (
@@ -140,7 +170,7 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
                         <motion.span
                           animate={{ x: on ? 14 : 0, color: on ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.42)" }}
                           transition={{ duration: 0.5, ease: EASE }}
-                          className="text-[17px] group-hover:!text-white/80"
+                          className="text-[clamp(15px,1.9vh,17px)] group-hover:!text-white/80"
                         >
                           {s.label}
                         </motion.span>
@@ -154,7 +184,8 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
               </ul>
             </div>
 
-            <dl className="mt-auto grid grid-cols-2 gap-x-4 gap-y-4 rounded-2xl bg-white/[0.04] p-5">
+            {factsOn && (
+            <dl ref={factsRef} className={`mt-auto grid shrink-0 grid-cols-2 gap-x-4 gap-y-3 rounded-2xl bg-white/[0.04] p-5`}>
               {meta.facts.map((f) => (
                 <div key={f.label}>
                   <dt className="text-[12px] text-white/40">{f.label}</dt>
@@ -162,8 +193,9 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
                 </div>
               ))}
             </dl>
+            )}
             {meta.next && (
-              <Link href={meta.next.href} className="group mt-2 flex items-center justify-between rounded-2xl bg-white/[0.04] px-5 py-4 transition hover:bg-white/[0.08]">
+              <Link href={meta.next.href} className={`group flex shrink-0 items-center justify-between rounded-2xl ${factsOn ? "" : "mt-auto"} bg-white/[0.04] px-5 py-4 transition hover:bg-white/[0.08]`}>
                 <span>
                   <span className="block text-[12px] text-white/40">Next case</span>
                   <span className="text-[15px] font-medium">{meta.next.title}</span>

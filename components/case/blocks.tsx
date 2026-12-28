@@ -183,9 +183,15 @@ export function Stat({ value, label, bg, ink = "#fff" }: { value: string; label:
   const accent = useAccent();
   return (
     <Tile bg={bg ?? accent} aspect="4/3">
-      <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-8" style={{ color: ink }}>
+      <div className="@container absolute inset-0 flex flex-col justify-between p-6 md:p-8" style={{ color: ink }}>
         <span className="text-[15px] font-medium opacity-80">{label}</span>
-        <span className="text-[clamp(64px,9vw,148px)] font-semibold leading-[0.85] tracking-[-0.04em]">{value}</span>
+        {/* Sized to the tile, by character count, so a 2-up and a 3-up both fit. */}
+        <span
+          className="whitespace-nowrap font-semibold leading-[0.85] tracking-[-0.04em]"
+          style={{ fontSize: `min(148px, ${Math.min(42, 165 / Math.max(value.length, 2)).toFixed(1)}cqw)` }}
+        >
+          {value}
+        </span>
       </div>
     </Tile>
   );
