@@ -170,19 +170,24 @@ export default function JeevyCase() {
 
       <Section id="outcome">
         <Grid cols={3}>
-          <Stat value="96%" label="Faster BOM to RFQ, 48 hours to 12 minutes" />
-          <Stat value="$0" label="Unapproved spend after the gate" bg="#1a1a1c" />
-          <Stat value="2" label="Fabrication plants running it" bg={PAPER} ink="#0c0c0d" />
+          <Stat value="273" label="Jobs run through it, 73 of them invoiced" />
+          <Stat value="$3.84M" label="Of material ordered on the active jobs" bg="#1a1a1c" />
+          <Stat value="114" label="Vendors in one directory instead of inboxes" bg={PAPER} ink="#0c0c0d" />
+        </Grid>
+        <Grid cols={3}>
+          <Stat value="$283K" label="Of work outsourced to partner shops on 12 jobs" bg="#1a1a1c" />
+          <Stat value="58" label="Bids sent in by 24 people at partner shops" bg={PAPER} ink="#0c0c0d" />
+          <Stat value="364" label="Signed-in people since September, outside our test accounts" />
         </Grid>
         <TextRow title="What a second plant taught me">
           <p>
-            Rolling Jeevy out to a partner plant was the real test. Their shop leads didn&rsquo;t want custom forks, they wanted clarity, and flexible columns and plate nesting gave them room without touching the schema.
+            Rolling Jeevy out to a partner plant was the real test. Their shop leads didn&rsquo;t want custom forks, they wanted clarity, and columns they could add themselves gave them room without a schema change.
           </p>
           <p>
             Enterprise design is systems architecture. When database constraints and shop-floor constraints move to the same rhythm, software stops being overhead and starts multiplying what the crew can do.
           </p>
         </TextRow>
-        <Media src="/jeevy/team-onsite-cleburne.jpg" alt="Vinay Konuru, Sai Tangudu and Pradeep on site in Cleburne" bg="#1a1a1c" aspect="16/10" chip="On site in Cleburne" />
+        <Media src="/jeevy/team-onsite-cleburne.jpg" alt="Pradeep on site in Cleburne with the VP of Technology and an engineer" bg="#1a1a1c" aspect="16/10" chip="On site in Cleburne" />
       </Section>
     </CaseShell>
   );
