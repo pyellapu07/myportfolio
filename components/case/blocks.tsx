@@ -273,3 +273,24 @@ export function LinkTile({ href, src, title, body, bg = "#1a1a1c", tag }: { href
     </Tile>
   );
 }
+
+/** The 30-second read: who, what I owned, and the result, before any story. */
+export function Summary({ items, outcome }: { items: { label: string; value: ReactNode }[]; outcome?: ReactNode }) {
+  return (
+    <div className="grid gap-8 border-t border-white/10 px-2 pb-16 pt-6 md:grid-cols-2 md:gap-10 md:px-6 md:pb-20">
+      {outcome ? (
+        <p className="max-w-[24ch] text-[26px] font-normal leading-[1.2] tracking-tight md:text-[30px]">{outcome}</p>
+      ) : (
+        <span />
+      )}
+      <dl className="grid grid-cols-2 gap-x-8 gap-y-6">
+        {items.map((f) => (
+          <div key={f.label}>
+            <dt className="text-[13px] text-white/45">{f.label}</dt>
+            <dd className="mt-1 text-[15px] leading-snug text-white/85">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}

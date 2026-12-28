@@ -1,193 +1,191 @@
 import CaseShell, { type CaseMeta } from "@/components/case/CaseShell";
-import { Grid, LinkTile, ListTile, Media, Section, Stat, Statement, TextRow } from "@/components/case/blocks";
+import { Grid, LinkTile, ListTile, Media, Section, Stat, Summary, TextRow } from "@/components/case/blocks";
 import { GlareLadder, GloveTargets, SteelSchedule } from "@/components/case/jeevy/Interactives";
 
 const T = "#C25E43";
 const PAPER = "#f3efe9";
+const INK = "#1a1a1c";
 
 const meta: CaseMeta = {
   title: "Jeevy OS",
-  subtitle: "Software for the hangar",
+  subtitle: "The system a fabrication shop runs on",
   kind: "Aerospace fabrication",
-  year: "2025",
+  year: "2025 to now",
   accent: T,
-  facts: [
-    { label: "Role", value: "Lead product design and systems" },
-    { label: "Where", value: "Cleburne, Texas" },
-    { label: "Team", value: "VP Technology, engineering, shop ops" },
-    { label: "Scope", value: "Six engines, one ledger" },
-  ],
-  next: { href: "/work/hack4impact", title: "Hack4Impact" },
+  facts: [],
+  next: { href: "/work/tgi", title: "TGI" },
 };
 
 const sections = [
-  { id: "challenge", label: "Challenge" },
-  { id: "floor", label: "The floor" },
-  { id: "loop", label: "Closed loop" },
-  { id: "system", label: "Design system" },
-  { id: "governance", label: "Governance" },
-  { id: "engines", label: "Deep dives" },
-  { id: "outcome", label: "Outcome" },
+  { id: "overview", label: "Overview" },
+  { id: "problem", label: "Problem" },
+  { id: "constraints", label: "Constraints" },
+  { id: "decisions", label: "Decisions" },
+  { id: "product", label: "The product" },
+  { id: "results", label: "Results" },
+  { id: "deep-dives", label: "Deep dives" },
+  { id: "reflection", label: "Reflection" },
 ];
 
-const LATER = [
-  { href: "/work/jeevy-os/inventory-revamp", src: "/thumbs/jeevy-inventory.webp", title: "Inventory", body: "I redesigned and built everything that happens after a fabrication shop buys something, from knowing a box is coming to handing parts out to a job, and shipped it in a month.", status: "Live" },
-  { href: "/work/jeevy-os/shop-ranking", src: "/jeevy/shop-ranking/ranked-shop-picker.webp", title: "Shop Ranking", body: "I replaced picking the shops you remember with a picker, a dashboard and one shops list that show their working.", status: "In review" },
-  { href: "/work/jeevy-os/telemetry", src: "/thumbs/jeevy-os.webp", title: "UX Telemetry", body: "I gave the product team its first real look at how people use the portal, without letting export-controlled data leave it.", status: "Live" },
-  { href: "/work/jeevy-os/partner-network", src: "/jeevy/partner-network/new-packet-hub.webp", title: "Partner Network", body: "I redesigned how we split jobs into packets and send them to partner shops, from AND/OR shop search to PM sign-off on every offer.", status: "In staging" },
-  { href: "/work/jeevy-os/my-workspace", src: "/jeevy/my-workspace/workspace-dark-overview.webp", title: "My Workspace", body: "I built a personal landing page for shop leads that routes blockers, mentions and due deliveries to the one person who needs them.", status: "Live" },
-  { href: "/work/jeevy-os/bom-trees-tasking", src: "/jeevy/bom-trees-tasking/fire-tower-planning-canvas.webp", title: "BOM Trees & Work Orders", body: "I designed how a fabrication shop plans what it builds as a tree of work orders while the floor keeps working in work streams, with one gate to the kiosk.", status: "Built, not shipped" },
-  { href: "/work/jeevy-os/command-center", src: "/jeevy/command-center/legacy-project-page.webp", title: "Command Center", body: "I turned a static form of project fields into a three tab command center with a live gross profit statement, after building it five times and deleting most of it.", status: "Live" },
-];
-
-const ENGINES = [
-  { href: "/work/jeevy-os/shop-kiosk-feedback", src: "/thumbs/jeevy-kiosk.webp", title: "Shop-floor kiosk", body: "Six-digit PIN sign-in, break arithmetic that can't drift, and blocker notes for the person holding the torch." },
-  { href: "/work/jeevy-os/blueprint-cad-manager", src: "/thumbs/jeevy-blueprint.webp", title: "Blueprint and CAD manager", body: "Scrapping my own prototype for the file-explorer model the shop lead actually uses, with in-browser 2D and 3D." },
-  { href: "/work/jeevy-os/industrial-design-system", src: "/thumbs/jeevy-design-system.webp", title: "Industrial design system", body: "101 semantic tokens, a glare-proof surface ladder, and what migrating 31 production files taught me." },
-  { href: "/work/jeevy-os/tasking-cpm-engine", src: "/thumbs/jeevy-tasking.webp", title: "Tasking and critical path", body: "Supplier delivery dates as hard predecessors in a forward Gantt, plus inventory pooled across projects." },
-  { href: "/work/jeevy-os/deliverables-map-dashboard", src: "/thumbs/jeevy-deliverables.webp", title: "Deliverables map and dashboard", body: "Map each skid once and the tasks, milestones and cash-flow view derive from it." },
+const STORIES = [
+  { href: "/work/jeevy-os/inventory-revamp", src: "/thumbs/jeevy-inventory.webp", title: "Inventory", body: "Everything after a purchase order, from the box arriving to parts going out to a job. Designed, built and shipped in a month.", status: "Live" },
+  { href: "/work/jeevy-os/partner-network", src: "/jeevy/partner-network/new-packet-hub.webp", title: "Partner Network", body: "How we split a job into packets and send them to partner shops. $283K of work has gone out this way.", status: "In staging" },
+  { href: "/work/jeevy-os/shop-ranking", src: "/jeevy/shop-ranking/ranked-shop-picker.webp", title: "Shop Ranking", body: "A shop picker that shows why each shop ranks where it does, instead of picking the shops you remember.", status: "In review" },
+  { href: "/work/jeevy-os/my-workspace", src: "/jeevy/my-workspace/workspace-dark-overview.webp", title: "My Workspace", body: "One landing page per person that routes blockers, mentions and due deliveries to the one who needs them.", status: "Live" },
+  { href: "/work/jeevy-os/command-center", src: "/jeevy/command-center/financials-pnl-dark.webp", title: "Command Center", body: "A project page with a live gross profit statement. I built it five times and deleted most of it.", status: "Live" },
+  { href: "/work/jeevy-os/bom-trees-tasking", src: "/jeevy/bom-trees-tasking/fire-tower-planning-canvas.webp", title: "BOM Trees and Work Orders", body: "Planning a build as a tree of work orders while the floor keeps working in work streams.", status: "Built, not shipped" },
+  { href: "/work/jeevy-os/telemetry", src: "/thumbs/jeevy-os.webp", title: "UX Telemetry", body: "The team's first real view of how people use the portal, without export-controlled data leaving it.", status: "Live" },
 ];
 
 export default function JeevyCase() {
   return (
     <CaseShell meta={meta} sections={sections}>
-      <Section id="challenge">
+      <Section id="overview">
         <Media src="/thumbs/jeevy-os.mp4" alt="Jeevy OS in use" bg={T} aspect="16/9" chip="Jeevy OS" />
-        <TextRow title="When software fails here, a welding crew stands idle">
-          <p>
-            For twelve weeks in Cleburne, Texas, I led product design and systems architecture for Jeevy OS, the operating system for a shop building <strong>multi-ton cryogenic process skids</strong> and launch infrastructure for a commercial space customer.
-          </p>
-          <p>
-            Before it, the bill of materials lived in a <strong>15-tab Google Sheet</strong> tracking $800,036.25 of steel, pipe, valves and instruments. One bad edit in a formula cell could quietly distort margins on a whole build. When steel reached the dock, it went on a whiteboard the buyers in the front office never saw.
-          </p>
-        </TextRow>
-        <Grid>
-          <Stat value="$800k" label="Of material tracked in one spreadsheet" />
-          <Stat value="15" label="Tabs, no change log" bg="#1a1a1c" />
+        <Summary
+          outcome="I designed the system a $6.8M aerospace fabrication shop now runs its jobs, purchasing and partner work on."
+          items={[
+            { label: "Company", value: "Jeevy, Cleburne, Texas" },
+            { label: "Role", value: "Lead product designer, design and front end" },
+            { label: "I owned", value: "Product design, the design system, inventory, outsourcing and workspace" },
+            { label: "Team", value: "VP of Technology, engineers, shop operations lead" },
+            { label: "Timeline", value: "2025 to now" },
+            { label: "Platforms", value: "Web app and shop-floor kiosk" },
+          ]}
+        />
+        <Grid cols={3}>
+          <Stat value="$6.8M" label="Contract value on the 91 active jobs it runs" />
+          <Stat value="$3.84M" label="Of material ordered through it on those jobs" bg={INK} />
+          <Stat value="273" label="Jobs since launch, 73 of them invoiced" bg={PAPER} ink="#0c0c0d" />
         </Grid>
-        <Media src="/jeevy/skid-delivery-launch-site.jpg" alt="A finished skid loaded for the run to the launch site" bg="#1a1a1c" aspect="16/9" chip="Delivery day" />
       </Section>
 
-      <Section id="floor">
-        <TextRow title="Software from quiet offices assumes clean hands">
-          <p>I started on the floor, not in Figma, with the shop operations lead and the welding crew. Three things broke every assumption I had brought with me.</p>
+      <Section id="problem">
+        <TextRow title="The shop ran $800k of material from a spreadsheet and a whiteboard">
           <p>
-            <strong>Gloves.</strong> Fitters wear thick leather gauntlets, so a 20px button can&rsquo;t be hit. <strong>Glare.</strong> Metal-halide lights wash grey-on-grey interfaces into smears. <strong>Noise.</strong> Over plasma cutters nobody can shout a blocker across the bay, so it has to travel digitally.
+            Jeevy builds multi-ton cryogenic skids and launch infrastructure for a commercial launch customer. When I joined, the bill of materials lived in a <strong>15-tab Google Sheet tracking $800,036.25</strong> of steel, pipe and valves.
+          </p>
+          <p>
+            Deliveries went on a whiteboard the buyers never saw. One bad edit in a formula cell could change the margin on a whole build, and nobody would know until the invoice.
           </p>
         </TextRow>
-        <Grid>
-          <Media src="/jeevy/interview-groundstaff-weld-shop.jpg" alt="Field research with the crew in the welding bays" bg="#1a1a1c" aspect="4/3" chip="Field research" />
-          <Media src="/jeevy/cleburne-hangar-skid-handoff.jpg" alt="A skid handoff inside the Cleburne hangar" bg="#1a1a1c" aspect="4/3" chip="The hangar" />
-        </Grid>
-        <GloveTargets />
+        <Media src="/jeevy/mat-legacy-quote-sheet.webp" alt="The 15-tab bill of materials spreadsheet the shop ran on before Jeevy" bg={PAPER} aspect="1894/981" fit="contain" pad={24} chip="Before: the $800k spreadsheet" />
       </Section>
 
-      <Section id="loop">
-        <TextRow title="Sourcing, inventory, drawings and schedule are one physical loop">
+      <Section id="constraints">
+        <TextRow title="Office software breaks on a fabrication floor">
+          <p>I started on the floor with the shop operations lead and the welding crew, not in Figma. Four constraints shaped everything after that.</p>
+          <ul className="list-disc space-y-2 pl-5">
+            <li><strong>Gloves.</strong> Fitters wear leather gauntlets. A 20px button cannot be hit.</li>
+            <li><strong>Glare.</strong> Metal-halide lights wash grey-on-grey screens out.</li>
+            <li><strong>Noise.</strong> Nobody can shout a blocker over a plasma cutter, so it has to travel in the app.</li>
+            <li><strong>Live jobs.</strong> The shop could not stop to migrate. Every release had to land mid-build.</li>
+          </ul>
+        </TextRow>
+        <Grid>
+          <Media src="/jeevy/interview-groundstaff-weld-shop.jpg" alt="Field research with the crew in the welding bays" bg={INK} aspect="4/3" chip="Field research" />
+          <Media src="/jeevy/cleburne-hangar-skid-handoff.jpg" alt="A skid handoff inside the Cleburne hangar" bg={INK} aspect="4/3" chip="The hangar" />
+        </Grid>
+      </Section>
+
+      <Section id="decisions">
+        <TextRow title="I made supplier delivery dates hard limits on the schedule">
           <p>
-            Industrial software usually treats procurement as an accounting chore. I built Jeevy around one rule instead: <strong>steel dictates the schedule</strong>.
+            Most shop software treats purchasing as accounting. I tied it to the schedule instead: a weld cannot be planned for Tuesday if its flange arrives Thursday.
           </p>
           <p>
-            In the critical path engine, verified dock dates are <strong>hard predecessors</strong>. A weld can&rsquo;t be scheduled for Tuesday if the flange arrives Thursday. Six engines feed that loop, from the ledger to the kiosk.
+            The trade-off is that plans look later on day one. They also stop being wrong, which the shop lead cared about more.
           </p>
         </TextRow>
         <SteelSchedule />
-        <Media src="/jeevy/prod-tasking-gantt-v.webp" alt="The production Gantt with task bars held back by supplier delivery dates" bg={PAPER} aspect="1914/903" fit="contain" pad={28} chip="In production" />
-      </Section>
 
-      <Section id="system">
-        <TextRow title="Design tokens that survive the shop floor">
+        <TextRow title="I put the $1,000 sign-off in the database, not on the screen">
           <p>
-            I built and published the Jeevy Industrial Design System: <strong>101 semantic tokens</strong>, each tied to an ergonomic rule.
+            Any purchase order over $1,000 needs a manager&rsquo;s approval. I enforced it on the server, so no screen, script or rushed buyer can skip it. Shops can set their own limit from $250 to $10,000.
           </p>
           <p>
-            Elevation comes from a <strong>monotonic surface ladder</strong>, stepped lightness instead of shadows, because shadows vanish under glare. Buttons look 28px tall in dense tables but answer inside an invisible <strong>44px hit area</strong>. And terracotta is a scalpel: one primary action per surface.
+            It is slower to change than a UI rule. That is the point.
+          </p>
+        </TextRow>
+        <Media src="/jeevy/inventory-revamp/new-po.mp4" alt="Raising a purchase order in the current Jeevy design" bg={INK} aspect="16/9" fit="contain" chip="Raising a PO" />
+
+        <TextRow title="I designed for gloves and glare before I designed screens">
+          <p>
+            The Jeevy design system has <strong>101 semantic tokens</strong>, each tied to a floor rule. Depth comes from stepped surface lightness instead of shadows, because shadows vanish under glare.
+          </p>
+          <p>
+            Buttons look 28px tall in dense tables but answer inside a <strong>44px hit area</strong>. Terracotta is reserved for one primary action per screen.
           </p>
         </TextRow>
         <Grid>
+          <GloveTargets />
           <GlareLadder />
-          <Stat value="101" label="Semantic tokens" bg={PAPER} ink="#0c0c0d" />
         </Grid>
-        <Media src="/jeevy/ds-button-matrix.webp" alt="Every token-bound button variant and state in Figma" bg="#ffffff" aspect="1920/812" fit="contain" pad={24} chip="750 button variants" />
-        <Grid cols={3}>
-          <Media src="/jeevy/ds-input-set.webp" alt="Input set" bg={PAPER} aspect="1/1" fit="contain" pad={20} chip="Inputs" />
-          <Media src="/jeevy/ds-indicator-set.webp" alt="Indicator set" bg="#1a1a1c" aspect="1/1" fit="contain" pad={20} chip="Indicators" />
-          <Media src="/jeevy/ds-compliance-panel.webp" alt="Compliance panel" bg={PAPER} aspect="1/1" fit="contain" pad={20} chip="Compliance" />
-        </Grid>
+        <Media src="/jeevy/ds-v11/surface-ladder-status-tints.webp" alt="The surface ladder and status tints in the current design system" bg={INK} aspect="1600/930" fit="contain" pad={20} chip="Surface ladder" />
       </Section>
 
-      <Section id="governance">
-        <TextRow title="A governance model, not a set of screens">
-          <p>
-            The floor optimizes for throughput, procurement for price and lead time, and engineering answers to the customer&rsquo;s revision-controlled drawings. Each kept its own version of the truth, and money leaked through the gaps.
-          </p>
-          <p>
-            The <strong>deliverables map</strong> connects them. A manager maps each skid once, and tasks, milestones and material allocations derive from that one structure, so the BOM the dock receives against is the one engineering revised and procurement priced.
-          </p>
+      <Section id="product">
+        <TextRow title="What the shop uses today">
+          <p>Every screen below is the current design in production or staging.</p>
         </TextRow>
+        <Media src="/jeevy/inventory-revamp/receive-before-after.webp" alt="Receiving a delivery, before and after the inventory redesign" bg={PAPER} aspect="1920/780" fit="contain" pad={20} chip="Receiving, before and after" />
         <Grid>
-          <ListTile
-            title="Decisions"
-            items={[
-              { head: "One BOM revision, everywhere", body: "A partner shop lost $50,000 working from mismatched BOM files. Here every team reads the same ledger." },
-              { head: "Milestones are not tasks", body: "Customers see “70% done on skid 1 piping”. The shop sees “weld 4 of this spool”. The model keeps them apart." },
-              { head: "Deploy per workstream", body: "Updating skid 2 never interrupts a welder signed in on skid 1." },
-            ]}
-          />
-          <ListTile
-            title="Margin controls"
-            items={[
-              { head: "Spend gate in the schema", body: "Over $1,000 needs approval, enforced by a PostgreSQL check constraint, not a UI rule. Unapproved spend went to zero." },
-              { head: "Auditable sourcing", body: "BOM to RFQ in under 12 minutes instead of about 48 hours, with every movement in an append-only ledger." },
-              { head: "Capital in transit, visible", body: "The dashboard follows material from ordered to received to signed off." },
-            ]}
-          />
+          <Media src="/jeevy/partner-network/pm-review-offer-held.webp" alt="A project manager reviewing a partner shop's offer" bg={INK} aspect="16/10" fit="contain" pad={16} chip="Partner offers" />
+          <Media src="/jeevy/shop-ranking/ranked-shop-picker.webp" alt="The ranked partner shop picker" bg={INK} aspect="16/10" fit="contain" pad={16} chip="Shop ranking" />
         </Grid>
-        <Media src="/jeevy/dm-deliverables-map.webp" alt="The deliverables map canvas" bg={PAPER} aspect="16/9" fit="contain" pad={28} chip="Deliverables map" />
-        <Statement bg={PAPER} ink="#0c0c0d" note="What the build kept teaching me">A sleek modal can&rsquo;t fix a broken schema.</Statement>
+        <Grid>
+          <Media src="/jeevy/command-center/financials-pnl-dark.webp" alt="A project's live gross profit statement" bg={INK} aspect="16/10" fit="contain" pad={16} chip="Live job P&L" />
+          <Media src="/jeevy/inventory-revamp/to-buy-by-vendor.webp" alt="Parts to buy, grouped by vendor" bg={PAPER} aspect="16/10" fit="contain" pad={16} chip="To buy, by vendor" />
+        </Grid>
+        <Media src="/jeevy/my-workspace/workspace-dark-overview.webp" alt="My Workspace, the personal landing page" bg={INK} aspect="1810/611" fit="contain" pad={16} chip="My Workspace" />
       </Section>
 
-      <Section id="engines">
-        <TextRow title="The first engines, each its own deep dive">
-          <p>Each engine has a full write-up with the research, the trade-offs and the screens. Start anywhere.</p>
-        </TextRow>
-        <Grid cols={3}>
-          {ENGINES.map((e) => (
-            <LinkTile key={e.href} {...e} />
-          ))}
-        </Grid>
-        <TextRow title="What I&rsquo;ve built since">
+      <Section id="results">
+        <TextRow title="Partner shops now bid on our overflow work">
           <p>
-            The platform kept growing after the first six engines: an inventory counter, a partner network for outsourcing work, telemetry so we decide from evidence, and a personal workspace for everyone on the floor. Newest first, and each one says plainly whether it is <strong>live, in review or not shipped</strong>.
+            When the floor is full, we split a job into packets and send them to partner shops. <strong>$283K of work</strong> has gone out that way on 12 active jobs. In a sample of 11 of those jobs, 12 packets were awarded to 9 different shops.
+          </p>
+          <p>
+            Since September, <strong>364 people</strong> from 175 email domains have signed in, not counting our test accounts. The new inventory went live on Dec 13, so its first real read is in January. I will publish it then, whichever way it goes.
           </p>
         </TextRow>
         <Grid cols={3}>
-          {LATER.map((e) => (
+          <Stat value="$283K" label="Of work sent to partner shops on 12 jobs" bg={INK} />
+          <Stat value="58" label="Bids back from 24 people at partner shops" bg={PAPER} ink="#0c0c0d" />
+          <Stat value="114" label="Vendors in one directory instead of inboxes" />
+        </Grid>
+      </Section>
+
+      <Section id="deep-dives">
+        <TextRow title="Each part has its own case study">
+          <p>Newest first. Each one says plainly whether it is live, in review or not shipped.</p>
+        </TextRow>
+        <Grid cols={3}>
+          {STORIES.map((e) => (
             <LinkTile key={e.href} href={e.href} src={e.src} title={e.title} body={e.body} tag={e.status} />
           ))}
         </Grid>
       </Section>
 
-      <Section id="outcome">
-        <Grid cols={3}>
-          <Stat value="$6.8M" label="Contract value on the 91 active jobs it runs" />
-          <Stat value="$3.84M" label="Of material ordered through it on those jobs" bg="#1a1a1c" />
-          <Stat value="273" label="Jobs since launch, 73 of them invoiced" bg={PAPER} ink="#0c0c0d" />
-        </Grid>
-        <Grid cols={3}>
-          <Stat value="$283K" label="Of work sent to partner shops on 12 jobs" bg="#1a1a1c" />
-          <Stat value="58" label="Bids back from 24 people at partner shops" bg={PAPER} ink="#0c0c0d" />
-          <Stat value="364" label="People signed in since September, test accounts excluded" />
-        </Grid>
-        <TextRow title="What a second plant taught me">
+      <Section id="reflection">
+        <TextRow title="What I would do differently">
           <p>
-            Rolling Jeevy out to a partner plant was the real test. Their shop leads didn&rsquo;t want custom forks, they wanted clarity, and columns they could add themselves gave them room without a schema change.
+            Part of what broke inventory later was mine. In the summer I put item details, order history, quotes, the PO view and the catalog into one 360px panel. It went live early, nobody owned the whole flow, and about 100 commits later it had many ways in and no clear path through. Now every flow I ship has one owner before it goes live.
           </p>
           <p>
-            Enterprise design is systems architecture. When database constraints and shop-floor constraints move to the same rhythm, software stops being overhead and starts multiplying what the crew can do.
+            Rolling out to a second plant taught me the rest. Their leads did not want custom features. They wanted columns they could add themselves, without a schema change.
           </p>
         </TextRow>
-        <Media src="/jeevy/team-onsite-cleburne.jpg" alt="Pradeep on site in Cleburne with the VP of Technology and an engineer" bg="#1a1a1c" aspect="16/10" chip="On site in Cleburne" />
+        <ListTile
+          title="Still open"
+          bg={INK}
+          items={[
+            { head: "Inventory adoption", body: "Live since Dec 13. The 30-day read is due around Jan 12." },
+            { head: "Partner Network", body: "The redesign is in staging, not yet released." },
+            { head: "BOM trees", body: "Built and tested, waiting on the shop's planning process." },
+          ]}
+        />
+        <Media src="/jeevy/team-onsite-cleburne.jpg" alt="Pradeep on site in Cleburne with the VP of Technology and an engineer" bg={INK} aspect="16/10" chip="On site in Cleburne" />
       </Section>
     </CaseShell>
   );
