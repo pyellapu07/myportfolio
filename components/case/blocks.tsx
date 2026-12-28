@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useAccent } from "./CaseShell";
 
 const EASE = [0.16, 0.84, 0.24, 1] as const;
@@ -153,8 +153,8 @@ export function TextRow({ title, children, kicker }: { title: ReactNode; childre
         {kicker && <p className="mb-2 text-[14px] font-medium text-white/45">{kicker}</p>}
         <motion.h2
           className="max-w-[22ch] text-[26px] font-normal leading-[1.15] tracking-tight md:text-[30px]"
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={reduce ? false : { opacity: 0, y: 24, filter: "blur(10px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.9, ease: EASE }}
         >
@@ -163,8 +163,8 @@ export function TextRow({ title, children, kicker }: { title: ReactNode; childre
       </div>
       <motion.div
         className="max-w-[58ch] space-y-5 text-[17px] leading-[1.6] text-white/70 [&_strong]:font-semibold [&_strong]:text-white"
-        initial={reduce ? false : { opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={reduce ? false : { opacity: 0, y: 24, filter: "blur(8px)" }}
+        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.9, ease: EASE, delay: 0.08 }}
       >
@@ -176,6 +176,31 @@ export function TextRow({ title, children, kicker }: { title: ReactNode; childre
 
 export function Grid({ cols = 2, children }: { cols?: 2 | 3; children: ReactNode }) {
   return <div className={`grid gap-2 ${cols === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>{children}</div>;
+}
+
+/** Rolls a figure like "$6.8M" or "1,636" up from zero the first time it is seen. */
+function CountUp({ value }: { value: string }) {
+  const m = value.match(/^([^\d]*)(\d[\d,]*(?:\.\d+)?)(.*)$/);
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const seen = useInView(ref, { once: true, amount: 0.6 });
+  const target = m ? Number(m[2].replace(/,/g, "")) : 0;
+  const decimals = m && m[2].includes(".") ? m[2].split(".")[1].length : 0;
+  const [n, setN] = useState(reduce || !m ? target : 0);
+  useEffect(() => {
+    if (!m || reduce || !seen) return;
+    const c = animate(0, target, { duration: 1.6, ease: EASE, onUpdate: setN });
+    return () => c.stop();
+  }, [seen]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!m) return <>{value}</>;
+  const body = n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: m[2].includes(",") });
+  return (
+    <span ref={ref} className="tabular-nums">
+      {m[1]}
+      {body}
+      {m[3]}
+    </span>
+  );
 }
 
 /** An oversized number that counts its own weight. */
@@ -190,7 +215,7 @@ export function Stat({ value, label, bg, ink = "#fff" }: { value: string; label:
           className="whitespace-nowrap font-semibold leading-[0.85] tracking-[-0.04em]"
           style={{ fontSize: `min(148px, ${Math.min(42, 165 / Math.max(value.length, 2)).toFixed(1)}cqw)` }}
         >
-          {value}
+          <CountUp value={value} />
         </span>
       </div>
     </Tile>
@@ -276,8 +301,15 @@ export function LinkTile({ href, src, title, body, bg = "#1a1a1c", tag }: { href
 
 /** The 30-second read: who, what I owned, and the result, before any story. */
 export function Summary({ items, outcome }: { items: { label: string; value: ReactNode }[]; outcome?: ReactNode }) {
+  const reduce = useReducedMotion();
   return (
-    <div className="grid gap-8 border-t border-white/10 px-2 pb-16 pt-6 md:grid-cols-2 md:gap-10 md:px-6 md:pb-20">
+    <motion.div
+      className="grid gap-8 border-t border-white/10 px-2 pb-16 pt-6 md:grid-cols-2 md:gap-10 md:px-6 md:pb-20"
+      initial={reduce ? false : { opacity: 0, y: 24, filter: "blur(8px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.9, ease: EASE }}
+    >
       {outcome ? (
         <p className="max-w-[24ch] text-[26px] font-normal leading-[1.2] tracking-tight md:text-[30px]">{outcome}</p>
       ) : (
@@ -291,6 +323,6 @@ export function Summary({ items, outcome }: { items: { label: string; value: Rea
           </div>
         ))}
       </dl>
-    </div>
+    </motion.div>
   );
 }

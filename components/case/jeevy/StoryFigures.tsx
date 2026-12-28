@@ -340,3 +340,79 @@ export function WorkspaceZones() {
     </Tile>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* Inventory: receiving, as a version history                          */
+/* ------------------------------------------------------------------ */
+
+const VERSIONS = [
+  {
+    tag: "Original",
+    body: "Before I designed anything. Every part lived in a 15-tab spreadsheet, and deliveries went on a whiteboard the buyers never saw.",
+    src: "/jeevy/mat-legacy-quote-sheet.webp",
+    bg: "#f3f3f3",
+  },
+  {
+    tag: "Version 1",
+    body: "My first design. A receiving log with a four-step QC check on every part, even a box of bolts.",
+    src: "/jeevy/mat-inventory-ledger-view.webp",
+    bg: "#0d1626",
+  },
+  {
+    tag: "Version 2",
+    body: "Receiving moved into a pop-up checklist. It listed all 434 open lines at once, so finding one delivery meant scrolling.",
+    src: "/jeevy/inventory-revamp/receive-v2-modal.webp",
+    bg: "#14161b",
+  },
+  {
+    tag: "Current",
+    body: "A page of open purchase orders, sorted into Overdue, Today, This week and Later. Receiving and QC are separate steps, and simple parts skip QC.",
+    src: "/jeevy/inventory-revamp/receive-current.webp",
+    bg: "#14161b",
+  },
+];
+
+/** Every real state of the receiving flow, from the spreadsheet to now. */
+export function ReceivingVersions() {
+  const [i, setI] = useState(VERSIONS.length - 1);
+  const v = VERSIONS[i];
+  return (
+    <Tile bg="#1a1a1c">
+      <div className="flex flex-col gap-5 p-5 md:p-8">
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Receiving, version history">
+          {VERSIONS.map((x, k) => (
+            <button
+              key={x.tag}
+              role="tab"
+              aria-selected={k === i}
+              onClick={() => setI(k)}
+              className={`rounded-full px-4 py-2 text-[14px] transition ${k === i ? "bg-white text-[#0c0c0d]" : "bg-white/[0.06] text-white/70 hover:bg-white/[0.12]"}`}
+            >
+              {x.tag}
+            </button>
+          ))}
+        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={v.tag}
+            initial={{ opacity: 0, filter: "blur(8px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, filter: "blur(8px)" }}
+            transition={{ duration: 0.45, ease: EASE }}
+            className="flex flex-col gap-4"
+          >
+            <div className="relative aspect-[16/9] overflow-hidden rounded-xl" style={{ background: v.bg }}>
+              {v.src.endsWith(".mp4") ? (
+                <video src={v.src} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-contain" />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={v.src} alt={`${v.tag}: ${v.body}`} className="absolute inset-0 h-full w-full object-contain" />
+              )}
+            </div>
+            <p className="max-w-[60ch] text-[16px] leading-[1.55] text-white/75">{v.body}</p>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </Tile>
+  );
+}

@@ -1,9 +1,9 @@
 import CaseShell, { type CaseMeta } from "./CaseShell";
 import { Grid, ListTile, Media, Section, Stat, Summary, TextRow } from "./blocks";
-import { InventoryLeak, StockFlow, WorkspaceZones } from "./jeevy/StoryFigures";
+import { InventoryLeak, ReceivingVersions, StockFlow, WorkspaceZones } from "./jeevy/StoryFigures";
 
 /** Designed figures a story section can carry in place of a picture. */
-const FIGURES = { "inventory-leak": InventoryLeak, "stock-flow": StockFlow, "workspace-zones": WorkspaceZones } as const;
+const FIGURES = { "inventory-leak": InventoryLeak, "stock-flow": StockFlow, "workspace-zones": WorkspaceZones, "receiving-versions": ReceivingVersions } as const;
 
 export type Story = {
   slug: string;

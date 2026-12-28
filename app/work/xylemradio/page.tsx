@@ -57,7 +57,7 @@ export default function XylemRadioCase() {
           ]}
         />
         <Grid cols={3}>
-          <Stat value="0 of 8" label="Times the translation model used the agreed term, before the glossary pass" bg={INK} />
+          <Stat value="0 of 8" label="Times the translator used the agreed local word, before my fix" bg={INK} />
           <Stat value="34" label="Workshop climate terms enforced on every translation" bg={Y} ink="#1a1400" />
           <Stat value="15" label="Standing readings, each written as an on-air message" bg="#e9e6e1" ink="#1a1400" />
         </Grid>
@@ -154,8 +154,8 @@ export default function XylemRadioCase() {
           </p>
         </TextRow>
         <Grid>
-          <Stat value="11" label="Automated design and copy checks on every change" bg={INK} />
-          <Stat value="0" label="Build steps or dependencies" bg={Y} ink="#1a1400" />
+          <Stat value="11" label="Automatic design and copy checks on every change" bg={INK} />
+          <Stat value="0" label="Things to install to run it" bg={Y} ink="#1a1400" />
         </Grid>
       </Section>
 

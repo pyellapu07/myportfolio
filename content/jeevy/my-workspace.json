@@ -6,17 +6,44 @@
   "blurb": "I built a personal landing page for shop leads that routes blockers, mentions and due deliveries to the one person who needs them.",
   "outcome": "I built a landing page that routes blockers, mentions and deliveries to the one person who owns them. 84 people opened it in 30 days of tracking.",
   "facts": [
-    { "label": "Role", "value": "Lead product designer" },
-    { "label": "I owned", "value": "Design and build" },
-    { "label": "Team", "value": "Me, reviewed by our VP of Technology" },
-    { "label": "Timeline", "value": "Oct 2026, one 12.5-hour build" },
-    { "label": "Platforms", "value": "Web app" },
-    { "label": "Status", "value": "Live" }
+    {
+      "label": "Role",
+      "value": "Lead product designer"
+    },
+    {
+      "label": "I owned",
+      "value": "Design and build"
+    },
+    {
+      "label": "Team",
+      "value": "Me, reviewed by our VP of Technology"
+    },
+    {
+      "label": "Timeline",
+      "value": "Oct 2026, one 12.5-hour build"
+    },
+    {
+      "label": "Platforms",
+      "value": "Web app"
+    },
+    {
+      "label": "Status",
+      "value": "Live"
+    }
   ],
   "stats": [
-    { "value": "84", "label": "People who opened it in the first 30 days of tracking, staff included" },
-    { "value": "6", "label": "Dead clicks across its 275 views in the same 30 days" },
-    { "value": "1 month", "label": "How long a tagged question sat unanswered before it existed" }
+    {
+      "value": "84",
+      "label": "People who used it in its first month"
+    },
+    {
+      "value": "6",
+      "label": "Clicks that did nothing, across 275 visits"
+    },
+    {
+      "value": "1 month",
+      "label": "Longest a tagged question sat unanswered before it"
+    }
   ],
   "sections": [
     {
@@ -47,10 +74,22 @@
       "list": {
         "title": "What made it hard",
         "items": [
-          { "head": "Accuracy over coverage", "body": "An inbox that shows other people's work teaches its reader to ignore it." },
-          { "head": "Glance reading", "body": "People check it between jobs, so a filter change cannot move the rest of the page." },
-          { "head": "Numbers get acted on", "body": "A lead reading the standup at 7 in the morning will act on every figure in it." },
-          { "head": "Reuse, not rebuild", "body": "Actions had to use flows people already knew, on design system cards." }
+          {
+            "head": "Accuracy over coverage",
+            "body": "An inbox that shows other people's work teaches its reader to ignore it."
+          },
+          {
+            "head": "Glance reading",
+            "body": "People check it between jobs, so a filter change cannot move the rest of the page."
+          },
+          {
+            "head": "Numbers get acted on",
+            "body": "A lead reading the standup at 7 in the morning will act on every figure in it."
+          },
+          {
+            "head": "Reuse, not rebuild",
+            "body": "Actions had to use flows people already knew, on design system cards."
+          }
         ]
       }
     },
@@ -142,7 +181,7 @@
       "label": "Results",
       "title": "84 people opened it in 30 days of tracking",
       "paragraphs": [
-        "PR #553 merged to staging on Oct 13 and is now on main. In the first 30 days of tracking it had <strong>275 views from 84 people with 6 dead clicks</strong>. Internal staff are not filtered out of those counts.",
+        "PR #553 merged to staging on Oct 13 and is now on main. In the first 30 days of tracking it had <strong>275 views from 84 people with 6 clicks that did nothing</strong>. Internal staff are not filtered out of those counts.",
         "Our VP's reply to the launch: \"This is awesome!! I like this idea a lot.\" Since then it lists POs waiting at the dock for QC, and leadership asked for a shop-level sibling, My Shop, with P&L, schedules, receivables and payables. That one is not built. I have not measured whether questions get answered faster."
       ]
     },

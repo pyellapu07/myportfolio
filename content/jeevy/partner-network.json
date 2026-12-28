@@ -6,17 +6,44 @@
   "blurb": "I redesigned how we split a job into packets and send them to partner shops, from AND/OR shop search to a sign-off on every offer.",
   "outcome": "I redesigned how a job becomes packets for partner shops, with AND/OR shop search and a second sign-off on every offer that commits money.",
   "facts": [
-    { "label": "Role", "value": "Lead product designer" },
-    { "label": "I owned", "value": "The UI and the flow, end to end" },
-    { "label": "Team", "value": "Backend owner, two project managers, VP of Technology" },
-    { "label": "Timeline", "value": "Oct 20 to Nov 4, 2026" },
-    { "label": "Platforms", "value": "Web app, our side and the partner's" },
-    { "label": "Status", "value": "In staging since Nov 3" }
+    {
+      "label": "Role",
+      "value": "Lead product designer"
+    },
+    {
+      "label": "I owned",
+      "value": "The UI and the flow, end to end"
+    },
+    {
+      "label": "Team",
+      "value": "Backend owner, two project managers, VP of Technology"
+    },
+    {
+      "label": "Timeline",
+      "value": "Oct 20 to Nov 4, 2026"
+    },
+    {
+      "label": "Platforms",
+      "value": "Web app, our side and the partner's"
+    },
+    {
+      "label": "Status",
+      "value": "In staging since Nov 3"
+    }
   ],
   "stats": [
-    { "value": "$283K", "label": "Outsourced to partner shops across 12 active jobs, network total" },
-    { "value": "58", "label": "Partner bids from 24 people, Nov to Dec 2026" },
-    { "value": "9 shops", "label": "Won the 12 packets awarded in an 11-job sample" }
+    {
+      "value": "$283K",
+      "label": "Of work sent to partner shops on 12 jobs"
+    },
+    {
+      "value": "58",
+      "label": "Bids from 24 people at partner shops, Nov to Dec"
+    },
+    {
+      "value": "9",
+      "label": "Partner shops that won work, in a sample of 11 jobs"
+    }
   ],
   "sections": [
     {
@@ -47,11 +74,26 @@
       "list": {
         "title": "What made it hard",
         "items": [
-          { "head": "Ten days", "body": "The build window ran from Oct 20 to Oct 30." },
-          { "head": "No direct reference", "body": "There are no fabrication networks on Mobbin. I mapped each stage to the closest marketplace: Contra, Upwork, Expedia Groups and Programa." },
-          { "head": "Money skipped a gate", "body": "Purchasing had a sign-off threshold for POs. Outsourcing did not." },
-          { "head": "Export control", "body": "An ITAR-registered shop is not the same as a cleared person, so the two signals had to stay separate." },
-          { "head": "Additive only", "body": "The 12 new migrations could add, never change, what was already there." }
+          {
+            "head": "Ten days",
+            "body": "The build window ran from Oct 20 to Oct 30."
+          },
+          {
+            "head": "No direct reference",
+            "body": "There are no fabrication networks on Mobbin. I mapped each stage to the closest marketplace: Contra, Upwork, Expedia Groups and Programa."
+          },
+          {
+            "head": "Money skipped a gate",
+            "body": "Purchasing had a sign-off threshold for POs. Outsourcing did not."
+          },
+          {
+            "head": "Export control",
+            "body": "An ITAR-registered shop is not the same as a cleared person, so the two signals had to stay separate."
+          },
+          {
+            "head": "Additive only",
+            "body": "The 12 new migrations could add, never change, what was already there."
+          }
         ]
       }
     },
@@ -132,9 +174,18 @@
       "list": {
         "title": "Shop signals",
         "items": [
-          { "head": "Gold seal", "body": "Marks work from the network owner. Only the owner can show it." },
-          { "head": "ITAR registered", "body": "A blue seal, kept separate from per-person export clearance." },
-          { "head": "Track record", "body": "Bids won, on-time rate and jobs on Jeevy, in the hover card." }
+          {
+            "head": "Gold seal",
+            "body": "Marks work from the network owner. Only the owner can show it."
+          },
+          {
+            "head": "ITAR registered",
+            "body": "A blue seal, kept separate from per-person export clearance."
+          },
+          {
+            "head": "Track record",
+            "body": "Bids won, on-time rate and jobs on Jeevy, in the hover card."
+          }
         ]
       },
       "images": [

@@ -78,6 +78,7 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
   return (
     <AccentCtx.Provider value={meta.accent}>
       <div className="min-h-screen text-white" style={{ background: INK }}>
+        <EdgeBlur />
         {/* Phone and tablet: a slim bar that names the section and opens the contents. */}
         <div className="sticky top-0 z-40 px-3 pt-3 lg:hidden">
           <div className="rounded-2xl bg-[#1a1a1c]/90 backdrop-blur-md">
@@ -108,7 +109,7 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
         </div>
 
         <div className="mx-auto flex max-w-[1680px] gap-4 px-3 pb-4 lg:px-4">
-          <aside className="sticky top-0 hidden h-screen w-[300px] shrink-0 flex-col gap-3 overflow-y-auto overscroll-contain py-4 [scrollbar-width:none] lg:flex xl:w-[330px] [&::-webkit-scrollbar]:hidden">
+          <aside className="sticky top-0 z-40 hidden h-screen w-[300px] shrink-0 flex-col gap-3 overflow-y-auto overscroll-contain py-4 [scrollbar-width:none] lg:flex xl:w-[330px] [&::-webkit-scrollbar]:hidden">
             <div className="flex shrink-0 items-center gap-4 rounded-2xl bg-white/[0.05] px-5 py-4">
               <Link href="/" className="text-[17px] font-bold tracking-tight">pradeep.</Link>
               <nav className="flex items-center gap-2 text-[13px]">
@@ -188,5 +189,31 @@ function CaseFooter({ meta }: { meta: CaseMeta }) {
         </Link>
       )}
     </footer>
+  );
+}
+
+/**
+ * A progressive blur at the top and bottom of the viewport, so content softens
+ * as it enters and leaves instead of being cut by the window edge. Stacked
+ * layers with growing blur, each masked to its own band, read as one smooth ramp.
+ */
+function EdgeBlur() {
+  const layers = [1, 2, 4, 8];
+  const strip = (edge: "top" | "bottom", h: number) => (
+    <div aria-hidden className={`pointer-events-none fixed inset-x-0 z-30 ${edge === "top" ? "top-0" : "bottom-0"}`} style={{ height: h }}>
+      {layers.map((b, i) => {
+        const from = (i / layers.length) * 100;
+        const dir = edge === "top" ? "to top" : "to bottom";
+        const mask = `linear-gradient(${dir}, transparent ${from}%, black ${Math.min(100, from + 25)}%)`;
+        return <div key={b} className="absolute inset-0" style={{ backdropFilter: `blur(${b}px)`, WebkitBackdropFilter: `blur(${b}px)`, maskImage: mask, WebkitMaskImage: mask }} />;
+      })}
+      <div className="absolute inset-0" style={{ background: `linear-gradient(${edge === "top" ? "to bottom" : "to top"}, ${INK}cc, transparent)` }} />
+    </div>
+  );
+  return (
+    <>
+      {strip("top", 56)}
+      {strip("bottom", 88)}
+    </>
   );
 }

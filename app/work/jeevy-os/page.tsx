@@ -1,6 +1,7 @@
 import CaseShell, { type CaseMeta } from "@/components/case/CaseShell";
 import { Grid, LinkTile, ListTile, Media, Section, Stat, Summary, TextRow } from "@/components/case/blocks";
 import { GlareLadder, GloveTargets, SteelSchedule } from "@/components/case/jeevy/Interactives";
+import { ReceivingVersions } from "@/components/case/jeevy/StoryFigures";
 
 const T = "#C25E43";
 const PAPER = "#f3efe9";
@@ -128,7 +129,7 @@ export default function JeevyCase() {
         <TextRow title="What the shop uses today">
           <p>Every screen below is the current design in production or staging.</p>
         </TextRow>
-        <Media src="/jeevy/inventory-revamp/receive-before-after.webp" alt="Receiving a delivery, before and after the inventory redesign" bg={PAPER} aspect="1920/780" fit="contain" pad={20} chip="Receiving, before and after" />
+        <ReceivingVersions />
         <Grid>
           <Media src="/jeevy/partner-network/pm-review-offer-held.webp" alt="A project manager reviewing a partner shop's offer" bg={INK} aspect="16/10" fit="contain" pad={16} chip="Partner offers" />
           <Media src="/jeevy/shop-ranking/ranked-shop-picker.webp" alt="The ranked partner shop picker" bg={INK} aspect="16/10" fit="contain" pad={16} chip="Shop ranking" />

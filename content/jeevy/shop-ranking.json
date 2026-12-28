@@ -6,17 +6,44 @@
   "blurb": "I replaced picking the shops you remember with a picker, a dashboard and one shops list that show their working.",
   "outcome": "I replaced picking shops from memory with a ranked picker that shows the sample behind every number and gives quiet shops a turn by default.",
   "facts": [
-    { "label": "Role", "value": "Lead product designer" },
-    { "label": "I owned", "value": "Research, design and build" },
-    { "label": "Team", "value": "Operations lead, four estimators, leadership" },
-    { "label": "Timeline", "value": "Nov 2026, after the estimator survey" },
-    { "label": "Platforms", "value": "Web app, Outsourcing and Platform admin" },
-    { "label": "Status", "value": "In review, not live" }
+    {
+      "label": "Role",
+      "value": "Lead product designer"
+    },
+    {
+      "label": "I owned",
+      "value": "Research, design and build"
+    },
+    {
+      "label": "Team",
+      "value": "Operations lead, four estimators, leadership"
+    },
+    {
+      "label": "Timeline",
+      "value": "Nov 2026, after the estimator survey"
+    },
+    {
+      "label": "Platforms",
+      "value": "Web app, Outsourcing and Platform admin"
+    },
+    {
+      "label": "Status",
+      "value": "In review, not live"
+    }
   ],
   "stats": [
-    { "value": "8.7%", "label": "Invites that got a quote, 28 of 322, in production bid history" },
-    { "value": "70+", "label": "Of 80 invited shops with no pricing history" },
-    { "value": "107 of 129", "label": "Shop profile sessions that also hopped to Shops, before the merge" }
+    {
+      "value": "8.7%",
+      "label": "Shop invites that turned into a quote, 28 of 322"
+    },
+    {
+      "value": "70+",
+      "label": "Of 80 invited shops had never sent us a price"
+    },
+    {
+      "value": "107 of 129",
+      "label": "Shop profile visits that left to compare shops elsewhere"
+    }
   ],
   "sections": [
     {
@@ -46,10 +73,22 @@
       "list": {
         "title": "What made it hard",
         "items": [
-          { "head": "Few outcomes", "body": "41 packets, 6 awards, 322 invites and 28 quotes. Only 3 rounds had three or more quotes." },
-          { "head": "No price history", "body": "Of 80 shops invited, more than 70 had never priced anything for us." },
-          { "head": "Thin profiles", "body": "A match can only be as good as what a shop has listed, and several profiles are thin." },
-          { "head": "A hard rule from leadership", "body": "Never send a different revision, unrelated files or sensitive information." }
+          {
+            "head": "Few outcomes",
+            "body": "41 packets, 6 awards, 322 invites and 28 quotes. Only 3 rounds had three or more quotes."
+          },
+          {
+            "head": "No price history",
+            "body": "Of 80 shops invited, more than 70 had never priced anything for us."
+          },
+          {
+            "head": "Thin profiles",
+            "body": "A match can only be as good as what a shop has listed, and several profiles are thin."
+          },
+          {
+            "head": "A hard rule from leadership",
+            "body": "Never send a different revision, unrelated files or sensitive information."
+          }
         ]
       }
     },

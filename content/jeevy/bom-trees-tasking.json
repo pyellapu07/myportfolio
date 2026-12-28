@@ -1,170 +1,208 @@
 {
- "slug": "bom-trees-tasking",
- "title": "BOM Trees & Work Orders",
- "subtitle": "Planning a build as a tree of work orders",
- "year": "2026",
- "blurb": "I designed how a fabrication shop plans what it builds as a tree of work orders while the floor keeps working in work streams, with one gate to the kiosk.",
- "outcome": "I designed build planning as a tree of work orders beside the floor's work streams, then rebuilt the flow in five days when leadership could not find where to start.",
- "facts": [
-  { "label": "Role", "value": "Lead product designer" },
-  { "label": "I owned", "value": "UX, prototypes and the Oct 14 to 18 rebuild" },
-  { "label": "Team", "value": "VP of Technology, systems architect, fabrication lead" },
-  { "label": "Timeline", "value": "Sep to Oct 2026" },
-  { "label": "Platforms", "value": "Web app and floor kiosk" },
-  { "label": "Status", "value": "Built, not shipped" }
- ],
- "stats": [
-  { "value": "55 → 100", "label": "Work orders to distinct work order and work stream pairs in the test corpus" },
-  { "value": "116 of 118", "label": "Hydrotest tasks in production already nested under the part they test" },
-  { "value": "161 of 239", "label": "Non-merge commits on the branch that were mine, Oct 14 to 18" }
- ],
- "sections": [
-  {
-   "id": "problem",
-   "label": "Problem",
-   "title": "A flat task list could not say what a task builds",
-   "paragraphs": [
-    "A fabrication job has two shapes at once. One is the thing being built: a deliverable made of assemblies made of parts. The other is the work: crews, bays and queues. Our Tasking tab only knew the second. Product structure lived in task titles like \"Skid 3 Final Re-Install\" and in people's heads.",
-    "I audited Tasking on a real skid project and found four problems. Ink drift, a flat surface ladder and crushed rows I could fix with the design system. The fourth I could not: <strong>assemblies and shop bays mixed in one flat list</strong>. If the screen cannot show which part a task builds, the data has no field for it. That is when this stopped being a restyle."
-   ],
-   "images": [
+  "slug": "bom-trees-tasking",
+  "title": "BOM Trees & Work Orders",
+  "subtitle": "Planning a build as a tree of work orders",
+  "year": "2026",
+  "blurb": "I designed how a fabrication shop plans what it builds as a tree of work orders while the floor keeps working in work streams, with one gate to the kiosk.",
+  "outcome": "I designed build planning as a tree of work orders beside the floor's work streams, then rebuilt the flow in five days when leadership could not find where to start.",
+  "facts": [
     {
-     "file": "/jeevy/bom-trees-tasking/fire-tower-planning-canvas.webp",
-     "alt": "Planning canvas with the fire tower as WO 0.0 and children for the base, six stairwells and the platform, each card showing inputs and readiness",
-     "chip": "Planning canvas",
-     "aspect": "1600/1000"
-    }
-   ]
-  },
-  {
-   "id": "constraints",
-   "label": "Constraints",
-   "title": "Engineers plan top down and technicians work by trade",
-   "paragraphs": [
-    "Same tasks, two groupings. Engineers want a build plan. Technicians want all the plate cutting together. Neither view could win."
-   ],
-   "list": {
-    "title": "What made it hard",
-    "items": [
-     { "head": "Planning is optional", "body": "Many shops will never use Planning, so the flow without work orders could not get worse." },
-     { "head": "A failed precedent", "body": "Leadership had watched a linear tasking flow flop and an earlier gated ingestor break." },
-     { "head": "Hints were off", "body": "They had been turned off because they annoyed people." },
-     { "head": "Kiosks run by station", "body": "The floor sees work by station, so a missing stream means an empty screen." },
-     { "head": "Jobs with no drawings", "body": "Some jobs, like foam pigs, have no prints at all and still need a plan." }
-    ]
-   }
-  },
-  {
-   "id": "model",
-   "label": "Model",
-   "title": "I made a work order the only thing that creates a part",
-   "paragraphs": [
-    "The benchmark was a 30-foot firefighter training tower: a base, identical stairwell sections and a top platform. The idea that made it click came from a crafting analogy. <strong>A subassembly is a material we built rather than bought.</strong> A shopping list, a cut list and a build plan became one tree read at different depths.",
-    "We set the definitions before any screen. A work order sits on every made node and adds its part to inventory once, when every task on it is done. A parent treats inputs like an IKEA box, so bought and made both read \"Input parts: 0/3 ready\".",
-    "The systems architect turned that into schema, with <strong>a work order column beside the work stream column on every task</strong>. Neither is derived from the other. In the test corpus 55 work orders map to 100 distinct pairs. If the axes were one thing, that number would be 55."
-   ],
-   "images": [
-    {
-     "file": "/jeevy/bom-trees-tasking/tasking-work-order-rail.webp",
-     "alt": "Tasking view with a work order rail on the left, a By workstream toggle, Material hold and Stock ready chips, and a task table with WBS, After, Parts, Station and Trade",
-     "chip": "Work order rail",
-     "aspect": "1600/1000"
-    }
-   ]
-  },
-  {
-   "id": "rebuild",
-   "label": "Rebuild",
-   "title": "I made the details window and Tasking the same component",
-   "paragraphs": [
-    "By mid October the logic was in and the flow went in a circle. You created parts on Planning, wrote tasks in Tasking, went back to Planning to release, then deployed work streams separately. Leadership tried to build a project and could not find a starting point. I took over the UI and flow for five days.",
-    "Cards became compact. Clicking one opens an 800px details window with Tasks, Materials, Files and Logs. To stop the window and Tasking drifting apart, both use <strong>one shared task grid</strong>, so an edit in one is an edit in the other. A task needs only a name to exist."
-   ],
-   "images": [
-    {
-     "file": "/jeevy/bom-trees-tasking/details-window-tasks.webp",
-     "alt": "Work order details window with a task grid showing WBS, task, workstream and consumed parts, and an add task row",
-     "chip": "Details window",
-     "aspect": "1800/830"
-    }
-   ]
-  },
-  {
-   "id": "gate",
-   "label": "One gate",
-   "title": "I made deploying a work stream the only way work reaches the kiosk",
-   "paragraphs": [
-    "A task on a work order reached the kiosk when its work order was released, whatever its stream's state. A task without one needed its stream deployed. Two buttons both looked like send to floor, and neither was enough. If someone deployed a work order but forgot the stream, <strong>the floor saw an empty kiosk</strong>.",
-    "Now deploying a work stream is the only way onto a kiosk, and Release to floor is gone. A task in a stream that is not live gets a plain warning and one Deploy button. Edits to a live stream are staged, so the floor does not change mid-shift. The confirm names every stream it will send."
-   ],
-   "images": [
-    {
-     "file": "/jeevy/bom-trees-tasking/work-orders-plan-stream.webp",
-     "alt": "Tasking Work orders view with a warning that a task's stream is not live on the floor and a Deploy button",
-     "chip": "Plan stream warning",
-     "aspect": "1800/830"
+      "label": "Role",
+      "value": "Lead product designer"
     },
     {
-     "file": "/jeevy/bom-trees-tasking/deploy-confirm.webp",
-     "alt": "Deploy confirm dialog listing five workstreams that will go live on the shop kiosks",
-     "chip": "Deploy confirm",
-     "aspect": "1800/830"
-    }
-   ]
-  },
-  {
-   "id": "final",
-   "label": "Final design",
-   "title": "A setup card, a manual path first, and AI that ends with a button",
-   "paragraphs": [
-    "<strong>The manual flow always has to work before the AI flow.</strong> A blank project gets one setup card with three steps, each with its own button. Only the current step is filled, there is a link to plan by hand, and Don't show again is honored.",
-    "Upload prints drafts the tree in the chat sidebar while the canvas sketches it. The chat never files a task itself. It returns an Assign button a person presses. Bought parts reach Purchasing as top-ups, so pressing Add to PO twice no longer buys twice, and stock that passes QC is held for the part waiting on it."
-   ],
-   "images": [
-    {
-     "file": "/jeevy/bom-trees-tasking/setup-card-next-steps.webp",
-     "alt": "Next steps card with Upload prints, Review the skeleton and Send to floor, plus a link to plan manually and a Don't show again option",
-     "chip": "Setup card",
-     "aspect": "1600/1000"
+      "label": "I owned",
+      "value": "UX, prototypes and the Oct 14 to 18 rebuild"
     },
     {
-     "file": "/jeevy/bom-trees-tasking/ai-drafted-tree.webp",
-     "alt": "AI drafted BOM tree on the planning canvas with the chat sidebar reporting 31 parts matched to the catalog and notes read off the drawing",
-     "chip": "AI-drafted tree, demo data",
-     "aspect": "1800/830"
+      "label": "Team",
+      "value": "VP of Technology, systems architect, fabrication lead"
     },
     {
-     "file": "/jeevy/bom-trees-tasking/ingestion-review.webp",
-     "alt": "Prototype ingestion review with a drawing crop on the left and proposed work orders with operations, trades and hours on the right",
-     "chip": "Ingestion review, demo data",
-     "aspect": "1600/1000"
+      "label": "Timeline",
+      "value": "Sep to Oct 2026"
+    },
+    {
+      "label": "Platforms",
+      "value": "Web app and floor kiosk"
+    },
+    {
+      "label": "Status",
+      "value": "Built, not shipped"
     }
-   ]
-  },
-  {
-   "id": "results",
-   "label": "Results",
-   "title": "Built, merged forward, and not shipped",
-   "paragraphs": [
-    "After the walkthroughs, leadership asked for the whole feature on staging that week. It has not shipped. The work was merged forward into a shared branch, and only material gating on the floor is on main.",
-    "No user outcome has been measured. The numbers I can stand behind are structural: 55 work orders to 100 pairs, <strong>116 of 118 hydrotest tasks already nested under their part</strong>, and 125 Tasking files passing the design system check. The shop already worked this way. The model was catching up."
-   ]
-  },
-  {
-   "id": "reflection",
-   "label": "Reflection",
-   "title": "Definitions before screens, and never let state destroy the map",
-   "paragraphs": [
-    "Once only a work order could create a part, every screen got easier. What I got wrong first was the flow. My instinct was a gated linear path, and leadership had already watched one flop. Later the model was right and the flow still went in a circle.",
-    "The rule I am keeping: a deployed card changes its chip in place instead of leaving the tree. Next is task generation for work orders and a labor rate table."
-   ]
-  }
- ],
- "caveats": [
-  "Not shipped. The planning work lives on a shared branch, not staging or main. Only material floor gating is on main.",
-  "No user outcome measured. An earlier draft's planning-time baseline and percentage savings were never measured and were removed.",
-  "Screens use demo data. The ingestion review and the October screenshots use demo drawings and numbers.",
-  "The data model is not mine. The systems architect designed and built the database and the BOM canvas, and my part was the UX, prototypes and the Oct 14 to 18 rebuild.",
-  "Still open. Task generation for work orders, a labor rate table, scrap and replace (built, hidden) and a single work order route."
- ]
+  ],
+  "stats": [
+    {
+      "value": "116 of 118",
+      "label": "Pressure tests already filed under the part they test"
+    },
+    {
+      "value": "161 of 239",
+      "label": "Commits on the feature that were mine, in five days"
+    }
+  ],
+  "sections": [
+    {
+      "id": "problem",
+      "label": "Problem",
+      "title": "A flat task list could not say what a task builds",
+      "paragraphs": [
+        "A fabrication job has two shapes at once. One is the thing being built: a deliverable made of assemblies made of parts. The other is the work: crews, bays and queues. Our Tasking tab only knew the second. Product structure lived in task titles like \"Skid 3 Final Re-Install\" and in people's heads.",
+        "I audited Tasking on a real skid project and found four problems. Ink drift, a flat surface ladder and crushed rows I could fix with the design system. The fourth I could not: <strong>assemblies and shop bays mixed in one flat list</strong>. If the screen cannot show which part a task builds, the data has no field for it. That is when this stopped being a restyle."
+      ],
+      "images": [
+        {
+          "file": "/jeevy/bom-trees-tasking/fire-tower-planning-canvas.webp",
+          "alt": "Planning canvas with the fire tower as WO 0.0 and children for the base, six stairwells and the platform, each card showing inputs and readiness",
+          "chip": "Planning canvas",
+          "aspect": "1600/1000"
+        }
+      ]
+    },
+    {
+      "id": "constraints",
+      "label": "Constraints",
+      "title": "Engineers plan top down and technicians work by trade",
+      "paragraphs": [
+        "Same tasks, two groupings. Engineers want a build plan. Technicians want all the plate cutting together. Neither view could win."
+      ],
+      "list": {
+        "title": "What made it hard",
+        "items": [
+          {
+            "head": "Planning is optional",
+            "body": "Many shops will never use Planning, so the flow without work orders could not get worse."
+          },
+          {
+            "head": "A failed precedent",
+            "body": "Leadership had watched a linear tasking flow flop and an earlier gated ingestor break."
+          },
+          {
+            "head": "Hints were off",
+            "body": "They had been turned off because they annoyed people."
+          },
+          {
+            "head": "Kiosks run by station",
+            "body": "The floor sees work by station, so a missing stream means an empty screen."
+          },
+          {
+            "head": "Jobs with no drawings",
+            "body": "Some jobs, like foam pigs, have no prints at all and still need a plan."
+          }
+        ]
+      }
+    },
+    {
+      "id": "model",
+      "label": "Model",
+      "title": "I made a work order the only thing that creates a part",
+      "paragraphs": [
+        "The benchmark was a 30-foot firefighter training tower: a base, identical stairwell sections and a top platform. The idea that made it click came from a crafting analogy. <strong>A subassembly is a material we built rather than bought.</strong> A shopping list, a cut list and a build plan became one tree read at different depths.",
+        "We set the definitions before any screen. A work order sits on every made node and adds its part to inventory once, when every task on it is done. A parent treats inputs like an IKEA box, so bought and made both read \"Input parts: 0/3 ready\".",
+        "The systems architect turned that into schema, with <strong>a work order column beside the work stream column on every task</strong>. Neither is derived from the other. In the test data 55 work orders map to 100 distinct pairs. If the axes were one thing, that number would be 55."
+      ],
+      "images": [
+        {
+          "file": "/jeevy/bom-trees-tasking/tasking-work-order-rail.webp",
+          "alt": "Tasking view with a work order rail on the left, a By workstream toggle, Material hold and Stock ready chips, and a task table with WBS, After, Parts, Station and Trade",
+          "chip": "Work order rail",
+          "aspect": "1600/1000"
+        }
+      ]
+    },
+    {
+      "id": "rebuild",
+      "label": "Rebuild",
+      "title": "I made the details window and Tasking the same component",
+      "paragraphs": [
+        "By mid October the logic was in and the flow went in a circle. You created parts on Planning, wrote tasks in Tasking, went back to Planning to release, then deployed work streams separately. Leadership tried to build a project and could not find a starting point. I took over the UI and flow for five days.",
+        "Cards became compact. Clicking one opens an 800px details window with Tasks, Materials, Files and Logs. To stop the window and Tasking drifting apart, both use <strong>one shared task grid</strong>, so an edit in one is an edit in the other. A task needs only a name to exist."
+      ],
+      "images": [
+        {
+          "file": "/jeevy/bom-trees-tasking/details-window-tasks.webp",
+          "alt": "Work order details window with a task grid showing WBS, task, workstream and consumed parts, and an add task row",
+          "chip": "Details window",
+          "aspect": "1800/830"
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "label": "One gate",
+      "title": "I made deploying a work stream the only way work reaches the kiosk",
+      "paragraphs": [
+        "A task on a work order reached the kiosk when its work order was released, whatever its stream's state. A task without one needed its stream deployed. Two buttons both looked like send to floor, and neither was enough. If someone deployed a work order but forgot the stream, <strong>the floor saw an empty kiosk</strong>.",
+        "Now deploying a work stream is the only way onto a kiosk, and Release to floor is gone. A task in a stream that is not live gets a plain warning and one Deploy button. Edits to a live stream are staged, so the floor does not change mid-shift. The confirm names every stream it will send."
+      ],
+      "images": [
+        {
+          "file": "/jeevy/bom-trees-tasking/work-orders-plan-stream.webp",
+          "alt": "Tasking Work orders view with a warning that a task's stream is not live on the floor and a Deploy button",
+          "chip": "Plan stream warning",
+          "aspect": "1800/830"
+        },
+        {
+          "file": "/jeevy/bom-trees-tasking/deploy-confirm.webp",
+          "alt": "Deploy confirm dialog listing five workstreams that will go live on the shop kiosks",
+          "chip": "Deploy confirm",
+          "aspect": "1800/830"
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "label": "Final design",
+      "title": "A setup card, a manual path first, and AI that ends with a button",
+      "paragraphs": [
+        "<strong>The manual flow always has to work before the AI flow.</strong> A blank project gets one setup card with three steps, each with its own button. Only the current step is filled, there is a link to plan by hand, and Don't show again is honored.",
+        "Upload prints drafts the tree in the chat sidebar while the canvas sketches it. The chat never files a task itself. It returns an Assign button a person presses. Bought parts reach Purchasing as top-ups, so pressing Add to PO twice no longer buys twice, and stock that passes QC is held for the part waiting on it."
+      ],
+      "images": [
+        {
+          "file": "/jeevy/bom-trees-tasking/setup-card-next-steps.webp",
+          "alt": "Next steps card with Upload prints, Review the skeleton and Send to floor, plus a link to plan manually and a Don't show again option",
+          "chip": "Setup card",
+          "aspect": "1600/1000"
+        },
+        {
+          "file": "/jeevy/bom-trees-tasking/ai-drafted-tree.webp",
+          "alt": "AI drafted BOM tree on the planning canvas with the chat sidebar reporting 31 parts matched to the catalog and notes read off the drawing",
+          "chip": "AI-drafted tree, demo data",
+          "aspect": "1800/830"
+        },
+        {
+          "file": "/jeevy/bom-trees-tasking/ingestion-review.webp",
+          "alt": "Prototype ingestion review with a drawing crop on the left and proposed work orders with operations, trades and hours on the right",
+          "chip": "Ingestion review, demo data",
+          "aspect": "1600/1000"
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "label": "Results",
+      "title": "Built, merged forward, and not shipped",
+      "paragraphs": [
+        "After the walkthroughs, leadership asked for the whole feature on staging that week. It has not shipped. The work was merged forward into a shared branch, and only material gating on the floor is on main.",
+        "No user outcome has been measured. The numbers I can stand behind are structural: 55 work orders to 100 pairs, <strong>116 of 118 hydrotest tasks already nested under their part</strong>, and 125 Tasking files passing the design system check. The shop already worked this way. The model was catching up."
+      ]
+    },
+    {
+      "id": "reflection",
+      "label": "Reflection",
+      "title": "Definitions before screens, and never let state destroy the map",
+      "paragraphs": [
+        "Once only a work order could create a part, every screen got easier. What I got wrong first was the flow. My instinct was a gated linear path, and leadership had already watched one flop. Later the model was right and the flow still went in a circle.",
+        "The rule I am keeping: a deployed card changes its chip in place instead of leaving the tree. Next is task generation for work orders and a labor rate table."
+      ]
+    }
+  ],
+  "caveats": [
+    "Not shipped. The planning work lives on a shared branch, not staging or main. Only material floor gating is on main.",
+    "No user results yet. Nobody has planned a real job with it, so there is nothing to measure.",
+    "Screens use demo data. The ingestion review and the October screenshots use demo drawings and numbers.",
+    "The data model is not mine. The systems architect designed and built the database and the BOM canvas, and my part was the UX, prototypes and the Oct 14 to 18 rebuild.",
+    "Still open. Task generation for work orders, a labor rate table, scrap and replace (built, hidden) and a single work order route."
+  ]
 }

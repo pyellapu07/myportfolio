@@ -54,9 +54,9 @@ function XylemCase() {
           ]}
         />
         <Grid cols={3}>
-          <Stat value="85×" label="Faster per country bulletin, per Policy Brief 2" />
+          <Stat value="85×" label="Faster to produce a country bulletin" />
           <Stat value="20" label="Analysts from 9 countries ran it themselves in Nairobi" bg={INK} />
-          <Stat value="$0.50–$2" label="In API cost per run" bg={PAPER} ink="#0c0c0d" />
+          <Stat value="$0.50–$2" label="Cost to produce one bulletin" bg={PAPER} ink="#0c0c0d" />
         </Grid>
       </Section>
 

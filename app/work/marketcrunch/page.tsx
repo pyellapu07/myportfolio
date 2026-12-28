@@ -52,7 +52,7 @@ function MarketCrunchCase() {
           ]}
         />
         <Grid cols={3}>
-          <Stat value="16×" label="Company MAU growth in 2025, as the CEO reported it" />
+          <Stat value="16×" label="Growth in monthly users in 2025, company figure" />
           <Stat value="300M+" label="Data points the platform analyses every day" bg={INK} />
           <Stat value="$450K+" label="Raised in SAFEs after the company left stealth" bg={PAPER} ink="#0c0c0d" />
         </Grid>
@@ -178,7 +178,7 @@ function MarketCrunchCase() {
           items={[
             { head: "AI Picks and payments", body: "Shown here as proposals, not as shipped screens." },
             { head: "Search history", body: "A recent-tickers dropdown I designed so traders stop retyping the same symbols each morning." },
-            { head: "Per-feature metrics", body: "No baseline was captured, so the impact of each change is unmeasured." },
+            { head: "Per-feature metrics", body: "Nobody measured before the changes, so the effect of each one is unknown." },
           ]}
         />
       </Section>

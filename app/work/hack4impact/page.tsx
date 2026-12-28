@@ -45,7 +45,7 @@ export default function Hack4ImpactCase() {
         <Grid cols={3}>
           <Stat value="33 → 4" label="Pages in the old form, steps in the new one" />
           <Stat value="750+" label="Applications a year go through it" bg={INK} />
-          <Stat value="6" label="Documented iterations of the sign-in screen" bg={PAPER} ink="#0c0c0d" />
+          <Stat value="6" label="Versions of the sign-in screen before it worked" bg={PAPER} ink="#0c0c0d" />
         </Grid>
       </Section>
 

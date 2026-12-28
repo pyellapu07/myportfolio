@@ -74,9 +74,9 @@ function TgiCase() {
           ]}
         />
         <Grid cols={3}>
-          <Stat value="2%" label="From the reviewer benchmark on Al Jazirah 2024" bg={INK} />
-          <Stat value="43%" label="Narrower 95% interval once real reference data replaced the sandbox" bg={LEAF} />
-          <Stat value="1,636" label="Ground reference points across four Sudanese states" bg={SAND} ink="#15180f" />
+          <Stat value="2%" label="Off the expert-reviewed figure for Al Jazirah 2024" bg={INK} />
+          <Stat value="43%" label="Tighter error bar once real field data replaced test data" bg={LEAF} />
+          <Stat value="1,636" label="Field-checked points across four states in Sudan" bg={SAND} ink="#15180f" />
         </Grid>
       </Section>
 
@@ -102,7 +102,7 @@ function TgiCase() {
         <TextRow title="Every label carries thousands of hectares">
           <p>The fix is statistical. Calibrate the map against human-labelled reference points. That fix brought its own problems.</p>
           <ul className="list-disc space-y-2 pl-5">
-            <li><strong>Fragile labels.</strong> The estimator multiplies each label across its stratum. On the first 50-point sandbox, one label moved the figure by about 46,300 ha.</li>
+            <li><strong>Fragile labels.</strong> The estimator multiplies each label across its stratum. On the first 50-point test set, one label moved the figure by about 46,300 ha.</li>
             <li><strong>Three labs, two file boundaries.</strong> ASU produces monthly embeddings, WashU turns a prompt into a probability, and UMD runs the error adjustment. Each hand-off is a file.</li>
             <li><strong>Three readers.</strong> The research lead found a humanitarian planner, an investigative journalist and a remote sensing researcher reading the same raster.</li>
             <li><strong>No server.</strong> The build is a static app with no keys. Stratum weights, variance and the 95% interval recompute in the browser on every change of scope.</li>
@@ -149,9 +149,9 @@ function TgiCase() {
           </p>
         </TextRow>
         <Grid cols={3}>
-          <Stat value="1.65M" label="Al Jazirah 2022, hectares from reviewer labels" bg={INK} />
-          <Stat value="1.31M" label="2023, the year the conflict began" bg={LEAF} />
-          <Stat value="1.23M" label="2024 after the method split, against a 1.21M benchmark" bg={SAND} ink="#15180f" />
+          <Stat value="1.65M" label="Hectares of crops in Al Jazirah, 2022" bg={INK} />
+          <Stat value="1.31M" label="Hectares in 2023, the year the war began" bg={LEAF} />
+          <Stat value="1.23M" label="Hectares in 2024, within 2% of the expert figure" bg={SAND} ink="#15180f" />
         </Grid>
       </Section>
 
@@ -180,7 +180,7 @@ function TgiCase() {
             We showed it at the <strong>TGI-GIFS Forum</strong> in St. Louis on 17 November 2026. It runs on a <strong>1,636-point export</strong> across Al Jazirah, South Kordofan, Al Gedaref and North Darfur, labelled for 2022 to 2025. That is 32 times the sandbox.
           </p>
           <p>
-            Real data narrowed the 95% interval by <strong>43%</strong> and cut the swing from one label by about 87%. The sandbox figure for 2022 sat outside the production interval entirely. It was confident and wrong. Every season now publishes a figure, with a caution where one applies.
+            Real data narrowed the 95% interval by <strong>43%</strong> and cut the swing from one label by about 87%. The test-set figure for 2022 sat outside the production interval entirely. It was confident and wrong. Every season now publishes a figure, with a caution where one applies.
           </p>
           <p>
             The research lead rated the compare slider above their own Sudan tool: &ldquo;This helps me so much.&rdquo; I make no dollar claim. The workbench measures cropland area, not yield or outcomes. Operational hand-off is planned for August 2027.

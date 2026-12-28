@@ -34,15 +34,15 @@
   "stats": [
     {
       "value": "12 → 3",
-      "label": "Clicks to add one part to a PO, before and after"
+      "label": "Clicks to add a part to a purchase order, before and after"
     },
     {
       "value": "9 of 319",
-      "label": "POs with a delivery logged in the 60 days before launch"
+      "label": "Purchase orders with a delivery recorded, in the 60 days before the redesign"
     },
     {
       "value": "30%",
-      "label": "Ordered lines ever marked received, the Dec 6 baseline"
+      "label": "Ordered parts ever marked as received, before the redesign"
     }
   ],
   "sections": [
@@ -146,12 +146,6 @@
       ],
       "images": [
         {
-          "file": "/jeevy/inventory-revamp/receive-before-after.webp",
-          "alt": "Before and after: the old Receive delivery modal listing 434 receivable lines, next to the new Receive page grouping open POs by Overdue, Today and This week",
-          "chip": "Receive, before and after",
-          "aspect": "1920/780"
-        },
-        {
           "file": "/jeevy/inventory-revamp/scan-it-in.mp4",
           "alt": "Scanning a packing slip to find the PO and make the part",
           "chip": "Scan it in",
@@ -163,7 +157,8 @@
           "chip": "Receive a PO",
           "aspect": "16/9"
         }
-      ]
+      ],
+      "figure": "receiving-versions"
     },
     {
       "id": "ledger",
@@ -232,7 +227,7 @@
       "label": "Results",
       "title": "Nothing is measured yet, and no real user has used it",
       "paragraphs": [
-        "I froze a baseline from production on Dec 6: <strong>30% of ordered lines received, 17% of owed lines dated, 8% with a shelf, 0 checkouts and 1 PO ever closed</strong>. 52% of Purchasing and Receiving sessions had a dead click. The first 30-day read is around Jan 12.",
+        "A week before launch I took a snapshot of the live data, so the redesign has something honest to be measured against. Of every part ordered, <strong>30% had ever been marked received. 17% of parts still owed had a delivery date, 8% had a shelf, nothing had ever been checked out, and 1 purchase order had ever been closed.</strong> In half of all purchasing sessions, someone clicked something that did nothing. I will compare against this in mid-January.",
         "So far every view of the new screens is internal. Real-user adoption is zero, and I would rather say so than round it up.",
         "If received, dated and checked out do not move, the screens are not the problem. The procedure and the stores keeper are. The operations lead has decided on a caged stores room in the new building, run by a dedicated hire once the process is ready."
       ]
@@ -248,10 +243,10 @@
     }
   ],
   "caveats": [
-    "No outcome is measured yet. It went live Dec 13 and the first 30-day read is around Jan 12, so every number above is a baseline or a click count.",
+    "No results yet. It went live on Dec 13, so the numbers above describe the shop before the redesign, not after.",
     "No real users yet. All views of the new screens so far are internal.",
-    "Some fixes were still on staging. Fixes from Dec 10 to 14, including a crash on Pass QC on all, were waiting for the next release, and removing the old Receiving hub was an open PR.",
-    "Not tested on the floor. The stock ledger had 0 rows on production and still needed a backfill.",
+    "Some fixes were still on staging. Fixes from Dec 10 to 14, including a crash when passing QC on all lines, were waiting for the next release.",
+    "Not tested on the floor yet. The new stock ledger still needed the old data moved in.",
     "Still to build. Review of likely email-tracking matches, a late flag, card POs made from vendor emails, a vendor link pilot, serials on high-value parts, part requests from a phone or kiosk, and label printing on Android.",
     "Out of scope. Work-order allocation is not covered, and the work stops at the project level."
   ],
