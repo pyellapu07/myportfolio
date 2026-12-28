@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import HyperspaceIntro from "@/components/intro/HyperspaceIntro";
 import Landing, { type View } from "@/components/landing/Landing";
 import EvidenceSection from "@/components/landing/EvidenceSection";
-import { Closing, Journey, KindWords, Method } from "@/components/landing/Sections";
+import { Closing, KindWords, Method } from "@/components/landing/Sections";
+import ThermalJourney from "@/components/landing/ThermalJourney";
 import { ReelStage } from "@/components/landing/Motion";
 import { REELS } from "@/components/landing/content";
 
@@ -64,7 +65,7 @@ export default function Home({ speed = 1, review = false }: { speed?: number; re
       <Landing view={view} onView={changeView} shown={shown} ready={ready} statementRef={statementRef}>
           {/* The old 40% / 167% band is gone: the evidence cards carry the numbers. */}
           <EvidenceSection />
-          <Journey />
+          <ThermalJourney />
           <ReelStage reels={REELS} />
           <Method />
           <KindWords />

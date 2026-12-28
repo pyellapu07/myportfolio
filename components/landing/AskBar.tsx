@@ -113,7 +113,38 @@ function Answer({ turn, onAsk }: { turn: Turn; onAsk: (q: string) => void }) {
   );
 }
 
+
+/** True while a section marked data-askbar-hide covers the middle of the screen. */
+function useHideZones() {
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const mid = window.innerHeight / 2;
+      const on = Array.from(document.querySelectorAll("[data-askbar-hide]")).some((z) => {
+        const r = z.getBoundingClientRect();
+        return r.top < mid && r.bottom > mid;
+      });
+      setHidden(on);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+  return hidden;
+}
+
 export default function AskBar({ shown, onActive }: { shown: boolean; onActive?: (active: boolean) => void }) {
+  const zoneHidden = useHideZones();
   const [value, setValue] = useState("");
   const [focused, setFocused] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -211,9 +242,9 @@ export default function AskBar({ shown, onActive }: { shown: boolean; onActive?:
 
   return (
     <motion.div
-      className={`fixed inset-x-0 bottom-5 z-40 flex justify-center px-4 sm:bottom-8 ${shown ? "" : "pointer-events-none"}`}
+      className={`fixed inset-x-0 bottom-5 z-40 flex justify-center px-4 sm:bottom-8 ${shown && !zoneHidden ? "" : "pointer-events-none"}`}
       initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : 12 }}
+      animate={{ opacity: shown && !zoneHidden ? 1 : 0, y: shown && !zoneHidden ? 0 : 12 }}
       transition={{ duration: 0.7, ease: EASE, delay: shown ? 0.25 : 0 }}
     >
       <div className="relative w-full max-w-[640px]">

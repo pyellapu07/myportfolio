@@ -62,12 +62,12 @@ export default function JeevyCase() {
       </Section>
 
       <Section id="problem">
-        <TextRow title="The shop ran $800k of material from a spreadsheet and a whiteboard">
+        <TextRow title="The shop ran $800k of material from a spreadsheet and email">
           <p>
             Jeevy builds multi-ton cryogenic skids and launch infrastructure for a commercial launch customer. When I joined, the bill of materials lived in a <strong>15-tab Google Sheet tracking $800,036.25</strong> of steel, pipe and valves.
           </p>
           <p>
-            Deliveries went on a whiteboard the buyers never saw. One bad edit in a formula cell could change the margin on a whole build, and nobody would know until the invoice.
+            Delivery dates lived in emails and project notes, not on the purchase order. One bad edit in a formula cell could change the margin on a whole build, and nobody would know until the invoice.
           </p>
         </TextRow>
         <Media src="/jeevy/mat-legacy-quote-sheet.webp" alt="The 15-tab bill of materials spreadsheet the shop ran on before Jeevy" bg={PAPER} aspect="1894/981" fit="contain" pad={24} chip="Before: the $800k spreadsheet" />

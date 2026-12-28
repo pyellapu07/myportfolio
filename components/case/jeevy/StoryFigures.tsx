@@ -348,9 +348,9 @@ export function WorkspaceZones() {
 const VERSIONS = [
   {
     tag: "Original",
-    body: "Before I designed anything. Every part lived in a 15-tab spreadsheet, and deliveries went on a whiteboard the buyers never saw.",
-    src: "/jeevy/mat-legacy-quote-sheet.webp",
-    bg: "#f3f3f3",
+    body: "Before any software. A box arrived with a paper packing list, someone wrote the counts in by hand, and the system never heard about it.",
+    src: "/jeevy/inventory-revamp/original-packing-list.webp",
+    bg: "#e9e6e1",
   },
   {
     tag: "Version 1",
