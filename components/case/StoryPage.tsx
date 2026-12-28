@@ -1,5 +1,9 @@
 import CaseShell, { type CaseMeta } from "./CaseShell";
 import { Grid, ListTile, Media, Section, Stat, Statement, TextRow } from "./blocks";
+import { InventoryLeak, StockFlow, WorkspaceZones } from "./jeevy/StoryFigures";
+
+/** Designed figures a story section can carry in place of a picture. */
+const FIGURES = { "inventory-leak": InventoryLeak, "stock-flow": StockFlow, "workspace-zones": WorkspaceZones } as const;
 
 export type Story = {
   slug: string;
@@ -16,6 +20,7 @@ export type Story = {
     paragraphs: string[];
     list?: { title: string; items: { head: string; body: string }[] };
     images?: { file: string; alt: string; chip?: string; aspect?: string }[];
+    figure?: keyof typeof FIGURES;
   }[];
   statement?: string;
 };
@@ -60,6 +65,7 @@ export default function StoryPage({ story, next }: { story: Story; next?: { href
     <CaseShell meta={meta} sections={story.sections.map((s) => ({ id: s.id, label: s.label }))}>
       {story.sections.map((s, si) => {
         const imgs = (s.images ?? []).filter((im) => im !== hero);
+        const Fig = s.figure ? FIGURES[s.figure] : null;
         return (
           <Section key={s.id} id={s.id}>
             {si === 0 && hero && <Media src={hero.file} alt={hero.alt} bg={T} aspect="16/9" fit="contain" pad={44} frame chip={hero.chip} />}
@@ -68,6 +74,7 @@ export default function StoryPage({ story, next }: { story: Story; next?: { href
                 <p key={i}><Rich text={p} /></p>
               ))}
             </TextRow>
+            {Fig && <Fig />}
             {imgs.length === 1 && <Media src={imgs[0].file} alt={imgs[0].alt} bg={BGS[imgN++ % 4]} aspect={wide(imgs[0].aspect) ? imgs[0].aspect : "16/9"} fit="contain" pad={32} chip={imgs[0].chip} />}
             {imgs.length >= 3 && imgs.length % 2 === 1 && (
               <Media src={imgs[0].file} alt={imgs[0].alt} bg={BGS[imgN++ % 4]} aspect="16/9" fit="contain" pad={32} chip={imgs[0].chip} />

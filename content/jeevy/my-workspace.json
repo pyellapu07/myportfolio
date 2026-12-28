@@ -1,195 +1,189 @@
 {
- "slug": "my-workspace",
- "title": "My Workspace",
- "subtitle": "What needs me, first",
- "year": "2026",
- "blurb": "I built a personal landing page for shop leads that routes blockers, mentions and due deliveries to the one person who needs them.",
- "facts": [
-  {
-   "label": "Role",
-   "value": "Design and build"
-  },
-  {
-   "label": "Shipped",
-   "value": "PR #553, Oct 2026"
-  },
-  {
-   "label": "For",
-   "value": "Shop staff and PMs"
-  },
-  {
-   "label": "Status",
-   "value": "Live"
-  }
- ],
- "stats": [
-  {
-   "value": "12.5h",
-   "label": "One build session, about 40 shaping requests"
-  },
-  {
-   "value": "33",
-   "label": "New files: 20 frontend, 8 backend, 5 migrations"
-  },
-  {
-   "value": "9",
-   "label": "API routes behind one personal page"
-  }
- ],
- "sections": [
-  {
-   "id": "problem",
-   "label": "Problem",
-   "title": "The data existed, and nothing routed it to a person",
-   "paragraphs": [
-    "Every morning our shop leads and project managers landed on <strong>/projects</strong> or <strong>/quotes</strong>: tables of whole jobs. Neither answered the three questions a lead walks in with. What is waiting on me? What is arriving today? What is stalled on the floor?",
-    "In one week our own channels recorded three failures. A supplier delivery that was already in our database with a due date still needed someone to walk to the dock and post a phone photo. A contractor's missing hours took three follow-ups over three days. And a question tagged inside a job's Updates thread sat unanswered for over a month, because nobody had a reason to open that job.",
-    "The pattern under all three was the same: <strong>the data existed, and nothing routed it to the one person who needed it.</strong>"
-   ],
-   "images": [
+  "slug": "my-workspace",
+  "title": "My Workspace",
+  "subtitle": "What needs me, first",
+  "year": "2026",
+  "blurb": "I built a personal landing page for shop leads that routes blockers, mentions and due deliveries to the one person who needs them.",
+  "facts": [
     {
-     "file": "/jeevy/my-workspace/workspace-dark-overview.webp",
-     "alt": "My Workspace in dark mode: greeting, four assistant asks, the Needs your action inbox and the Daily Standup",
-     "chip": "Shipped, dark mode",
-     "aspect": "1810/611"
-    }
-   ]
-  },
-  {
-   "id": "structure",
-   "label": "Structure",
-   "title": "Act now, understand the pace, remember",
-   "paragraphs": [
-    "I drew the zones in text before a single card existed, borrowing two instincts: Asana Home's greeting, a page that addresses you before it shows your work, and Google Tasks' companion panel, which stays beside what you are doing instead of being a page you leave for.",
-    "The page splits one question by the kind of attention it needs. <strong>Zone A</strong> is a filterable triage feed to act on now. <strong>Zone B</strong> holds my jobs, a Daily Standup and the merged Activity log, to understand the pace. A companion rail with reminders and a month calendar holds what I need to remember.",
-    "The layout went through five passes in eighty minutes. The one worth remembering: natural card heights looked fine until I toggled an inbox filter and the whole page jumped. Fixed heights with internal scrolling mean a filter change never moves anything else, which matters for people checking the page between other jobs."
-   ],
-   "list": {
-    "title": "Layout passes",
-    "items": [
-     {
-      "head": "Free the aura",
-      "body": "The time-of-day light had to bleed behind the whole header or it read as a sticker."
-     },
-     {
-      "head": "Bento on shared cards",
-      "body": "Rebuilt on design system cards instead of bespoke panels."
-     },
-     {
-      "head": "Fixed heights",
-      "body": "Each card scrolls inside, so filters cause no layout thrash."
-     }
-    ]
-   },
-   "images": [
-    {
-     "file": "/jeevy/my-workspace/structural-zones-wireframe.webp",
-     "alt": "Text wireframe of the structural zones: aura banner, Needs your action, My jobs, and a context column",
-     "chip": "First text wireframe",
-     "aspect": "1011/818"
-    }
-   ]
-  },
-  {
-   "id": "inbox",
-   "label": "Inbox",
-   "title": "A permission is not a responsibility",
-   "paragraphs": [
-    "The first version put every late PO in the shop in front of anyone with purchasing access. The first two it showed me were shop-stock orders with no job and no record of who raised them: nobody's action. An inbox that shows other people's work teaches its reader to ignore it. Our VP's acceptance test was that Needs your action had to be <strong>very accurate</strong>.",
-    "So routing became personal. A delivery reaches you only if you raised its PO, added the line, or own the job. Anything more than 30 days late is data cleanup, not a daily action, and stays on Purchase History. A PO line also takes its identity from its header, so the row reads the real PO number and View PO lands on the right one.",
-    "Actions work in place and reuse flows people already know: <strong>Receive delivery</strong> mounts Inventory's own receive modal already searched to the PO, View PO opens Purchasing's track panel, and Reply opens the job's own Updates composer."
-   ],
-   "images": [
-    {
-     "file": "/jeevy/my-workspace/needs-your-action-inbox.webp",
-     "alt": "Needs your action feed with Blocker, Urgent and PO sign-off chips and Reply, Acknowledge and Snooze actions",
-     "chip": "Needs your action",
-     "aspect": "914/611"
-    }
-   ]
-  },
-  {
-   "id": "receipts",
-   "label": "Receipts",
-   "title": "Acknowledge is a receipt, not a dismissal",
-   "paragraphs": [
-    "The month-long buried mention is why this exists. Before, acknowledging only wrote a private row, so the person who asked could never tell an acknowledged question from an ignored one.",
-    "Now <strong>Acknowledge</strong> writes a public seen receipt. The job's Updates feed shows \"Seen by\" under the note, the author is told once, and the item moves to History for 30 days. A receipt is deliberately not a reply, because a reply would read as an answer.",
-    "Behind it is a small per-user state machine: no row means live, opening marks it read, and from there it is either acknowledged or snoozed until a set time, when it returns on its own."
-   ],
-   "images": [
-    {
-     "file": "/jeevy/my-workspace/seen-receipt.webp",
-     "alt": "A blocker note in a job's Updates feed showing a Seen by receipt under it",
-     "chip": "The asker's view",
-     "aspect": "1697/165"
-    }
-   ]
-  },
-  {
-   "id": "standup",
-   "label": "AI standup",
-   "title": "The assistant can phrase, it cannot count",
-   "paragraphs": [
-    "The Daily Standup is written by the model once per person per shop day: at most three bullets in a fixed order, blockers first, then every delivery in one bullet, then today's focus. A lead reading it at 7 in the morning will act on it, so the model is never the authority on a number.",
-    "Every figure in the draft is checked against the facts it was given. A draft that quotes an unseen number is thrown away, not edited, and the page falls back to plain counted bullets. The AI pill only appears on model text that passed the check.",
-    "The check had its own bug, and it was the opposite of what you would guess. A correct standup kept being rejected because a thousands separator split one true figure into two tokens. The standup was never shown an unverified number; it was being denied a verified one."
-   ],
-   "images": [
-    {
-     "file": "/jeevy/my-workspace/daily-standup.webp",
-     "alt": "Daily Standup card with AI generated pill, four bullets and recommended next actions",
-     "chip": "Figure-checked standup",
-     "aspect": "899/497"
+      "label": "Role",
+      "value": "Design and build"
     },
     {
-     "file": "/jeevy/my-workspace/four-asks-cards.webp",
-     "alt": "Greeting with four assistant asks: Catch me up, Active blockers, Audit shop hours, Staged deliveries",
-     "chip": "Four asks",
-     "aspect": "879/259"
-    }
-   ]
-  },
-  {
-   "id": "assistant",
-   "label": "Assistant",
-   "title": "Two new tools so the asks actually answer",
-   "paragraphs": [
-    "Each of the four header asks is a question for the shop assistant, and its second line is counted from the inbox, never written by a model. Two of them failed the first time I pressed them: the assistant had no single call for what I was asking.",
-    "So I gave it two read-only tools, one for recent shift activity and one for staged deliveries. The tool builds action links from the data and the model only copies them, so answers in chat carry <strong>real Receive delivery buttons</strong>.",
-    "The companion rail sits in flow beside the cards, with personal reminders and a month calendar showing job tasks, PO arrivals and reminders on the same day, the way a lead actually plans a morning."
-   ],
-   "images": [
-    {
-     "file": "/jeevy/my-workspace/assistant-staged-deliveries.webp",
-     "alt": "Shop assistant answer listing staged and overdue deliveries, each with a Receive delivery button",
-     "chip": "Buttons in chat",
-     "aspect": "330/400"
+      "label": "Shipped",
+      "value": "PR #553, Oct 2026"
     },
     {
-     "file": "/jeevy/my-workspace/companion-rail-calendar.webp",
-     "alt": "Companion rail calendar with a PO delivery and a reminder on the same day",
-     "chip": "Companion rail",
-     "aspect": "388/540"
+      "label": "For",
+      "value": "Shop staff and PMs"
+    },
+    {
+      "label": "Status",
+      "value": "Live"
     }
-   ]
-  },
-  {
-   "id": "outcome",
-   "label": "Outcome",
-   "title": "Shipped, and it set up the next ask",
-   "paragraphs": [
-    "Our VP's reply to the announcement: \"This is awesome!! I like this idea a lot. I think the key for this will be figuring out how to make the Needs Your Action very accurate.\" That sentence became the acceptance criterion for every routing decision.",
-    "My Workspace shipped in PR #553, merged to staging on 13 October and is now on main. Since then it lists POs waiting at the dock for QC, its AI actions moved onto the shared AI component set, and leadership asked for a shop-level sibling, My Shop, with global P&L, schedules, receivables and payables. That one is not built yet.",
-    "What went right was building on our design system: almost nothing on the page is new UI. What I got wrong first was a mock inbox that looked finished and meant nothing, and a \"0/5 tasks\" fraction that answered a technician's question on a lead's page."
-   ]
-  }
- ],
- "statement": "An inbox that shows things that are not yours teaches you to stop reading it.",
- "caveats": [
-  "The page has rolled out but no after-state operational metrics have been measured; the case study lists how to measure them but quotes none.",
-  "Build stats (12.5h session, 33 files, 9 routes) are from the session log and git, not user outcomes.",
-  "My Shop (global P&L etc.) is requested but not built.",
-  "Some screenshots show mock PO data used for validation (e.g. a MOCK1 PO)."
- ]
+  ],
+  "stats": [
+    {
+      "value": "12.5h",
+      "label": "One build session, about 40 shaping requests"
+    },
+    {
+      "value": "33",
+      "label": "New files: 20 frontend, 8 backend, 5 migrations"
+    },
+    {
+      "value": "9",
+      "label": "API routes behind one personal page"
+    }
+  ],
+  "sections": [
+    {
+      "id": "problem",
+      "label": "Problem",
+      "title": "The data existed, and nothing routed it to a person",
+      "paragraphs": [
+        "Every morning our shop leads and project managers landed on <strong>/projects</strong> or <strong>/quotes</strong>: tables of whole jobs. Neither answered the three questions a lead walks in with. What is waiting on me? What is arriving today? What is stalled on the floor?",
+        "In one week our own channels recorded three failures. A supplier delivery that was already in our database with a due date still needed someone to walk to the dock and post a phone photo. A contractor's missing hours took three follow-ups over three days. And a question tagged inside a job's Updates thread sat unanswered for over a month, because nobody had a reason to open that job.",
+        "The pattern under all three was the same: <strong>the data existed, and nothing routed it to the one person who needed it.</strong>"
+      ],
+      "images": [
+        {
+          "file": "/jeevy/my-workspace/workspace-dark-overview.webp",
+          "alt": "My Workspace in dark mode: greeting, four assistant asks, the Needs your action inbox and the Daily Standup",
+          "chip": "Shipped, dark mode",
+          "aspect": "1810/611"
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Act now, understand the pace, remember",
+      "paragraphs": [
+        "I drew the zones in text before a single card existed, borrowing two instincts: Asana Home's greeting, a page that addresses you before it shows your work, and Google Tasks' companion panel, which stays beside what you are doing instead of being a page you leave for.",
+        "The page splits one question by the kind of attention it needs. <strong>Zone A</strong> is a filterable triage feed to act on now. <strong>Zone B</strong> holds my jobs, a Daily Standup and the merged Activity log, to understand the pace. A companion rail with reminders and a month calendar holds what I need to remember.",
+        "The layout went through five passes in eighty minutes. The one worth remembering: natural card heights looked fine until I toggled an inbox filter and the whole page jumped. Fixed heights with internal scrolling mean a filter change never moves anything else, which matters for people checking the page between other jobs."
+      ],
+      "list": {
+        "title": "Layout passes",
+        "items": [
+          {
+            "head": "Free the aura",
+            "body": "The time-of-day light had to bleed behind the whole header or it read as a sticker."
+          },
+          {
+            "head": "Bento on shared cards",
+            "body": "Rebuilt on design system cards instead of bespoke panels."
+          },
+          {
+            "head": "Fixed heights",
+            "body": "Each card scrolls inside, so filters cause no layout thrash."
+          }
+        ]
+      },
+      "images": [],
+      "figure": "workspace-zones"
+    },
+    {
+      "id": "inbox",
+      "label": "Inbox",
+      "title": "A permission is not a responsibility",
+      "paragraphs": [
+        "The first version put every late PO in the shop in front of anyone with purchasing access. The first two it showed me were shop-stock orders with no job and no record of who raised them: nobody's action. An inbox that shows other people's work teaches its reader to ignore it. Our VP's acceptance test was that Needs your action had to be <strong>very accurate</strong>.",
+        "So routing became personal. A delivery reaches you only if you raised its PO, added the line, or own the job. Anything more than 30 days late is data cleanup, not a daily action, and stays on Purchase History. A PO line also takes its identity from its header, so the row reads the real PO number and View PO lands on the right one.",
+        "Actions work in place and reuse flows people already know: <strong>Receive delivery</strong> mounts Inventory's own receive modal already searched to the PO, View PO opens Purchasing's track panel, and Reply opens the job's own Updates composer."
+      ],
+      "images": [
+        {
+          "file": "/jeevy/my-workspace/needs-your-action-inbox.webp",
+          "alt": "Needs your action feed with Blocker, Urgent and PO sign-off chips and Reply, Acknowledge and Snooze actions",
+          "chip": "Needs your action",
+          "aspect": "914/611"
+        }
+      ]
+    },
+    {
+      "id": "receipts",
+      "label": "Receipts",
+      "title": "Acknowledge is a receipt, not a dismissal",
+      "paragraphs": [
+        "The month-long buried mention is why this exists. Before, acknowledging only wrote a private row, so the person who asked could never tell an acknowledged question from an ignored one.",
+        "Now <strong>Acknowledge</strong> writes a public seen receipt. The job's Updates feed shows \"Seen by\" under the note, the author is told once, and the item moves to History for 30 days. A receipt is deliberately not a reply, because a reply would read as an answer.",
+        "Behind it is a small per-user state machine: no row means live, opening marks it read, and from there it is either acknowledged or snoozed until a set time, when it returns on its own."
+      ],
+      "images": [
+        {
+          "file": "/jeevy/my-workspace/seen-receipt.webp",
+          "alt": "A blocker note in a job's Updates feed showing a Seen by receipt under it",
+          "chip": "The asker's view",
+          "aspect": "1697/165"
+        }
+      ]
+    },
+    {
+      "id": "standup",
+      "label": "AI standup",
+      "title": "The assistant can phrase, it cannot count",
+      "paragraphs": [
+        "The Daily Standup is written by the model once per person per shop day: at most three bullets in a fixed order, blockers first, then every delivery in one bullet, then today's focus. A lead reading it at 7 in the morning will act on it, so the model is never the authority on a number.",
+        "Every figure in the draft is checked against the facts it was given. A draft that quotes an unseen number is thrown away, not edited, and the page falls back to plain counted bullets. The AI pill only appears on model text that passed the check.",
+        "The check had its own bug, and it was the opposite of what you would guess. A correct standup kept being rejected because a thousands separator split one true figure into two tokens. The standup was never shown an unverified number; it was being denied a verified one."
+      ],
+      "images": [
+        {
+          "file": "/jeevy/my-workspace/daily-standup.webp",
+          "alt": "Daily Standup card with AI generated pill, four bullets and recommended next actions",
+          "chip": "Figure-checked standup",
+          "aspect": "899/497"
+        },
+        {
+          "file": "/jeevy/my-workspace/four-asks-cards.webp",
+          "alt": "Greeting with four assistant asks: Catch me up, Active blockers, Audit shop hours, Staged deliveries",
+          "chip": "Four asks",
+          "aspect": "879/259"
+        }
+      ]
+    },
+    {
+      "id": "assistant",
+      "label": "Assistant",
+      "title": "Two new tools so the asks actually answer",
+      "paragraphs": [
+        "Each of the four header asks is a question for the shop assistant, and its second line is counted from the inbox, never written by a model. Two of them failed the first time I pressed them: the assistant had no single call for what I was asking.",
+        "So I gave it two read-only tools, one for recent shift activity and one for staged deliveries. The tool builds action links from the data and the model only copies them, so answers in chat carry <strong>real Receive delivery buttons</strong>.",
+        "The companion rail sits in flow beside the cards, with personal reminders and a month calendar showing job tasks, PO arrivals and reminders on the same day, the way a lead actually plans a morning."
+      ],
+      "images": [
+        {
+          "file": "/jeevy/my-workspace/assistant-staged-deliveries.webp",
+          "alt": "Shop assistant answer listing staged and overdue deliveries, each with a Receive delivery button",
+          "chip": "Buttons in chat",
+          "aspect": "330/400"
+        },
+        {
+          "file": "/jeevy/my-workspace/companion-rail-calendar.webp",
+          "alt": "Companion rail calendar with a PO delivery and a reminder on the same day",
+          "chip": "Companion rail",
+          "aspect": "388/540"
+        }
+      ]
+    },
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "title": "Shipped, and it set up the next ask",
+      "paragraphs": [
+        "Our VP's reply to the announcement: \"This is awesome!! I like this idea a lot. I think the key for this will be figuring out how to make the Needs Your Action very accurate.\" That sentence became the acceptance criterion for every routing decision.",
+        "My Workspace shipped in PR #553, merged to staging on 13 October and is now on main. Since then it lists POs waiting at the dock for QC, its AI actions moved onto the shared AI component set, and leadership asked for a shop-level sibling, My Shop, with global P&L, schedules, receivables and payables. That one is not built yet.",
+        "What went right was building on our design system: almost nothing on the page is new UI. What I got wrong first was a mock inbox that looked finished and meant nothing, and a \"0/5 tasks\" fraction that answered a technician's question on a lead's page."
+      ]
+    }
+  ],
+  "statement": "An inbox that shows things that are not yours teaches you to stop reading it.",
+  "caveats": [
+    "The page has rolled out but no after-state operational metrics have been measured; the case study lists how to measure them but quotes none.",
+    "Build stats (12.5h session, 33 files, 9 routes) are from the session log and git, not user outcomes.",
+    "My Shop (global P&L etc.) is requested but not built.",
+    "Some screenshots show mock PO data used for validation (e.g. a MOCK1 PO)."
+  ]
 }

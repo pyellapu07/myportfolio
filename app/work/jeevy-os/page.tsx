@@ -31,7 +31,7 @@ const sections = [
 ];
 
 const LATER = [
-  { href: "/work/jeevy-os/inventory-revamp", src: "/jeevy/inventory-revamp/where-materials-get-lost.webp", title: "Inventory", body: "I redesigned and built everything that happens after a fabrication shop buys something, from knowing a box is coming to handing parts out to a job, and shipped it in a month.", status: "Live" },
+  { href: "/work/jeevy-os/inventory-revamp", src: "/thumbs/jeevy-inventory.webp", title: "Inventory", body: "I redesigned and built everything that happens after a fabrication shop buys something, from knowing a box is coming to handing parts out to a job, and shipped it in a month.", status: "Live" },
   { href: "/work/jeevy-os/shop-ranking", src: "/jeevy/shop-ranking/ranked-shop-picker.webp", title: "Shop Ranking", body: "I replaced picking the shops you remember with a picker, a dashboard and one shops list that show their working.", status: "In review" },
   { href: "/work/jeevy-os/telemetry", src: "/thumbs/jeevy-os.webp", title: "UX Telemetry", body: "I gave the product team its first real look at how people use the portal, without letting export-controlled data leave it.", status: "Live" },
   { href: "/work/jeevy-os/partner-network", src: "/jeevy/partner-network/new-packet-hub.webp", title: "Partner Network", body: "I redesigned how we split jobs into packets and send them to partner shops, from AND/OR shop search to PM sign-off on every offer.", status: "In staging" },
