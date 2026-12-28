@@ -52,7 +52,7 @@ export function ReelStage({ reels }: { reels: Reel[] }) {
   const r = reels[i];
 
   return (
-    <section ref={ref} id="reel" data-header="dark" className="relative bg-black" style={{ height: `${120 + reels.length * 90}vh` }}>
+    <section ref={ref} id="reel" data-header="dark" className="relative bg-[#07060a]" style={{ height: `${120 + reels.length * 90}vh` }}>
       <div className="sticky top-0 h-screen overflow-hidden">
         <motion.div className="absolute inset-0" style={{ clipPath }}>
           {reels.map((x, j) => (
@@ -72,17 +72,26 @@ export function ReelStage({ reels }: { reels: Reel[] }) {
               <source src={x.video} type="video/mp4" />
             </video>
           ))}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
+          <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(7,6,10,0.88)_0%,rgba(7,6,10,0.35)_38%,transparent_60%,rgba(7,6,10,0.25)_100%)]" />
         </motion.div>
         {/* The pinned caption with its vertical rule. */}
-        <div className="absolute bottom-[clamp(7rem,14vh,9rem)] left-5 max-w-[360px] border-l border-white pl-4 text-white sm:left-8">
-          <motion.div key={r.label} initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}>
-            <p className="text-[15px] font-medium tracking-[-0.01em]">{r.label}</p>
-            <p className="mt-1.5 text-[16px] leading-snug tracking-[-0.01em] text-white/85">{r.caption}</p>
+        <div className="absolute bottom-[clamp(7rem,14vh,9rem)] left-5 right-5 max-w-[560px] text-white sm:left-8">
+          <motion.div
+            key={r.label}
+            initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.7, ease: EASE }}
+          >
+            <p className="text-[14px] font-normal text-white/60">{r.label}</p>
+            <p className="mt-2 text-[clamp(1.25rem,2vw,1.75rem)] font-light leading-[1.3] tracking-[-0.015em] text-white">{r.caption}</p>
           </motion.div>
-          <div className="mt-4 flex gap-1.5">
+          <div className="mt-6 flex gap-1.5">
             {reels.map((x, j) => (
-              <span key={x.label} className="h-[3px] w-6 rounded-full transition-colors duration-500" style={{ background: j === i ? "#fff" : "rgba(255,255,255,0.3)" }} />
+              <span
+                key={x.label}
+                className="h-px rounded-full transition-all duration-700"
+                style={{ width: j === i ? 56 : 24, background: j === i ? "linear-gradient(90deg,#c33a5a,#ff7a2a,#ffd9a0)" : "rgba(255,255,255,0.25)" }}
+              />
             ))}
           </div>
         </div>

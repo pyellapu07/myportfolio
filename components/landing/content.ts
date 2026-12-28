@@ -117,18 +117,18 @@ export const CONTACT = {
 export const METHOD = [
   {
     key: "listen",
-    title: "I listen first",
-    body: "I sit with the people doing the job and watch before I draw anything. At Jeevy, a survey of our estimators showed they lose 3 to 10 minutes per quote picking files. They also said they will not trust a suggested shop until they can see why it was suggested.",
+    title: "I own the problem",
+    body: "I take a product from research to launch and stay accountable for the outcome. At Jeevy I sat with the estimators first. Picking files cost them 3 to 10 minutes per quote, and they would not trust a suggested shop until they could see why.",
   },
   {
     key: "system",
-    title: "I build the system",
-    body: "What I hear becomes the information architecture, then tokens and components. The Jeevy design system ships in Figma and in code together. Checks in CI catch contrast and spacing problems before they reach a screen.",
+    title: "I start what the business needs",
+    body: "I don't wait for a ticket. When I see something slowing the business down, I bring a plan to the stakeholders, get it on the roadmap and build it. At Jeevy that meant one design system in Figma and in code, with checks that catch contrast and spacing problems before they ship.",
   },
   {
     key: "ship",
-    title: "I ship, then measure",
-    body: "I prototype in code and put it back in front of the same people. On TGI, that meant filters that take analysts straight to the least certain fields. On Xylem AutoPilot, it meant a bulletin that took 2 to 3 analyst days now runs in under 30 minutes.",
+    title: "I lead the team through the final sprint",
+    body: "I set the scope, keep design and engineering in step, and get the release over the line. On Xylem AutoPilot, a bulletin that took 2 to 3 analyst days now runs in under 30 minutes.",
   },
 ];
 

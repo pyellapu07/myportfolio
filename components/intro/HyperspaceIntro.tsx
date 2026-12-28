@@ -261,7 +261,7 @@ const SUBTITLE_CLASS =
   "absolute left-1/2 top-full mt-6 w-[min(88vw,46rem)] -translate-x-1/2 text-balance text-xs font-medium leading-normal tracking-normal sm:text-base";
 
 // The landing statement's weight; the headline eases to it while docking.
-const DOCK_WEIGHT = 500;
+const DOCK_WEIGHT = 400;
 
 export const HEADLINE_CLASS =
   "font-sans font-light leading-[0.92] tracking-[-0.045em] text-[clamp(1.5rem,6.6vw,6.5rem)]";
@@ -736,7 +736,7 @@ export default function HyperspaceIntro({ speed = 1, onDone, dockTo, dockAlign =
           ref={headlineRef}
           className={`${HEADLINE_CLASS} relative`}
           style={{
-            fontWeight: docking ? DOCK_WEIGHT : 800,
+            fontWeight: docking ? DOCK_WEIGHT : 400,
             transition: instant ? "none" : `font-weight ${T.dockDur * s}s cubic-bezier(0.7, 0, 0.84, 0)`,
           }}
         >

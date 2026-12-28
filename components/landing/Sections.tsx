@@ -134,7 +134,7 @@ export function Method() {
             <p className={`${KICKER} hidden sm:block`}>Designer, researcher, engineer</p>
           </div>
           <h2 className={`mt-8 max-w-[11ch] ${HEADLINE}`}>
-            I listen first, <span className="text-black/45">then I ship.</span>
+            I own the work, <span className="text-black/45">start to ship.</span>
           </h2>
 
           <ol className="mt-auto max-w-[520px] space-y-5 lg:mt-14">

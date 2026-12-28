@@ -20,7 +20,7 @@ const EASE = [0.65, 0, 0.35, 1] as const;
 const STATEMENT_SIZE = "text-[clamp(1.9rem,3.6vw,3.4rem)]";
 // Spatial hero: a touch smaller, since it sits centred above the chat input.
 const HERO_SIZE = "text-[clamp(1.6rem,3vw,2.8rem)]";
-export const STATEMENT_WEIGHT = 500;
+export const STATEMENT_WEIGHT = 400;
 // Page margins.
 const GUTTER = "px-6 sm:px-16 lg:px-24";
 
@@ -492,7 +492,7 @@ export default function Landing({ view, onView, shown, ready, statementRef, chil
               className="hidden items-center gap-2 text-[11px] tracking-[-0.01em] text-black/40 sm:flex"
               style={{ opacity: "calc(var(--map-opacity, 1) * (1 - var(--immersed, 0)))" }}
             >
-              <span aria-hidden="true" className="h-[3px] w-5" style={{ background: "linear-gradient(90deg, #1f40ff, #1abfff, #4de659, #ffeb26, #ff8c1a, #f22626)" }} />
+              <span aria-hidden="true" className="h-[3px] w-5" style={{ background: "linear-gradient(90deg, #fadcc2, #ffb378, #f06b48, #d6405c, #a82670, #611c7a)" }} />
               Where my work has reached
             </span>
           </div>

@@ -45,8 +45,9 @@ float fbm(vec2 p) {
 
 vec3 thermal(float t) {
   t = clamp(t, 0.0, 1.0);
-  vec3 c0 = vec3(0.12, 0.25, 1.0), c1 = vec3(0.1, 0.75, 1.0), c2 = vec3(0.3, 0.9, 0.35);
-  vec3 c3 = vec3(1.0, 0.92, 0.15), c4 = vec3(1.0, 0.55, 0.1), c5 = vec3(0.95, 0.15, 0.15);
+  // The site's printed heat scale: peach at the edge, coral, magenta, plum core.
+  vec3 c0 = vec3(0.98, 0.86, 0.76), c1 = vec3(1.0, 0.70, 0.47), c2 = vec3(0.94, 0.42, 0.28);
+  vec3 c3 = vec3(0.84, 0.25, 0.36), c4 = vec3(0.66, 0.15, 0.44), c5 = vec3(0.38, 0.11, 0.48);
   float s = t * 5.0;
   if (s < 1.0) return mix(c0, c1, s);
   if (s < 2.0) return mix(c1, c2, s - 1.0);
