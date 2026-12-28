@@ -117,7 +117,7 @@ function CommitCard({ data, width }: { data: Contributions; width: number }) {
           ))}
         </span>
       </span>
-      <Tag tag="CODE">{recent.toLocaleString("en-US")} in the last {WEEKS} weeks</Tag>
+      <Tag tag="Code">{recent.toLocaleString("en-US")} in the last {WEEKS} weeks</Tag>
     </a>
   );
 }
@@ -171,7 +171,7 @@ export function SystemLedger({ width }: { width: number }) {
           ))}
         </span>
       </span>
-      <Tag tag="SYS">
+      <Tag tag="Systems">
         {SYSTEMS.length} systems · {sum("tokens")} tokens · {sum("components")} components · {sum("themes")} themes
       </Tag>
     </div>
@@ -266,7 +266,7 @@ export function ResearchReport({ width }: { width: number }) {
           <span className="absolute bottom-1.5 right-2.5 font-mono text-[9px] text-[#3d5a00]">{HOURS_AFTER} h</span>
         </span>
       </span>
-      <Tag tag="RSRCH">
+      <Tag tag="Research">
         {HOURS_BEFORE} h → {HOURS_AFTER} h of manual work · {Math.round((1 - HOURS_AFTER / HOURS_BEFORE) * 100)}% cut
       </Tag>
     </div>

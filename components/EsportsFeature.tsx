@@ -16,7 +16,7 @@ const PHOTOS = [
   "/Esports/hype up overwatch bec2_1.5x.png",
   "/Esports/hype up rocketleague bec1_1.5x.png",
   "/Esports/valorant premier 2_1.5x_2x.jpg",
-  "/Esports/RL lan event Grand Chanmpions poster@1.5x.png",
+  "/Esports/rl-grand-champions-poster.webp",
   "/Esports/mariokart lan event.png",
   "/Esports/thumbnail giving day.png",
 ];

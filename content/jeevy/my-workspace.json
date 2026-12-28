@@ -1,40 +1,22 @@
 {
   "slug": "my-workspace",
   "title": "My Workspace",
-  "subtitle": "What needs me, first",
+  "subtitle": "A landing page that shows what is waiting on you",
   "year": "2026",
   "blurb": "I built a personal landing page for shop leads that routes blockers, mentions and due deliveries to the one person who needs them.",
+  "outcome": "I built a landing page that routes blockers, mentions and deliveries to the one person who owns them. 84 people opened it in 30 days of tracking.",
   "facts": [
-    {
-      "label": "Role",
-      "value": "Design and build"
-    },
-    {
-      "label": "Shipped",
-      "value": "PR #553, Oct 2026"
-    },
-    {
-      "label": "For",
-      "value": "Shop staff and PMs"
-    },
-    {
-      "label": "Status",
-      "value": "Live"
-    }
+    { "label": "Role", "value": "Lead product designer" },
+    { "label": "I owned", "value": "Design and build" },
+    { "label": "Team", "value": "Me, reviewed by our VP of Technology" },
+    { "label": "Timeline", "value": "Oct 2026, one 12.5-hour build" },
+    { "label": "Platforms", "value": "Web app" },
+    { "label": "Status", "value": "Live" }
   ],
   "stats": [
-    {
-      "value": "12.5h",
-      "label": "One build session, about 40 shaping requests"
-    },
-    {
-      "value": "33",
-      "label": "New files: 20 frontend, 8 backend, 5 migrations"
-    },
-    {
-      "value": "9",
-      "label": "API routes behind one personal page"
-    }
+    { "value": "84", "label": "People who opened it in the first 30 days of tracking, staff included" },
+    { "value": "6", "label": "Dead clicks across its 275 views in the same 30 days" },
+    { "value": "1 month", "label": "How long a tagged question sat unanswered before it existed" }
   ],
   "sections": [
     {
@@ -42,9 +24,9 @@
       "label": "Problem",
       "title": "The data existed, and nothing routed it to a person",
       "paragraphs": [
-        "Every morning our shop leads and project managers landed on <strong>/projects</strong> or <strong>/quotes</strong>: tables of whole jobs. Neither answered the three questions a lead walks in with. What is waiting on me? What is arriving today? What is stalled on the floor?",
-        "In one week our own channels recorded three failures. A supplier delivery that was already in our database with a due date still needed someone to walk to the dock and post a phone photo. A contractor's missing hours took three follow-ups over three days. And a question tagged inside a job's Updates thread sat unanswered for over a month, because nobody had a reason to open that job.",
-        "The pattern under all three was the same: <strong>the data existed, and nothing routed it to the one person who needed it.</strong>"
+        "Every morning our shop leads and project managers landed on <strong>Projects</strong> or <strong>Quotes</strong>, tables of whole jobs. Neither answered what a lead walks in with. What is waiting on me? What arrives today? What is stalled on the floor?",
+        "In one week our own channels recorded three failures. A delivery already in our database with a due date still needed someone to walk to the dock and post a phone photo. A contractor's missing hours took three follow-ups over three days. A question tagged in a job's Updates thread sat unanswered for over a month, because nobody had a reason to open that job.",
+        "All three had the same cause. <strong>The data existed, and nothing routed it to the one person who needed it.</strong>"
       ],
       "images": [
         {
@@ -56,42 +38,30 @@
       ]
     },
     {
-      "id": "structure",
-      "label": "Structure",
-      "title": "Act now, understand the pace, remember",
+      "id": "constraints",
+      "label": "Constraints",
+      "title": "A lead checks this page between other jobs",
       "paragraphs": [
-        "I drew the zones in text before a single card existed, borrowing two instincts: Asana Home's greeting, a page that addresses you before it shows your work, and Google Tasks' companion panel, which stays beside what you are doing instead of being a page you leave for.",
-        "The page splits one question by the kind of attention it needs. <strong>Zone A</strong> is a filterable triage feed to act on now. <strong>Zone B</strong> holds my jobs, a Daily Standup and the merged Activity log, to understand the pace. A companion rail with reminders and a month calendar holds what I need to remember.",
-        "The layout went through five passes in eighty minutes. The one worth remembering: natural card heights looked fine until I toggled an inbox filter and the whole page jumped. Fixed heights with internal scrolling mean a filter change never moves anything else, which matters for people checking the page between other jobs."
+        "Our VP set the bar in his reply to the announcement: the key would be making Needs your action <strong>very accurate</strong>. Everything else followed from who reads the page and when."
       ],
       "list": {
-        "title": "Layout passes",
+        "title": "What made it hard",
         "items": [
-          {
-            "head": "Free the aura",
-            "body": "The time-of-day light had to bleed behind the whole header or it read as a sticker."
-          },
-          {
-            "head": "Bento on shared cards",
-            "body": "Rebuilt on design system cards instead of bespoke panels."
-          },
-          {
-            "head": "Fixed heights",
-            "body": "Each card scrolls inside, so filters cause no layout thrash."
-          }
+          { "head": "Accuracy over coverage", "body": "An inbox that shows other people's work teaches its reader to ignore it." },
+          { "head": "Glance reading", "body": "People check it between jobs, so a filter change cannot move the rest of the page." },
+          { "head": "Numbers get acted on", "body": "A lead reading the standup at 7 in the morning will act on every figure in it." },
+          { "head": "Reuse, not rebuild", "body": "Actions had to use flows people already knew, on design system cards." }
         ]
-      },
-      "images": [],
-      "figure": "workspace-zones"
+      }
     },
     {
       "id": "inbox",
-      "label": "Inbox",
-      "title": "A permission is not a responsibility",
+      "label": "Routing",
+      "title": "I routed each item only to the person who owns it",
       "paragraphs": [
-        "The first version put every late PO in the shop in front of anyone with purchasing access. The first two it showed me were shop-stock orders with no job and no record of who raised them: nobody's action. An inbox that shows other people's work teaches its reader to ignore it. Our VP's acceptance test was that Needs your action had to be <strong>very accurate</strong>.",
-        "So routing became personal. A delivery reaches you only if you raised its PO, added the line, or own the job. Anything more than 30 days late is data cleanup, not a daily action, and stays on Purchase History. A PO line also takes its identity from its header, so the row reads the real PO number and View PO lands on the right one.",
-        "Actions work in place and reuse flows people already know: <strong>Receive delivery</strong> mounts Inventory's own receive modal already searched to the PO, View PO opens Purchasing's track panel, and Reply opens the job's own Updates composer."
+        "The first version put every late PO in the shop in front of anyone with purchasing access. The first two it showed me were shop-stock orders with no job and no record of who raised them. A permission is not a responsibility.",
+        "So routing became personal. A delivery reaches you only if you raised its PO, added the line or own the job. Anything more than 30 days late is data cleanup, not a daily action, and stays on Purchase History.",
+        "Actions work in place. <strong>Receive delivery</strong> opens Inventory's own receive modal, already searched to the PO. View PO opens Purchasing's track panel. Reply opens the job's own Updates composer."
       ],
       "images": [
         {
@@ -105,11 +75,10 @@
     {
       "id": "receipts",
       "label": "Receipts",
-      "title": "Acknowledge is a receipt, not a dismissal",
+      "title": "I made Acknowledge a public receipt, not a dismissal",
       "paragraphs": [
-        "The month-long buried mention is why this exists. Before, acknowledging only wrote a private row, so the person who asked could never tell an acknowledged question from an ignored one.",
-        "Now <strong>Acknowledge</strong> writes a public seen receipt. The job's Updates feed shows \"Seen by\" under the note, the author is told once, and the item moves to History for 30 days. A receipt is deliberately not a reply, because a reply would read as an answer.",
-        "Behind it is a small per-user state machine: no row means live, opening marks it read, and from there it is either acknowledged or snoozed until a set time, when it returns on its own."
+        "The month-long buried question is why this page exists. Acknowledging used to write a private row, so the asker could not tell an acknowledged question from an ignored one.",
+        "Now <strong>Acknowledge</strong> writes a public seen receipt. The job's Updates feed shows Seen by under the note, the author is told once, and the item moves to History for 30 days. A receipt is not a reply on purpose, because a reply would read as an answer. Snooze hides an item until a set time, then it comes back on its own."
       ],
       "images": [
         {
@@ -123,11 +92,11 @@
     {
       "id": "standup",
       "label": "AI standup",
-      "title": "The assistant can phrase, it cannot count",
+      "title": "I let the model phrase the standup but never count",
       "paragraphs": [
-        "The Daily Standup is written by the model once per person per shop day: at most three bullets in a fixed order, blockers first, then every delivery in one bullet, then today's focus. A lead reading it at 7 in the morning will act on it, so the model is never the authority on a number.",
-        "Every figure in the draft is checked against the facts it was given. A draft that quotes an unseen number is thrown away, not edited, and the page falls back to plain counted bullets. The AI pill only appears on model text that passed the check.",
-        "The check had its own bug, and it was the opposite of what you would guess. A correct standup kept being rejected because a thousands separator split one true figure into two tokens. The standup was never shown an unverified number; it was being denied a verified one."
+        "The Daily Standup is written once per person per shop day. It has at most three bullets in a fixed order: blockers, then every delivery in one bullet, then today's focus.",
+        "Every figure in the draft is checked against the facts the model was given. A draft that quotes an unseen number is thrown away, not edited, and the page falls back to plain counted bullets. The AI pill appears only on text that passed.",
+        "The check had a bug of its own. A thousands separator split one true figure into two tokens, so correct standups were rejected. It never showed a wrong number. It just refused some right ones."
       ],
       "images": [
         {
@@ -135,25 +104,25 @@
           "alt": "Daily Standup card with AI generated pill, four bullets and recommended next actions",
           "chip": "Figure-checked standup",
           "aspect": "899/497"
-        },
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "label": "Final design",
+      "title": "Act now, understand the pace, remember",
+      "paragraphs": [
+        "The page splits one question by the attention it needs. <strong>Zone A</strong> is a triage feed to act on now. <strong>Zone B</strong> holds my jobs, the standup and the activity log, to understand the pace. A companion rail holds reminders and a month calendar of tasks, PO arrivals and reminders.",
+        "Cards have fixed heights and scroll inside, so a filter change never moves anything else. The four header asks go to the shop assistant. I gave it two read-only tools, for recent shift activity and staged deliveries, so its answers carry <strong>real Receive delivery buttons</strong>."
+      ],
+      "figure": "workspace-zones",
+      "images": [
         {
           "file": "/jeevy/my-workspace/four-asks-cards.webp",
           "alt": "Greeting with four assistant asks: Catch me up, Active blockers, Audit shop hours, Staged deliveries",
           "chip": "Four asks",
           "aspect": "879/259"
-        }
-      ]
-    },
-    {
-      "id": "assistant",
-      "label": "Assistant",
-      "title": "Two new tools so the asks actually answer",
-      "paragraphs": [
-        "Each of the four header asks is a question for the shop assistant, and its second line is counted from the inbox, never written by a model. Two of them failed the first time I pressed them: the assistant had no single call for what I was asking.",
-        "So I gave it two read-only tools, one for recent shift activity and one for staged deliveries. The tool builds action links from the data and the model only copies them, so answers in chat carry <strong>real Receive delivery buttons</strong>.",
-        "The companion rail sits in flow beside the cards, with personal reminders and a month calendar showing job tasks, PO arrivals and reminders on the same day, the way a lead actually plans a morning."
-      ],
-      "images": [
+        },
         {
           "file": "/jeevy/my-workspace/assistant-staged-deliveries.webp",
           "alt": "Shop assistant answer listing staged and overdue deliveries, each with a Receive delivery button",
@@ -169,21 +138,28 @@
       ]
     },
     {
-      "id": "outcome",
-      "label": "Outcome",
-      "title": "Shipped, and it set up the next ask",
+      "id": "results",
+      "label": "Results",
+      "title": "84 people opened it in 30 days of tracking",
       "paragraphs": [
-        "Our VP's reply to the announcement: \"This is awesome!! I like this idea a lot. I think the key for this will be figuring out how to make the Needs Your Action very accurate.\" That sentence became the acceptance criterion for every routing decision.",
-        "My Workspace shipped in PR #553, merged to staging on 13 October and is now on main. Since then it lists POs waiting at the dock for QC, its AI actions moved onto the shared AI component set, and leadership asked for a shop-level sibling, My Shop, with global P&L, schedules, receivables and payables. That one is not built yet.",
-        "What went right was building on our design system: almost nothing on the page is new UI. What I got wrong first was a mock inbox that looked finished and meant nothing, and a \"0/5 tasks\" fraction that answered a technician's question on a lead's page."
+        "PR #553 merged to staging on Oct 13 and is now on main. In the first 30 days of tracking it had <strong>275 views from 84 people with 6 dead clicks</strong>. Internal staff are not filtered out of those counts.",
+        "Our VP's reply to the launch: \"This is awesome!! I like this idea a lot.\" Since then it lists POs waiting at the dock for QC, and leadership asked for a shop-level sibling, My Shop, with P&L, schedules, receivables and payables. That one is not built. I have not measured whether questions get answered faster."
+      ]
+    },
+    {
+      "id": "reflection",
+      "label": "Reflection",
+      "title": "My first inbox looked finished and meant nothing",
+      "paragraphs": [
+        "What went right was building on our design system. Almost nothing on the page is new UI. What I got wrong first was a mock inbox that looked done, and a \"0/5 tasks\" fraction that answered a technician's question on a lead's page.",
+        "Next I would measure time to answer a tagged question, before and after, since that failure is why the page exists."
       ]
     }
   ],
-  "statement": "An inbox that shows things that are not yours teaches you to stop reading it.",
   "caveats": [
-    "The page has rolled out but no after-state operational metrics have been measured; the case study lists how to measure them but quotes none.",
-    "Build stats (12.5h session, 33 files, 9 routes) are from the session log and git, not user outcomes.",
-    "My Shop (global P&L etc.) is requested but not built.",
-    "Some screenshots show mock PO data used for validation (e.g. a MOCK1 PO)."
+    "No outcome measured yet. The page is live, but no after-state operational metric has been measured.",
+    "Usage counts include staff. The 84 people and 275 views come from the first 30 days of tracking, with internal accounts not filtered out.",
+    "My Shop is not built. Leadership asked for it, and it has not been built.",
+    "Some screens use mock data. A few screenshots show mock PO data used for validation."
   ]
 }

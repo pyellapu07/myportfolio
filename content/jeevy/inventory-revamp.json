@@ -3,72 +3,63 @@
   "title": "Inventory",
   "subtitle": "What happens after we buy",
   "year": "2026",
-  "blurb": "I redesigned and built everything that happens after a fabrication shop buys something, from knowing a box is coming to handing parts out to a job, and shipped it in a month.",
+  "blurb": "I designed and built everything that happens after a fabrication shop buys something, from tracking the box to handing parts out to a job. It went live 19 days after it became the priority.",
+  "outcome": "I designed and built everything after a purchase, from delivery to checkout, in 19 days. One part now goes on a PO in 3 clicks, not 12.",
   "facts": [
     {
       "label": "Role",
-      "value": "Lead design and build"
+      "value": "Lead product designer"
     },
     {
-      "label": "Shipped",
-      "value": "Release 968, Dec 2026"
+      "label": "I owned",
+      "value": "Design and build, end to end"
     },
     {
       "label": "Team",
-      "value": "VP Tech, fab lead, eng, ops"
+      "value": "VP of Technology, fabrication lead, an engineer, operations lead"
+    },
+    {
+      "label": "Timeline",
+      "value": "Nov 24 to Dec 13, 2026"
+    },
+    {
+      "label": "Platforms",
+      "value": "Web app, floor kiosk, label printer"
     },
     {
       "label": "Status",
-      "value": "Live"
+      "value": "Live, release 968"
     }
   ],
   "stats": [
     {
-      "value": "12–13 → 3",
-      "label": "Clicks to add one part to a PO"
+      "value": "12 → 3",
+      "label": "Clicks to add one part to a PO, before and after"
+    },
+    {
+      "value": "9 of 319",
+      "label": "POs with a delivery logged in the 60 days before launch"
     },
     {
       "value": "30%",
-      "label": "Of ordered lines ever logged as received, the baseline before launch"
-    },
-    {
-      "value": "0",
-      "label": "Parts ever checked out to a job before the counter existed"
+      "label": "Ordered lines ever marked received, the Dec 6 baseline"
     }
   ],
   "sections": [
     {
       "id": "problem",
       "label": "Problem",
-      "title": "Everyone buys things. Nobody records what happens next.",
+      "title": "The shop bought things all day and recorded almost nothing after",
       "paragraphs": [
-        "People at Jeevy buy things all day. Almost nothing after the purchase got recorded. A box shows up, someone opens it, the parts go on a shelf or straight to a job, and the system never hears about it.",
-        "So when our VP asked <strong>\"what is in the shop right now?\"</strong>, nobody could answer. Not the software, not the people. On Nov 24 he made inventory the priority and gave me a test: in about a week, Inventory should show what is really in the shop.",
-        "It started in June. The shop ran its bills of materials in a <strong>15-tab spreadsheet tracking $800,036.25 of material</strong>, with no record of who changed what, and the old app could send a purchase order of any size without anyone signing off. Over the summer I replaced the sheet with one materials ledger and put a <strong>$1,000 sign-off limit</strong> in front of every PO, set per shop and checked on the server.",
-        "Part of what broke later was mine. In the same push I had redesigned the project Materials tab and put item details, order history, quotes, the PO view and the catalog into one 360px right panel. The main file grew to 6,664 lines. Then it went live early, nobody owned the whole flow, and from August to November about 100 commits from other teammates each added their own button. The result was a tab with many ways in and no clear path through."
+        "On Nov 24 our VP of Technology asked what was in the shop right now. Nobody could answer, and neither could the software. He made inventory the priority and gave me about a week to make the Inventory page tell the truth.",
+        "The data explained why. In 60 days the shop issued <strong>319 POs and logged 9 deliveries</strong>, by 4 people. 0 of 267 POs had moved past issued. About $971k still showed as owed. 81% of stock was held for a job, and nobody had ever checked a part out.",
+        "Part of the mess was mine. In the summer I moved the bills of materials off a 15-tab spreadsheet tracking $800,036.25 and into one Materials tab. It went live early with no owner. About 100 commits later it had many ways in and no path through."
       ],
-      "list": {
-        "title": "What I took from the summer",
-        "items": [
-          {
-            "head": "One flow per job, one owner",
-            "body": "A new feature joins the flow. It does not get its own button."
-          },
-          {
-            "head": "Important facts get the big space",
-            "body": "A narrow side panel is for details, not for the main job."
-          },
-          {
-            "head": "No hand-off without guardrails",
-            "body": "Work handed off without structure drifts out of shape."
-          }
-        ]
-      },
       "images": [
         {
-          "file": "/jeevy/inventory-revamp/inventory-v1-demo.mp4",
-          "alt": "The 59 second demo: buy, receive, hand out, count",
-          "chip": "The 59-second demo",
+          "file": "/jeevy/inventory-revamp/counter-kiosk.mp4",
+          "alt": "The stores counter kiosk",
+          "chip": "The stores counter",
           "aspect": "16/9"
         },
         {
@@ -77,29 +68,41 @@
           "chip": "Before: the $800k spreadsheet",
           "aspect": "1894/981"
         }
-      ]
-    },
-    {
-      "id": "data",
-      "label": "Data",
-      "title": "Buying worked, sort of. Everything after it was missing.",
-      "paragraphs": [
-        "I checked every pain point against read-only production data and PostHog before designing anything. In 60 days the shop issued <strong>319 POs, but only 9 deliveries were logged in the app</strong>, by 4 people. Receiving was 99% desktop: nobody on the floor had ever received anything. When receive and QC did happen, the same person did both within 2 minutes, so QC was a click, not a check.",
-        "72% of owed lines had no expected date, and overdue lines were a median 105 days late. 0 of 267 POs had ever moved past \"issued\". About $971k still showed as owed. 81% of stock was held for a job, and there had never been a single checkout.",
-        "That changed the project. It stopped being \"redesign Purchasing\" and became <strong>close the loop after the purchase</strong>."
       ],
-      "images": [],
       "figure": "inventory-leak"
     },
     {
-      "id": "research",
-      "label": "Research",
-      "title": "The floor, the data, and a parts counter in India",
+      "id": "constraints",
+      "label": "Constraints",
+      "title": "The floor had never received anything in the app",
       "paragraphs": [
-        "I interviewed the people who buy, receive and use parts. The fabrication lead wanted one step and to see only what he ordered; his screen recording of our expense tool showed that card buys never became POs in Jeevy, which explained much of the low \"received\" number. A project manager gave me the line I kept coming back to: go from <strong>\"the team tells the system\" to \"the system tells the team\"</strong>.",
-        "An engineer ran a full PO end to end for 48 minutes and logged P0 to P3 issues, like a $100 shipping fee lost at sign-off and a line saying \"Delivered\" when 5 of 10 had arrived. Almost every fix after Dec 2 came from that list.",
-        "The best reference was my dad's Haier appliance service centre. One named stores clerk owns receiving, deliveries go to a labelled drop area, she issues parts to technicians and takes leftovers back. I also went through the Haier spare-parts portal read only and took four ideas: a ledger under every count, job orders versus stock orders, receive by exception, and every open item closing by a rule with a time limit."
+        "I checked every pain point against read-only production data and PostHog before I drew a screen. My best reference was my dad's appliance service centre in India. One stores clerk owns receiving, issues parts to technicians and takes leftovers back. From its spare-parts portal I took four ideas: a ledger under every count, job orders versus stock orders, receive by exception, and a time limit on every open item."
       ],
+      "list": {
+        "title": "What made it hard",
+        "items": [
+          {
+            "head": "Receiving was a desk job",
+            "body": "99% of receiving happened on desktop. When receive and QC did happen, one person did both within 2 minutes."
+          },
+          {
+            "head": "Card buys were invisible",
+            "body": "The fabrication lead's screen recording showed card purchases that never became POs in Jeevy."
+          },
+          {
+            "head": "Orders had no dates",
+            "body": "72% of owed lines had no expected date. Overdue lines were a median 105 days late."
+          },
+          {
+            "head": "Two leads, two flows",
+            "body": "The fabrication lead wanted one step. The VP wanted two, because you can't judge a valve from the outside."
+          },
+          {
+            "head": "Two apps at once",
+            "body": "A mobile engineer was building the phone app from my branch, so every token had to serve web and mobile."
+          }
+        ]
+      },
       "images": [
         {
           "file": "/jeevy/inventory-revamp/whiteboard-flow.webp",
@@ -112,10 +115,10 @@
     {
       "id": "buying",
       "label": "Buying",
-      "title": "Three clicks to buy one part",
+      "title": "I grouped a job's parts by vendor so one PO takes 3 clicks",
       "paragraphs": [
-        "Adding one item used to take 12 to 13 clicks. Now a job's parts are grouped <strong>by the vendor you buy them from</strong>, with the vendor changeable in place, and raising a PO for one item takes 3 clicks.",
-        "Search was the VP's make-or-break, so one search covers the catalog, past buys and the vendor's own part numbers. A new part uses one shared form everywhere, and every part shows what we paid before, from whom, and when."
+        "Adding one item to a PO took 12 to 13 clicks. Now a job's parts are grouped <strong>by the vendor you buy them from</strong>, and the vendor changes in place. A PO for one part takes 3 clicks.",
+        "Search was the VP's make-or-break test. One search covers the catalog, past buys and the vendor's own part numbers. Every part shows what we paid before, to whom and when. A new part uses one shared form wherever it is made."
       ],
       "images": [
         {
@@ -129,23 +132,17 @@
           "alt": "Raising a PO in four steps",
           "chip": "Raise a PO",
           "aspect": "16/9"
-        },
-        {
-          "file": "/jeevy/inventory-revamp/catalog.mp4",
-          "alt": "The parts catalog sorted into categories",
-          "chip": "Catalog",
-          "aspect": "16/9"
         }
       ]
     },
     {
       "id": "receive",
       "label": "Receiving",
-      "title": "One way in for anything you are holding",
+      "title": "I made receiving and QC two steps and let simple parts skip QC",
       "paragraphs": [
-        "Receiving was a modal checklist of every receivable line. It is now a page of open POs grouped by Overdue, Today, This week and Later, with progress on every row. Orders work like the expense tool the team already trusted: one row per PO, and the lines fill in as things arrive. Tracking numbers and vendor dates are read from shipping emails, with carrier status from EasyPost.",
-        "<strong>Scan it in</strong> takes a barcode, packing slip, receipt, shipping label or photo, reads it and finds the PO. In testing, a slip read 261106 as 261105 and jumped to the wrong PO, so now when the read and the PO disagree it shows the likely POs in a bottom drawer and asks instead of guessing.",
-        "Card buys that never became a PO get <strong>Bought it already</strong>: paste or photograph the receipt and it makes the record. It asks who paid, because a receipt shows \"Visa 1234\", not whose card it is. Anything nobody can match goes to an Unknown shelf that closes by a rule."
+        "Both leads were right, so <strong>receive is one step and QC is the second</strong>. Simple parts can skip QC. QC and putaway happen together, with a suggested shelf. Bad parts go to quarantine with a claim to the vendor. There is no undo after QC passes. A problem after that goes through damaged and quarantine.",
+        "Receiving was a modal listing every receivable line. It is now a page of open POs grouped by Overdue, Today, This week and Later. Tracking numbers and vendor dates are read from shipping emails, with carrier status from EasyPost.",
+        "<strong>Scan it in</strong> reads a barcode, slip, label or photo and finds the PO. In testing a slip read 261106 as 261105 and opened the wrong PO. Now, when the read and the PO disagree, it shows the likely matches and asks. Card buys get <strong>Bought it already</strong>, which turns a receipt photo into a record. It asks who paid, because a receipt says Visa 1234, not whose card it is."
       ],
       "images": [
         {
@@ -169,31 +166,37 @@
       ]
     },
     {
-      "id": "flow",
-      "label": "Flow",
-      "title": "Every state has one owner, one way out, and a time limit",
+      "id": "ledger",
+      "label": "Ledger",
+      "title": "I put a ledger under every count so stock can explain itself",
       "paragraphs": [
-        "The fabrication lead wanted one step. The VP wanted two, because you can't judge a valve from the outside. Both were right: <strong>receive is one step, QC is the second</strong>, and QC can be skipped for simple parts. QC and putaway happen together with a suggested shelf. Bad parts go to quarantine with a claim to the vendor. There is deliberately no undo after QC passes; a problem after that goes through damaged and quarantine.",
-        "Handing parts out is modelled on the Haier stores clerk: a counter where you check parts out to a job and return leftovers, a kiosk view for the floor, and stocktake to count a shelf and fix the number. Underneath, a stock ledger records every movement, so on hand, held for a job and free can each explain themselves. On Dec 3 it backfilled 528 movements and the check passed.",
-        "Software alone does not fix this, so I also wrote a stores procedure: no process longer than 3 steps, and job versus stock orders set automatically from who the PO bills to."
+        "Handing parts out follows the stores clerk. A counter checks parts out to a job and takes leftovers back. A kiosk view serves the floor, and stocktake counts a shelf and fixes the number. Under all of it, a stock ledger records every movement, so on hand, held and free can each show where they came from. On Dec 3 it backfilled 528 movements and the check passed.",
+        "Software alone does not run a stores room, so I also wrote the procedure. No process is longer than 3 steps. Job and stock orders are set from who the PO bills to, so nobody has to choose."
       ],
-      "images": [],
+      "images": [
+        {
+          "file": "/jeevy/inventory-revamp/check-out.mp4",
+          "alt": "Checking parts out to a job",
+          "chip": "Check out to a job",
+          "aspect": "16/9"
+        }
+      ],
       "figure": "stock-flow"
     },
     {
       "id": "shipped",
-      "label": "Launch",
-      "title": "About 170 files, 20 migrations, live on Dec 13",
+      "label": "Final design",
+      "title": "About 170 files and 20 migrations went live on Dec 13",
       "paragraphs": [
-        "I designed and built it on one branch: about 170 files and 20 new migrations, merged as one PR and taken to production in release 968 on Dec 13. Labels print to a Bluetooth label printer (part, shelf, serial, job and quarantine), and deliveries trigger web push alerts. A mobile engineer is building the phone app straight from my branch, so I moved the tokens into one file that feeds both web and mobile.",
-        "I recorded 15 walkthrough videos from the live screens and set up an onboarding drive with learning paths by role. The question of who runs the stores room is answered too: the operations lead decided on a caged stores room in the new building, staffed by a dedicated hire once the process is ready."
+        "I designed and built it on one branch and merged it as one PR, released to production in release 968. Labels print to a Bluetooth printer for part, shelf, serial, job and quarantine. Deliveries send web push alerts. The tokens live in one file that feeds web and mobile.",
+        "I recorded 15 walkthrough videos from the live screens and set up onboarding paths by role."
       ],
       "list": {
         "title": "What changed my mind",
         "items": [
           {
             "head": "The old modal came back",
-            "body": "I wanted a new receiving page. The VP liked the old Receive Delivery modal, and the fabrication lead would be the one using it, so I built around it."
+            "body": "I wanted a new receiving page. The VP liked the old Receive delivery modal, and the fabrication lead would use it, so I built around it."
           },
           {
             "head": "Lists got cut",
@@ -201,25 +204,19 @@
           },
           {
             "head": "The person matters more than the screen",
-            "body": "\"Software is not a problem. There should be a dedicated person.\" The procedure and a named stores keeper became part of the deliverable."
+            "body": "\"Software is not a problem. There should be a dedicated person.\" The procedure and a stores keeper became part of the deliverable."
           },
           {
             "head": "One way in for a buy already made",
-            "body": "An \"Already in hand\" switch on New PO did the same job as logging a receipt, so I cut it."
+            "body": "An Already in hand switch on New PO did the same job as logging a receipt, so I cut it."
           }
         ]
       },
       "images": [
         {
-          "file": "/jeevy/inventory-revamp/counter-kiosk.mp4",
-          "alt": "The stores counter kiosk",
-          "chip": "The counter kiosk",
-          "aspect": "16/9"
-        },
-        {
-          "file": "/jeevy/inventory-revamp/check-out.mp4",
-          "alt": "Checking parts out to a job",
-          "chip": "Check out to a job",
+          "file": "/jeevy/inventory-revamp/catalog.mp4",
+          "alt": "The parts catalog sorted into categories",
+          "chip": "Catalog",
           "aspect": "16/9"
         },
         {
@@ -231,25 +228,35 @@
       ]
     },
     {
-      "id": "measure",
-      "label": "Measure",
-      "title": "The same scorecard, 30 and 60 days after launch",
+      "id": "results",
+      "label": "Results",
+      "title": "Nothing is measured yet, and no real user has used it",
       "paragraphs": [
-        "I froze a baseline from production on Dec 6: <strong>30% of ordered lines received, 17% of owed lines with a date, 8% with a shelf, 0 checkouts, 1 PO ever closed</strong>, and 52% of sessions on Purchasing or Receiving with a dead click. The first real read is around Jan 12.",
-        "If received, dated and checked out don't move, the screens are not the problem. The procedure and the stores keeper are."
+        "I froze a baseline from production on Dec 6: <strong>30% of ordered lines received, 17% of owed lines dated, 8% with a shelf, 0 checkouts and 1 PO ever closed</strong>. 52% of Purchasing and Receiving sessions had a dead click. The first 30-day read is around Jan 12.",
+        "So far every view of the new screens is internal. Real-user adoption is zero, and I would rather say so than round it up.",
+        "If received, dated and checked out do not move, the screens are not the problem. The procedure and the stores keeper are. The operations lead has decided on a caged stores room in the new building, run by a dedicated hire once the process is ready."
+      ]
+    },
+    {
+      "id": "reflection",
+      "label": "Reflection",
+      "title": "A flow without an owner collects buttons",
+      "paragraphs": [
+        "The summer taught me that. Now a new feature joins an existing flow instead of getting its own entry point, and the main job gets the big space, not a 360px side panel.",
+        "What I would change is the order. It went live before anyone tested it on the floor. Next I read the January numbers and fix whatever they point at, including me."
       ]
     }
   ],
-  "statement": "Go from \"the team tells the system\" to \"the system tells the team\".",
   "caveats": [
-    "No outcome is measured yet: it went live Dec 13 and the first 30-day read is around Jan 12. All numbers above are baselines or click counts, not results.",
-    "Fixes from Dec 10 to 14 (including a crash on \"Pass QC on all\") were on staging waiting for the next release; removal of the old Receiving hub was an open PR.",
-    "Not tested on the floor yet. The stock ledger had 0 rows on production and still needed a backfill.",
-    "Still to build: review of likely email-tracking matches, a late flag, auto-made card POs from McMaster and Amazon emails, a vendor link pilot, serial on high-value parts, part requests from a phone or kiosk, and label printing on Android.",
-    "Work-order allocation is out of scope; the work stops at the project level."
+    "No outcome is measured yet. It went live Dec 13 and the first 30-day read is around Jan 12, so every number above is a baseline or a click count.",
+    "No real users yet. All views of the new screens so far are internal.",
+    "Some fixes were still on staging. Fixes from Dec 10 to 14, including a crash on Pass QC on all, were waiting for the next release, and removing the old Receiving hub was an open PR.",
+    "Not tested on the floor. The stock ledger had 0 rows on production and still needed a backfill.",
+    "Still to build. Review of likely email-tracking matches, a late flag, card POs made from vendor emails, a vendor link pilot, serials on high-value parts, part requests from a phone or kiosk, and label printing on Android.",
+    "Out of scope. Work-order allocation is not covered, and the work stops at the project level."
   ],
   "missing_images": [
-    "The Notion page's key media are videos (59-second demo, raise a PO, scan it in, receive, quarantine, check out, return, counter kiosk, stocktake, stock). They were not downloaded; only still images were.",
-    "A Pigs Unlimited packing list photo was available but left out because it shows a staff member's name and phone number."
+    "The Notion page's key media are videos. Only still images were downloaded at first.",
+    "A vendor packing list photo was left out because it shows a staff member's name and phone number."
   ]
 }

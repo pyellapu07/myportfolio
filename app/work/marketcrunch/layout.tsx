@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "MarketCrunch AI Product Design — Pradeep Yellapu",
+  title: "MarketCrunch AI · Pradeep Yellapu",
   description:
-    "UX case study: End-to-end product design & research for MarketCrunch AI, an AI-driven investment research platform for retail investors.",
+    "Product design for an AI stock research startup: a Hit Rate that shows how often the model is right, a working ticker bar and mobile navigation.",
 };
 
 export default function Layout({ children }: { children: ReactNode }) {

@@ -1,193 +1,182 @@
 {
- "slug": "partner-network",
- "title": "Partner Network",
- "subtitle": "One pass, two eyes",
- "year": "2026",
- "blurb": "I redesigned how we split jobs into packets and send them to partner shops, from AND/OR shop search to PM sign-off on every offer.",
- "facts": [
-  {
-   "label": "Role",
-   "value": "Design and front end"
-  },
-  {
-   "label": "Shipped",
-   "value": "PR #666, Nov 2026"
-  },
-  {
-   "label": "Team",
-   "value": "Backend owner, two PMs, VP Tech"
-  },
-  {
-   "label": "Status",
-   "value": "In staging"
-  }
- ],
- "stats": [
-  {
-   "value": "105",
-   "label": "Shops in the partner network at review"
-  },
-  {
-   "value": "10 days",
-   "label": "Build window, 20 to 30 October"
-  },
-  {
-   "value": "12",
-   "label": "New migrations, additive only"
-  }
- ],
- "sections": [
-  {
-   "id": "problem",
-   "label": "Problem",
-   "title": "Every step that should be a filter was a person reading a list",
-   "paragraphs": [
-    "Jeevy is the hub of a network of fabrication shops running our ERP. We split big jobs into small packets and send them out for partner shops to bid on. On 20 October two people were running bid packets for about 25 shops by hand, and nearly 100 more shops were waiting to bid on work we had already promised them. As one of them put it: \"we've got the work to bid out. We just don't have the workflow.\"",
-    "I watched them send a real packet live. Read the drawings, leave the job, search shop profiles one capability at a time, read every result by hand because search only did OR, come back, pick files from a flat dump with the folder structure gone, pick shops from an unsorted list, then mark export status shop by shop.",
-    "The backend worked. What broke was the work around it: finding the right shop, choosing what to send, and knowing what was waiting on you. I was pulled off another feature that day to take the UI and the flow end to end."
-   ]
-  },
-  {
-   "id": "research",
-   "label": "Research",
-   "title": "New layout, keep the logic",
-   "paragraphs": [
-    "Before designing anything I mapped every existing outsourcing screen and endpoint, front and back. The rule I set myself: change the layout, keep the backend logic, because existing flows had broken once already.",
-    "There are no fabrication networks on Mobbin, so I mapped each stage to the closest real marketplace: Contra's create-job flow for folding sections and an invite-or-post choice, Upwork for invite and hire side by side, Expedia Groups for offers filtered by status, Contra's \"awaiting signature\" for the handshake, and Programa for scoping what a supplier sees.",
-    "For shop search I pulled 20 more references from tools like HubSpot, Zendesk and Airtable. Almost all land on the same shape: groups of conditions, each set to All or Any, joined by one top-level AND or OR."
-   ]
-  },
-  {
-   "id": "packet",
-   "label": "Packet form",
-   "title": "From a four-step wizard to a hub",
-   "paragraphs": [
-    "The old form was four steps in a fixed order. My first redesign kept the wizard, and I threw it away: if you are not sending drawings or supplying material, you should not have to walk through those steps to reach the shops.",
-    "The New packet form is now a hub with four sections you open in any order: <strong>Scope & deadlines</strong>, <strong>Drawings & files</strong> using the File Manager's own tree so folders are back, <strong>Bill of materials</strong> with each line marked supplied by us or bought by the partner, and <strong>Sourcing</strong>. The footer counts what will be sent before Send unlocks.",
-    "At the top of Sourcing is an explicit switch: <strong>Request quotes</strong> or <strong>Award to one shop</strong>. I first made it implicit, inferred from the number of shops. It was clever and nobody could see it. If a choice changes what happens to money, it should be a control you can see."
-   ],
-   "images": [
+  "slug": "partner-network",
+  "title": "Partner Network",
+  "subtitle": "Sending job packets to partner shops",
+  "year": "2026",
+  "blurb": "I redesigned how we split a job into packets and send them to partner shops, from AND/OR shop search to a sign-off on every offer.",
+  "outcome": "I redesigned how a job becomes packets for partner shops, with AND/OR shop search and a second sign-off on every offer that commits money.",
+  "facts": [
+    { "label": "Role", "value": "Lead product designer" },
+    { "label": "I owned", "value": "The UI and the flow, end to end" },
+    { "label": "Team", "value": "Backend owner, two project managers, VP of Technology" },
+    { "label": "Timeline", "value": "Oct 20 to Nov 4, 2026" },
+    { "label": "Platforms", "value": "Web app, our side and the partner's" },
+    { "label": "Status", "value": "In staging since Nov 3" }
+  ],
+  "stats": [
+    { "value": "$283K", "label": "Outsourced to partner shops across 12 active jobs, network total" },
+    { "value": "58", "label": "Partner bids from 24 people, Nov to Dec 2026" },
+    { "value": "9 shops", "label": "Won the 12 packets awarded in an 11-job sample" }
+  ],
+  "sections": [
     {
-     "file": "/jeevy/partner-network/new-packet-hub.webp",
-     "alt": "New outsourcing packet dialog with Scope & deadlines open and Drawings, Bill of materials and Sourcing folded below",
-     "chip": "Packet hub",
-     "aspect": "941/436"
-    }
-   ]
-  },
-  {
-   "id": "search",
-   "label": "Shop search",
-   "title": "AND/OR groups with a live count",
-   "paragraphs": [
-    "This is why the project started. The capability filter lets you build groups; inside a group you pick All or Any, and groups join with one top-level AND or OR. Defaults follow the common case: a group is All, the join is Any.",
-    "So \"CNC milling and hydrotesting, or a blast booth\" is two groups with an OR between them, and the count updates as you build it. When nothing matches, the filter says so and offers to switch all groups to Any or clear filters, instead of showing an empty table.",
-    "Each shop name opens a hover card with its credentials, distance, NDA status and track record. The shop table scrolls inside a fixed height with its own search, so the form no longer stretches off the screen."
-   ],
-   "list": {
-    "title": "Shop signals",
-    "items": [
-     {
-      "head": "Gold seal",
-      "body": "Marks work from the network owner; only the owner can show it."
-     },
-     {
-      "head": "ITAR registered",
-      "body": "A blue seal, kept separate from per-person export clearance."
-     },
-     {
-      "head": "Track record",
-      "body": "Bids won, on-time rate and jobs on Jeevy in the hover card."
-     }
-    ]
-   },
-   "images": [
-    {
-     "file": "/jeevy/partner-network/and-or-capability-groups.webp",
-     "alt": "Two capability groups joined by OR, each with an All/Any switch, and a live count of matching shops",
-     "chip": "AND/OR groups",
-     "aspect": "863/653"
+      "id": "problem",
+      "label": "Problem",
+      "title": "Two people were sending bid packets to 25 shops by hand",
+      "paragraphs": [
+        "Jeevy splits big jobs into packets and sends them to partner shops to bid on. On Oct 20 two people were doing that by hand for about 25 shops. Nearly 100 more shops were waiting for work we had already promised them. As one of them put it: \"we've got the work to bid out. We just don't have the workflow.\"",
+        "I watched them send a real packet. They read the drawings, left the job, and searched shop profiles one capability at a time, because search only did OR. Then they picked files from a flat dump with the folders gone, picked shops from an unsorted list, and marked export status shop by shop.",
+        "The backend worked. The work around it did not. I was pulled off another feature that day to take the flow end to end."
+      ],
+      "images": [
+        {
+          "file": "/jeevy/partner-network/outsourcing-list.webp",
+          "alt": "Global Outsourcing page with packets grouped into Needs you and Out for bids, with filter chips and counts",
+          "chip": "Global Outsourcing",
+          "aspect": "1317/623"
+        }
+      ]
     },
     {
-     "file": "/jeevy/partner-network/no-match-state.webp",
-     "alt": "Sourcing section with a no-match warning offering Switch all groups to Any and Clear all filters",
-     "chip": "No-match state",
-     "aspect": "863/653"
+      "id": "constraints",
+      "label": "Constraints",
+      "title": "I could change the layout but not the logic",
+      "paragraphs": [
+        "Before designing anything I mapped every outsourcing screen and endpoint, front and back. Existing flows had broken once already, so the rule was new layout, same backend logic."
+      ],
+      "list": {
+        "title": "What made it hard",
+        "items": [
+          { "head": "Ten days", "body": "The build window ran from Oct 20 to Oct 30." },
+          { "head": "No direct reference", "body": "There are no fabrication networks on Mobbin. I mapped each stage to the closest marketplace: Contra, Upwork, Expedia Groups and Programa." },
+          { "head": "Money skipped a gate", "body": "Purchasing had a sign-off threshold for POs. Outsourcing did not." },
+          { "head": "Export control", "body": "An ITAR-registered shop is not the same as a cleared person, so the two signals had to stay separate." },
+          { "head": "Additive only", "body": "The 12 new migrations could add, never change, what was already there." }
+        ]
+      }
     },
     {
-     "file": "/jeevy/partner-network/shop-hover-card.webp",
-     "alt": "Shop hover card with verification seal, location, NDA status, standards and track record",
-     "chip": "Shop hover card",
-     "aspect": "350/305"
-    }
-   ]
-  },
-  {
-   "id": "money",
-   "label": "Money gates",
-   "title": "A promise to pay needs a second pair of eyes",
-   "paragraphs": [
-    "Purchasing already had a sign-off threshold for POs, and outsourcing skipped it. Now any offer over the threshold goes to <strong>PM Review</strong> before it reaches the shop, including re-offers after a counter. I first exempted approvers, then removed the exemption so the record always shows a second person saw it.",
-    "The partner used to see a PO the moment an offer went out, which read as a done deal. Now they see it watermarked as pending with an <strong>Accept & sign</strong> step, and get the clean PO only on acceptance. Every revision keeps its own note and terms.",
-    "Change orders were broken in two ways: approving one failed to reissue the PO, and any size skipped sign-off. Now a change order is checked on its own amount, the approver sees the change, the PO now and the PO after side by side, and the PO is reissued only once approved."
-   ],
-   "images": [
-    {
-     "file": "/jeevy/partner-network/pm-review-offer-held.webp",
-     "alt": "PM Review PO Approvals tab with an outsourcing offer held for sign-off and Reject or Approve & send",
-     "chip": "Held for sign-off",
-     "aspect": "1568/675"
+      "id": "packet",
+      "label": "Packet form",
+      "title": "I turned the four-step wizard into a hub you fill in any order",
+      "paragraphs": [
+        "The old form was four steps in a fixed order. My first redesign kept the wizard, and I threw it away. If you are not sending drawings, you should not walk through a drawings step to reach the shops.",
+        "The New packet form is now four sections you open in any order: <strong>Scope and deadlines</strong>, <strong>Drawings and files</strong> using the File Manager's own tree, <strong>Bill of materials</strong> with each line marked supplied by us or bought by the partner, and <strong>Sourcing</strong>. The footer counts what will be sent before Send turns on.",
+        "Sourcing opens with an explicit switch: <strong>Request quotes</strong> or <strong>Award to one shop</strong>. I first inferred it from the number of shops picked. It was clever, and nobody could see it. A choice that changes what happens to money is now a control you can see."
+      ],
+      "images": [
+        {
+          "file": "/jeevy/partner-network/new-packet-hub.webp",
+          "alt": "New outsourcing packet dialog with Scope & deadlines open and Drawings, Bill of materials and Sourcing folded below",
+          "chip": "Packet hub",
+          "aspect": "941/436"
+        }
+      ]
     },
     {
-     "file": "/jeevy/partner-network/accept-and-sign.webp",
-     "alt": "Partner's Acknowledge & sign PO dialog with revision, total price and Sign & execute contract",
-     "chip": "Accept & sign",
-     "aspect": "1568/675"
+      "id": "search",
+      "label": "Shop search",
+      "title": "I built shop search from AND/OR groups with a live count",
+      "paragraphs": [
+        "This is why the project started. I pulled 20 references from tools like HubSpot, Zendesk and Airtable, and nearly all used the same shape. You build groups of conditions, set each to All or Any, and join them with one top-level AND or OR. Defaults follow the common case: a group is All, the join is Any.",
+        "\"CNC milling and hydrotesting, or a blast booth\" is two groups with an OR between them. The count updates as you build. When nothing matches, the filter says so and offers to switch every group to Any or clear filters. An empty table explains nothing."
+      ],
+      "images": [
+        {
+          "file": "/jeevy/partner-network/and-or-capability-groups.webp",
+          "alt": "Two capability groups joined by OR, each with an All/Any switch, and a live count of matching shops",
+          "chip": "AND/OR groups",
+          "aspect": "863/653"
+        },
+        {
+          "file": "/jeevy/partner-network/no-match-state.webp",
+          "alt": "Sourcing section with a no-match warning offering Switch all groups to Any and Clear all filters",
+          "chip": "No-match state",
+          "aspect": "863/653"
+        }
+      ]
     },
     {
-     "file": "/jeevy/partner-network/change-orders.webp",
-     "alt": "Packet change orders tab showing an approved change order and the PO revision it produced",
-     "chip": "Change orders",
-     "aspect": "440/532"
-    }
-   ]
-  },
-  {
-   "id": "tracking",
-   "label": "Tracking",
-   "title": "One page that says what is waiting on you",
-   "paragraphs": [
-    "Packet cards on each job were fine for one job and useless across twenty. A global <strong>Outsourcing</strong> page lists every packet as a compact row, grouped by what it needs, with live-count filter chips, one search across packets, projects and shops, and bid responses dropping down under each row.",
-    "Unread dots on the Projects and Quotes lists show when a note, message, RFQ, offer or change order arrived since you last opened a job, on both sides. Updates gained All, Internal and Partners scopes, and a message to every bidder shows once instead of once per shop.",
-    "After launch our VP opened a packet marked \"Needs you\" and could not find what it needed. So the rule became: a mark that says something needs you must say what, and lead all the way to the control that clears it. Rows now name the act, like \"Review 2 quotes\"."
-   ],
-   "images": [
+      "id": "money",
+      "label": "Money gates",
+      "title": "I made every offer over the threshold wait for a second person",
+      "paragraphs": [
+        "Any offer over the PO threshold now goes to <strong>PM Review</strong> before it reaches the shop, re-offers after a counter included. I first exempted approvers. Then I removed the exemption, so the record always shows a second person saw it.",
+        "Partners used to see a PO the moment an offer went out, which read as a done deal. Now they see it watermarked as pending with an <strong>Accept and sign</strong> step. The clean PO arrives only on acceptance, and every revision keeps its own note and terms.",
+        "Change orders were broken twice over. Approving one did not reissue the PO, and any size skipped sign-off. Now a change order is checked on its own amount, the approver sees the PO before and after side by side, and the PO is reissued only once approved."
+      ],
+      "images": [
+        {
+          "file": "/jeevy/partner-network/pm-review-offer-held.webp",
+          "alt": "PM Review PO Approvals tab with an outsourcing offer held for sign-off and Reject or Approve & send",
+          "chip": "Held for sign-off",
+          "aspect": "1568/675"
+        },
+        {
+          "file": "/jeevy/partner-network/accept-and-sign.webp",
+          "alt": "Partner's Acknowledge & sign PO dialog with revision, total price and Sign & execute contract",
+          "chip": "Accept and sign",
+          "aspect": "1568/675"
+        }
+      ]
+    },
     {
-     "file": "/jeevy/partner-network/outsourcing-list.webp",
-     "alt": "Global Outsourcing page with packets grouped into Needs you and Out for bids, with filter chips and counts",
-     "chip": "Global Outsourcing",
-     "aspect": "1317/623"
+      "id": "final",
+      "label": "Final design",
+      "title": "One Outsourcing page says what is waiting on you",
+      "paragraphs": [
+        "Packet cards on each job worked for one job and failed across twenty. The global <strong>Outsourcing</strong> page lists every packet as a row, grouped by what it needs, with live-count filter chips and one search across packets, projects and shops.",
+        "Unread dots on Projects and Quotes show when a note, RFQ, offer or change order arrived since you last looked, on both sides. Each shop name opens a hover card with credentials, distance, NDA status and track record.",
+        "After launch our VP opened a packet marked Needs you and could not find what it needed. So a mark that says something needs you now says what, and leads to the control that clears it. Rows read like \"Review 2 quotes\"."
+      ],
+      "list": {
+        "title": "Shop signals",
+        "items": [
+          { "head": "Gold seal", "body": "Marks work from the network owner. Only the owner can show it." },
+          { "head": "ITAR registered", "body": "A blue seal, kept separate from per-person export clearance." },
+          { "head": "Track record", "body": "Bids won, on-time rate and jobs on Jeevy, in the hover card." }
+        ]
+      },
+      "images": [
+        {
+          "file": "/jeevy/partner-network/shop-hover-card.webp",
+          "alt": "Shop hover card with verification seal, location, NDA status, standards and track record",
+          "chip": "Shop hover card",
+          "aspect": "350/305"
+        },
+        {
+          "file": "/jeevy/partner-network/change-orders.webp",
+          "alt": "Packet change orders tab showing an approved change order and the PO revision it produced",
+          "chip": "Change orders",
+          "aspect": "440/532"
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "label": "Results",
+      "title": "In staging since Nov 3, with no before-and-after numbers yet",
+      "paragraphs": [
+        "PR #666 merged into staging on Nov 3, with a follow-up on Nov 4 that unified the packet dialog for both sides. Click tracking started around Nov 5, so I have no before numbers to compare against.",
+        "The network figures at the top are totals across all outsourcing, not results of this redesign. <strong>$283K</strong> has gone to partner shops on 12 active jobs, and 24 people placed 58 bids in November and December. After a week of use, an estimator said Outsourcing saves time and handles NDAs well. That is one estimator, not a study."
+      ]
+    },
+    {
+      "id": "reflection",
+      "label": "Reflection",
+      "title": "I chose clever over clear once, and put too much in one PR",
+      "paragraphs": [
+        "At review, our VP kept the AND/OR groups, the list-plus-panel layout, the unread dots and PM sign-off. He pulled a partner quote editor I had built. Partners already knew the existing Quote Generation, and its real problem was bugs, not layout. So I fixed its autosave race and parked the editor on its own branch.",
+        "Next time the send mode is visible from the first draft, and a new estimator and a new bid flow go in separate PRs. No reviewer can judge both at once."
+      ]
     }
-   ]
-  },
-  {
-   "id": "reflection",
-   "label": "Reflection",
-   "title": "Clever over clear, and too much in one PR",
-   "paragraphs": [
-    "At review, our VP liked the AND/OR groups, the list-plus-panel layout, the unread dots and PM sign-off. He also pulled a partner quote editor I had built out of the PR: partners already know our QuickBooks-style Quote Generation, and the real problem was that it was buggy, not its layout. So I fixed its autosave race instead and stashed the editor on its own branch.",
-    "PR #666 merged into staging on 3 November, with a follow-up unifying the packet dialog for both sides on 4 November. An estimator said after a week of use that Outsourcing saves time and handles NDAs well.",
-    "What I got wrong: an implicit send mode that hid the most important choice on the form, and a PR carrying a new estimator alongside a new bid flow, which no reviewer can judge at once."
-   ]
-  }
- ],
- "statement": "If a choice changes what happens to money, it should be a control you can see, not a rule you have to guess.",
- "caveats": [
-  "No before/after metrics yet: click tracking started around 5 November, and the case study lists measures but quotes none.",
-  "PR #666 is in staging (merged 3 Nov 2026); production rollout not stated.",
-  "Partial matches (\"3 of 4\") in shop search, the attention-trail PR #730, and the drawing-boxes prototype were open or unshipped at time of writing.",
-  "Some parts of the Outsourcing page were not yet checked in the browser per the page.",
-  "The partner quote editor was built but pulled from the PR and not shipped.",
-  "Customer name (an aerospace RFQ) and supplier names were generalized; screenshots show test packets and demo shop names."
- ]
+  ],
+  "caveats": [
+    "No before-and-after metrics yet. Click tracking started around Nov 5, and no measure has been quoted.",
+    "Not in production. PR #666 merged to staging on Nov 3, 2026, and the production rollout date is not set.",
+    "Some pieces are open. Partial matches (\"3 of 4\") in shop search, the attention-trail PR #730 and the drawing-boxes prototype were unshipped at the time of writing.",
+    "Not fully checked. Some parts of the Outsourcing page had not yet been checked in the browser.",
+    "The quote editor did not ship. It was built, then pulled from the PR.",
+    "Screens use test data. Screenshots show test packets and demo shop names."
+  ]
 }

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "Faculty Workload Management Research — Pradeep Yellapu",
+  title: "Workflow, faculty workload research · Pradeep Yellapu",
   description:
-    "UX research study: Interviewed 8 faculty members and ran 5 participatory design sessions to understand how university professors manage competing responsibilities.",
+    "UX research at the UMD iSchool: 8 faculty interviews, 5 co-design sessions and a dashboard concept that keeps promotion evidence current.",
 };
 
 export default function Layout({ children }: { children: ReactNode }) {

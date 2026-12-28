@@ -1,132 +1,99 @@
 {
  "slug": "command-center",
  "title": "Command Center",
- "subtitle": "The page learns to talk money",
+ "subtitle": "A project page with a live gross profit statement",
  "year": "2026",
- "blurb": "I turned a static form of project fields into a three tab command center with a live gross profit statement, after building it five times and deleting most of it.",
+ "blurb": "I turned a static form of project fields into a three-tab project page with a live gross profit statement. I built it five times and deleted most of it.",
+ "outcome": "I turned eleven identical field cards into a three-tab project page with a live gross profit statement, and caught a false $19,202 loss before it shipped.",
  "facts": [
-  {
-   "label": "Role",
-   "value": "Design lead, shipped the code"
-  },
-  {
-   "label": "Shipped",
-   "value": "PR #521, Sep 2026"
-  },
-  {
-   "label": "Team",
-   "value": "VP Tech, architect, ops, eng"
-  },
-  {
-   "label": "Status",
-   "value": "Live"
-  }
+  { "label": "Role", "value": "Design lead" },
+  { "label": "I owned", "value": "Design, and I shipped the code" },
+  { "label": "Team", "value": "VP of Technology, systems architect, operations lead, engineers" },
+  { "label": "Timeline", "value": "8 weeks, live Sep 30, 2026" },
+  { "label": "Platforms", "value": "Web app and shop terminals" },
+  { "label": "Status", "value": "Live" }
  ],
  "stats": [
-  {
-   "value": "8 weeks",
-   "label": "From first request to production"
-  },
-  {
-   "value": "5",
-   "label": "Page concepts built and reviewed before one held"
-  },
-  {
-   "value": "4",
-   "label": "Financial calculation defects caught before ship"
-  }
+  { "value": "5", "label": "Page concepts built and reviewed before one held" },
+  { "value": "4", "label": "Financial calculation defects caught before ship" },
+  { "value": "$19,202", "label": "False loss one of those defects put on a job's P&L" }
  ],
  "sections": [
   {
-   "id": "challenge",
-   "label": "Challenge",
-   "title": "A form that stored everything and said nothing",
+   "id": "problem",
+   "label": "Problem",
+   "title": "The project page stored everything and said nothing",
    "paragraphs": [
-    "A fabrication shop runs a $60,000 job the same way it runs a $450,000 skid program: a PM, a client PO, a delivery date, a crew, and a running argument about whether the job is still making money. Jeevy already stored most of that. The project page just could not say it.",
-    "The legacy page was eleven identical grey field cards in a two column grid. <strong>Every card had the same weight</strong>, so the client, the due date and \"Latest Proposed Bid: Not specified\" competed evenly. The project notes, which were the real coordination channel, sat below the fold behind a count badge reading 26. The most important sentence on the page, a blocker on pipe outsourcing, was the one nobody scrolled to.",
-    "Money had the same gap. Shops tracked status in a spreadsheet one person kept up to date, and they learned whether a job made money after it shipped. I was asked for a milestone tracker. Eight weeks later we shipped something else."
+    "A shop runs a $60,000 job the same way it runs a $450,000 skid program. Both need a PM, a client PO, a delivery date, a crew, and a running answer to whether the job still makes money. Jeevy stored most of that. The page could not say it.",
+    "The legacy page was eleven identical grey field cards. <strong>Every card had the same weight</strong>, so the client, the due date and \"Latest Proposed Bid: Not specified\" competed evenly. The project notes, the real coordination channel, sat below the fold behind a badge reading 26. The blocker on pipe outsourcing was the sentence nobody scrolled to.",
+    "Money had the same gap. Shops learned whether a job made money after it shipped. I was asked for a milestone tracker. Eight weeks later we shipped something else."
    ],
    "images": [
     {
+     "file": "/jeevy/command-center/financials-pnl-dark.webp",
+     "alt": "Financials and P&L tab with four statement cards, spend over time against target budget, materials by PO and shop labour by person",
+     "chip": "Shipped P&L",
+     "aspect": "1920/911"
+    },
+    {
      "file": "/jeevy/command-center/legacy-project-page.webp",
      "alt": "Legacy project description page with eleven identical field cards, two bright blue buttons and 26 project notes below the fold",
-     "chip": "Legacy page",
+     "chip": "Before: the legacy page",
      "aspect": "1910/911"
     }
    ]
   },
   {
-   "id": "vision",
-   "label": "Vision",
-   "title": "The ambitious version, and why none of it shipped",
+   "id": "constraints",
+   "label": "Constraints",
+   "title": "The screen could only show what the database could back",
    "paragraphs": [
-    "I went big first. A four panel dashboard, then a Miro style deliverables map with draft and deploy syncing to Tasking like Git, two milestone engines, and a material flow Sankey from a $219K BOM into on order, received and signed off. Leadership loved the Sankey on Slack.",
-    "None of it shipped on the dashboard. The principle I took away: <strong>software cannot visualize data the platform does not reliably have.</strong> Receiving tracked lines, not the per item flow the ribbons implied, and the Sankey's last column was literally labelled \"proposed, not connected today.\" Every ribbon was a claim the database could not back.",
-    "So I moved structure to where it belonged. Material to task linking went into Tasking, the structural map became the BOM tree work, and the dashboard kept only what the floor actually produces."
+    "These pages run on shop terminals in a working shop, and they report money. Both facts set limits early."
    ],
    "list": {
-    "title": "Cut",
+    "title": "What made it hard",
     "items": [
-     {
-      "head": "Deliverables map",
-      "body": "A four level canvas of project, work stream, group and task. Moved to the BOM tree effort."
-     },
-     {
-      "head": "Sankey",
-      "body": "Material flow by dollars or quantity. Flagged as unvalidated in my own spec and cut."
-     },
-     {
-      "head": "Operations & Health",
-      "body": "KPI cards, floor heatmap and an engineering log rail. Cut on the review call for lack of data."
-     }
+     { "head": "Missing data", "body": "Receiving tracked lines, not the per-item flow a material chart would imply." },
+     { "head": "People don't scroll", "body": "Notes had to stay above the fold, under the project facts." },
+     { "head": "Terminal screens", "body": "Small low-contrast text washes out on shop terminals." },
+     { "head": "Shop isolation", "body": "The milestone endpoints let any signed-in user read another shop's contract value and margin. That fix went out first, as its own PR." },
+     { "head": "Nothing lost", "body": "All 35 inline edit hooks on the old page had to survive the move." }
     ]
    }
   },
   {
-   "id": "pivot",
-   "label": "Pivot",
-   "title": "Open like a landing page, not a cockpit",
+   "id": "cut",
+   "label": "Cut",
+   "title": "I cut every chart the database could not back",
    "paragraphs": [
-    "On Sep 14 I revived a stale branch into a cockpit: four KPI cards, a floor rhythm heatmap, active work streams, an engineering log and a P&L flagging \"8 unpriced.\" The first word in the review was \"Overwhelming.\" Nine days later, after a two tab version: \"even after reading the whole page, I have no idea what the project is about, where it's going, when it's due, or who's responsible for it.\"",
-    "Then the line that reframed the project: the old fields were much closer to how it should look, just poorly formatted. <strong>The legacy page failed on formatting and visibility, not on content.</strong> We split it into three tabs, each answering one question, and set a rule for every scroll decision after: people don't scroll.",
-    "Along the way I found the milestone endpoints had no shop isolation, so any signed in user could read another shop's contract value and margin. That fix went out as its own PR before anything else."
+    "I went big first: a four-panel dashboard, a canvas map of deliverables that deployed to Tasking like Git, two milestone engines, and a Sankey of a $219K BOM flowing into on order, received and signed off. Leadership liked the Sankey on Slack.",
+    "None of it shipped on the dashboard. The Sankey's last column was labelled \"proposed, not connected today\" in my own spec. <strong>Every ribbon was a claim the database could not back.</strong> So material-to-task linking went into Tasking, the map became the BOM tree work, and the dashboard kept only what the floor produces."
    ],
    "list": {
-    "title": "Three tabs",
+    "title": "Cut",
     "items": [
-     {
-      "head": "Project Details",
-      "body": "What is this, who is it for, when is it due, where is the PO?"
-     },
-     {
-      "head": "Financials & P&L",
-      "body": "How much money are we making or losing?"
-     },
-     {
-      "head": "Progress Tracking",
-      "body": "Where are we actually at on the floor?"
-     }
+     { "head": "Deliverables map", "body": "A four-level canvas of project, work stream, group and task. Moved to the BOM tree effort." },
+     { "head": "Sankey", "body": "Material flow by dollars or quantity. Flagged as unvalidated and cut." },
+     { "head": "Operations and Health", "body": "KPI cards, a floor heatmap and an engineering log. Cut on the review call for lack of data." }
     ]
-   },
+   }
+  },
+  {
+   "id": "tabs",
+   "label": "Three tabs",
+   "title": "I restored the old fields, formatted, across three tabs",
+   "paragraphs": [
+    "On Sep 14 I revived a stale branch into a cockpit of KPI cards, a heatmap and a P&L flagging \"8 unpriced\". The first word in review was \"Overwhelming.\" Nine days later a two-tab version got: \"even after reading the whole page, I have no idea what the project is about.\"",
+    "Then the reframe. The old fields were close to right, just poorly formatted. <strong>The legacy page failed on formatting, not on content.</strong> We split it into Project Details, Financials and P&L, and Progress Tracking, each answering one question.",
+    "Details became four cards with every field editable in place. Card titles sit at 18px, and I dropped the 24 to 26px hero numbers to keep notes above the fold. Notes became <strong>Updates</strong> with threaded replies, and system events moved to an Activity table below. Milestones lost their modal. Add drops an inline row, and each milestone follows one task, group or PO, or stands alone as a checkpoint."
+   ],
    "images": [
     {
      "file": "/jeevy/command-center/cockpit-before-sep23.webp",
      "alt": "Two tab cockpit with a strip of Not set values and an AI overview block dominating the canvas",
      "chip": "Before the pivot",
      "aspect": "1920/1203"
-    }
-   ]
-  },
-  {
-   "id": "dossier",
-   "label": "Dossier",
-   "title": "Four cards, every field edits in place",
-   "paragraphs": [
-    "I tried four layouts before one held. A 2x2 grid and three stacked cards were both reverted. The shipped version is a bento of four cards with all 35 inline edit hooks carried through the move. The client name sits large, the PO number is one click from its file with revision and versions beside it, and there is no separate edit pane.",
-    "These screens run on shop terminals where small low contrast text washes out, and the notes below the dossier have to stay above the fold. So I dropped the 24 to 26px hero numbers and settled card titles at the 18px section tier. Notes became <strong>Updates</strong>: a collapsed composer, Enter to post, threaded replies, an unread dot and attachments. System events moved to a filterable Activity table underneath, so people come first and logs second.",
-    "Milestones lost their modal. \"Add\" drops an inline row with focus already in it, and each milestone follows exactly one task, group or vendor PO, or stands alone as a checkpoint with no percentage. A database trigger turns a milestone whose link is deleted into a checkpoint instead of an error."
-   ],
-   "images": [
+    },
     {
      "file": "/jeevy/command-center/project-details-light.webp",
      "alt": "Shipped Project Details tab with project, client and contract cards, an Updates feed with threaded replies, the Activity log table and an AI brief",
@@ -144,28 +111,11 @@
   {
    "id": "pnl",
    "label": "P&L",
-   "title": "A gross profit statement a shop owner reads in seconds",
+   "title": "I made the P&L read as a statement, with no invented zeros",
    "paragraphs": [
-    "The early P&L read \"Margin exposure, 7 unpriced lines.\" The feedback was blunt: if a label does not make sense to you, it is likely meaningless. Under the words were four real defects: a merely picked vendor quote counted as spend and produced a <strong>false $19,202 loss</strong>, undated rows fell off the timeline, labor was costed two ways so its parts never summed, and the AI brief fell back to boilerplate exactly when a job went into a loss.",
-    "The shipped strip reads as a statement: contract value, completed purchases, completed labor, gross profit. On a $60,000 job that is $60,000 minus $25,159 in purchases minus $6,545 in labor (93.5 hours), leaving $28,297, a 47.2% gross profit. \"Net margin\" became gross profit, because it is not net. Every figure with no source is null, never a fabricated zero, and I would rather explain a dollar of rounding than fudge a cell.",
-    "Labor needed a rate for every hour. I shipped a cascade of person, capability and shop baseline, with leftovers reported as unrated hours. Three days later it was reworked to price hours at shop capability rates only, keeping personal pay off the screen. I think that rule is better than mine."
-   ],
-   "images": [
-    {
-     "file": "/jeevy/command-center/financials-pnl-dark.webp",
-     "alt": "Financials and P&L tab with four statement cards, spend over time against target budget, materials by PO and shop labour by person",
-     "chip": "Shipped P&L",
-     "aspect": "1920/911"
-    }
-   ]
-  },
-  {
-   "id": "october",
-   "label": "October",
-   "title": "A budget bar in the header, and search across everything",
-   "paragraphs": [
-    "Ten days after launch, a phone sketch arrived in Slack asking for a small, bright bar of PO amount against labor, materials and expenses, up near Add a Note. I built it as one line in the tab row: spent against contract, an 8px track split by category, and a breakdown on hover. A warning glyph appears <strong>only when the forecast margin is under target</strong>, so a healthy job stays quiet. Unlike the deleted exposure pill, this forecast is built from money spent plus picked quotes against a target the PM set, and it is labelled as a forecast.",
-    "The same pass added a financials permission so job money is for owners and project managers only, and a Ctrl K header search returning projects, files, POs and parts in one request. A result appears only if the caller could open it where it lives, so export controlled jobs and restricted files stay hidden."
+    "The early P&L read \"Margin exposure, 7 unpriced lines.\" The feedback: if a label does not make sense to you, it is likely meaningless. Under the words were four defects. A picked vendor quote counted as spend and produced a <strong>false $19,202 loss</strong>. Undated rows fell off the timeline. Labor was costed two ways that never summed. The AI brief fell back to boilerplate exactly when a job went into a loss.",
+    "The shipped strip reads contract value, completed purchases, completed labor, gross profit. On one $60,000 job that is $60,000 minus $25,159 minus $6,545, leaving $28,297, a 47.2% gross profit. \"Net margin\" became gross profit, because it is not net. A figure with no source shows as empty, never as zero.",
+    "Ten days after launch a phone sketch in Slack asked for a budget bar. I built it as one line in the tab row. A warning appears <strong>only when the forecast margin is under target</strong>, so a healthy job stays quiet, and the forecast is labelled as one."
    ],
    "images": [
     {
@@ -173,6 +123,23 @@
      "alt": "Header budget bar popover showing 54% of contract with materials, shop labour, misc expenses and remaining",
      "chip": "Budget bar",
      "aspect": "557/260"
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "label": "Final design",
+   "title": "Three tabs, a budget bar and one search across the shop",
+   "paragraphs": [
+    "Project Details answers what this is, who it is for and when it is due. Financials and P&L answers whether we are making money. Progress Tracking answers where the floor actually is.",
+    "The October pass added a financials permission, so job money is for owners and project managers only. A Ctrl K search returns projects, files, POs and parts in one request. A result appears only if you could open it where it lives, so export-controlled jobs stay hidden."
+   ],
+   "images": [
+    {
+     "file": "/jeevy/command-center/progress-tracking.webp",
+     "alt": "Progress Tracking tab with milestones 5 of 12 complete, recently completed tasks, upcoming shipments with receiving checkboxes and a progress brief",
+     "chip": "Progress tab",
+     "aspect": "1920/911"
     },
     {
      "file": "/jeevy/command-center/header-search-pos.webp",
@@ -183,30 +150,28 @@
    ]
   },
   {
-   "id": "outcome",
-   "label": "Outcome",
+   "id": "results",
+   "label": "Results",
    "title": "The first question after launch was about trust",
    "paragraphs": [
-    "PR #521 reached main on Sep 30. Within two days the operations lead asked how to bring another shop's data into the P&L, and whether a subcontractor's welder hours on a time and materials job could feed it live. You only ask that once you trust the number.",
-    "The biggest lesson was <strong>the courage to delete finished work</strong>. I built the deliverables map, the Sankey, the Operations & Health tab and a milestone modal, and deleted or deferred all of them. Restoring the old fields, properly formatted, was the highest leverage decision of the project, and it was not mine. My job was to hear it."
-   ],
-   "images": [
-    {
-     "file": "/jeevy/command-center/progress-tracking.webp",
-     "alt": "Progress Tracking tab with milestones 5 of 12 complete, recently completed tasks, upcoming shipments with receiving checkboxes and a progress brief",
-     "chip": "Progress tab",
-     "aspect": "1920/911"
-    }
+    "It reached main on Sep 30 in PR #521. Within two days the operations lead asked how to bring another shop's data into the P&L, and whether a subcontractor's welder hours could feed it live. You only ask that once you trust the number.",
+    "I have no usage or time-saved numbers for this page. The measurable results are the four defects and the shop-isolation hole, all fixed before anyone relied on the figures."
+   ]
+  },
+  {
+   "id": "reflection",
+   "label": "Reflection",
+   "title": "The best decision on this project was not mine",
+   "paragraphs": [
+    "I built the deliverables map, the Sankey, the Operations and Health tab and a milestone modal, then deleted or deferred all of them. Restoring the old fields, properly formatted, came from review. My job was to hear it.",
+    "I also shipped a labor rate cascade of person, capability and shop baseline. Three days later our VP replaced it with shop capability rates only, which keeps personal pay off the screen. His rule is better than mine."
    ]
   }
  ],
- "statement": "An industrial operating system should open like a landing page, not a cockpit.",
  "caveats": [
-  "PR #521 was the whole team's staging-to-main release (219 commits, 718 files); the feature totals that are mine are from PR #511 (125 commits, 334 files).",
-  "The $60,000 job figures are from a shipped screen on one project; the -20.2% Margin at risk number is a labelled forecast, not a result.",
-  "The labor rate cascade I shipped (person, capability, baseline, unrated hours) was replaced on Sep 29 by a shop-capability-rate-only rule written by the VP Tech & Product.",
-  "Deliverables map, Sankey and Operations & Health were built as prototypes/branches and never shipped on the dashboard.",
-  "Hero screenshot had the point of contact's email and phone blurred; legacy and search screenshots were cropped to remove the browser bookmarks bar.",
-  "Customer named on screens (SpaceX) is presented by name on the Notion page; a partner shop named there (Prentex) was generalized."
+  "PR #521 was a team release. It carried 219 commits and 718 files, and my feature work is PR #511 with 125 commits and 334 files.",
+  "The $60,000 job is one project. Its figures come from a shipped screen, and the margin-at-risk number is a labelled forecast, not a result.",
+  "My labor rule was replaced. On Sep 29 the VP of Technology replaced my rate cascade with a shop-capability-rate-only rule.",
+  "Prototypes did not ship. The deliverables map, Sankey and Operations and Health were built as branches and never shipped on the dashboard."
  ]
 }

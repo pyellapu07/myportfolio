@@ -134,17 +134,18 @@ function PolaroidLandscape({
 
 // Remaining photos not in the float column — shown in the loop strip
 const LOOP_PHOTOS = [
-  { src: "/About m/Me waving hand to a giraffe in kenya safari.JPEG",                              caption: "networking IRL 🦒",               rotate:  2  },
-  { src: "/About m/me and gang at the midnight mile run terps umd.JPEG",                           caption: "midnight chaos, UMD edition 🏃",   rotate: -1  },
-  { src: "/About m/lego spidey and ghost rider photography by me.JPEG",                            caption: "desk decor. totally. 🕷️",         rotate: -3  },
-  { src: "/About m/xylem lab team group picture.JPEG",                                              caption: "Nairobi, March 2026 🌍",           rotate:  1  },
-  { src: "/About m/Me smiling in the safari van.JPEG",                                             caption: "safari pt. 2 🦁",                  rotate: -2  },
-  { src: "/About m/Me and my friends' shadow photography on beach sand with coconuts chilling lol.JPEG", caption: "beach but make it arty 🎨",  rotate:  2  },
-  { src: "/About m/me with our mascot testudo.JPEG",                                               caption: "Testudo said we're valid ✅",       rotate: -1  },
-  { src: "/About m/me with gang bice flex lol.JPEG",                                               caption: "gym bros occasionally 💪",         rotate:  3  },
+  { src: "/About m/Me waving hand to a giraffe in kenya safari.JPEG",                              caption: "Kenya, March 2026. Networking.",               rotate:  2  },
+  { src: "/About m/me and gang at the midnight mile run terps umd.JPEG",                           caption: "The Midnight Mile at UMD",   rotate: -1  },
+  { src: "/About m/lego spidey and ghost rider photography by me.JPEG",                            caption: "Spider-Man and Ghost Rider, photographed by me",         rotate: -3  },
+  { src: "/About m/xylem lab team group picture.JPEG",                                              caption: "The Xylem Lab team, Nairobi, March 2026",           rotate:  1  },
+  { src: "/About m/Me smiling in the safari van.JPEG",                                             caption: "Safari, day two",                  rotate: -2  },
+  { src: "/About m/Me and my friends' shadow photography on beach sand with coconuts chilling lol.JPEG", caption: "Shadows, sand and coconuts",  rotate:  2  },
+  { src: "/About m/me with our mascot testudo.JPEG",                                               caption: "With Testudo, the UMD mascot",       rotate: -1  },
+  { src: "/About m/me with gang bice flex lol.JPEG",                                               caption: "The gym, occasionally",         rotate:  3  },
 ];
 
 const EXPERIENCES = [
+  { company: "Jeevy Fabrication",               role: "Lead Product Designer",                  period: "2026 – Present",  href: "/work/jeevy-os"        },
   { company: "NASA Harvest · Xylem Institute",  role: "Product Designer & UX Researcher",       period: "2025 – Present",  href: "/work/xylem-institute" },
   { company: "MarketCrunch AI",                 role: "Product Design Intern · Sole Designer",  period: "Summer 2025",     href: "/work/marketcrunch"    },
   { company: "Hack4Impact UMD",                 role: "Product Designer & Researcher",          period: "Spring 2025",     href: "/work/hack4impact"     },
@@ -164,7 +165,7 @@ export default function About() {
         viewport={{ once: true }}
         className="font-mono text-xs font-medium uppercase tracking-widest text-primary"
       >
-        About Me
+        About
       </motion.span>
 
       {/* Hero heading */}
@@ -179,7 +180,7 @@ export default function About() {
           Hi, I&apos;m Pradeep.
         </h2>
         <p className="mt-2 font-mono text-sm tracking-wide text-text-secondary">
-          Product Designer &amp; Researcher &nbsp;·&nbsp; Seeking Full-time roles
+          Product designer and researcher
         </p>
       </motion.div>
 
@@ -197,7 +198,7 @@ export default function About() {
           {/* 1 — landscape esports team */}
           <PolaroidLandscape
             src="/About m/me and my esports gang.JPEG"
-            caption="not gamers, strategists 🎮"
+            caption="The Terps Esports team"
             rotate={-1.5}
             delay={0.1}
             aspectClass="aspect-video"
@@ -205,7 +206,7 @@ export default function About() {
           {/* 2 — big landscape safari */}
           <PolaroidLandscape
             src="/About m/Me smiling in the safari van 2.JPEG"
-            caption="zero wifi, max smiles 🦁"
+            caption="No wifi on safari. It was fine."
             rotate={2}
             delay={0.18}
             aspectClass="aspect-[3/2]"
@@ -214,13 +215,13 @@ export default function About() {
           <div className="grid grid-cols-2 gap-4">
             <Polaroid
               src="/About m/Me with my all time go to Chai Latte starbucks.JPEG"
-              caption="my design partner ☕"
+              caption="Chai latte, the usual"
               rotate={-2.5}
               delay={0.26}
             />
             <Polaroid
               src="/About m/me wall climbing.JPEG"
-              caption="when deadlines hit 🧗"
+              caption="Wall climbing"
               rotate={2}
               delay={0.32}
             />
@@ -236,41 +237,46 @@ export default function About() {
           className="space-y-5 text-[15.5px] leading-[1.82] text-text-secondary"
         >
           <p>
-            Grew up in <Hi color="blue">Vizag</Hi>, a coastal city in India where the sea is five minutes from everywhere and the pace of life actually lets you think. Quiet, clean, good food. Then moved to Chennai for uni at SRM, and that&apos;s where everything started to pick up speed.
+            I grew up in <Hi color="blue">Vizag</Hi>, a coastal city in India where the sea is five minutes from everywhere. It is quiet, clean and the food is good. I moved to Chennai for university at SRM, and that is where things picked up speed.
           </p>
           <p>
-            I&apos;d always been drawn to storytelling. Theatre, direction, making things. In university I joined the Movies &amp; Dramatics Club, and the president was running a clothing brand startup on the side. He needed a designer. I had no formal training, just curiosity and a lot of time on Figma. First real challenge: the cart icon felt wrong for clothes. Nobody puts clothes in a cart.{" "}
-            <Hi color="yellow">They hang them.</Hi> So I drew a hanger icon from scratch with the pen tool. Built a horizontal scroll that felt like browsing through a real wardrobe. That decision got noticed. Calls started coming in from other entrepreneurs, student clubs, early-stage teams. I had no plan. It just kept going.
+            I started with storytelling: theatre, direction, making things. At university I joined the Movies &amp; Dramatics Club. Its president ran a clothing startup on the side and needed a designer. I had no formal training, only curiosity and a lot of hours in Figma. My first real decision was the cart icon. Nobody puts clothes in a cart.{" "}
+            <Hi color="yellow">They hang them.</Hi> I drew a hanger icon with the pen tool and built a horizontal scroll that browses like a wardrobe. Other founders, student clubs and early teams started calling. I had no plan. The work kept coming anyway.
           </p>
           <p>
-            The more I worked with people, the more I understood:{" "}
-            <Hi color="pink">design isn&apos;t about what I find beautiful.</Hi> It&apos;s about what someone else can use without needing a manual. A product works when a first-grader and an 85-year-old both reach for it the same way.{" "}
-            <Cur>That shift changed how I think about everything.</Cur>
+            Working with more people taught me that{" "}
+            <Hi color="pink">design is not about what I find beautiful.</Hi> It is about what someone else can use without a manual. A product works when a first-grader and an 85-year-old reach for it the same way.{" "}
+            <Cur>That changed how I judge my own work.</Cur>
           </p>
           <p>
-            CS and Business Systems degree in hand, I started noticing a gap. Good design without evidence is decoration.{" "}
-            <Hi color="green">Started bridging data analytics with product work.</Hi> Computacenter UK hired me during my final year. A year in, my manager asked me something I still think about: not how do we fix this problem, but why does this problem exist in the first place.{" "}
-            <Cur>Root cause over symptom.</Cur> Completely different game.
+            I finished a degree in CS and Business Systems and noticed a gap. Design without evidence is decoration.{" "}
+            <Hi color="green">So I started pairing data analysis with product work.</Hi> Computacenter UK hired me in my final year. A year in, my manager asked a question I still use. Not how do we fix this problem, but why does it exist at all.{" "}
+            <Cur>Root cause over symptom.</Cur>
           </p>
           <p>
-            Came to the US for my MS in Data Science + UX Research at{" "}
-            <Hi color="blue">University of Maryland.</Hi> Joined{" "}
-            <PLink href="/work/hack4impact" label="Hack4Impact" gif="/hack4impactpreview.gif" /> as sole Product Designer and redesigned a full recruitment system handling{" "}
-            <Hi color="yellow">750+ applicants per semester</Hi>, presented to stakeholders including Microsoft Reston and CMNS directors. Then interned at{" "}
-            <PLink href="/work/marketcrunch" label="MarketCrunch AI" gif="/marketcrunchaipreview.gif" /> in San Francisco as their sole designer. Audited the full product, shipped features, helped grow MAU roughly 16x.
+            I came to the US for an MS in Data Science and UX Research at the{" "}
+            <Hi color="blue">University of Maryland.</Hi> At{" "}
+            <PLink href="/work/hack4impact" label="Hack4Impact" gif="/hack4impactpreview.gif" /> I was the sole product designer. I rebuilt the recruitment portal that{" "}
+            <Hi color="yellow">750+ applicants a year</Hi> go through and presented it to stakeholders including Microsoft Reston and CMNS directors. Then I interned at{" "}
+            <PLink href="/work/marketcrunch" label="MarketCrunch AI" gif="/marketcrunchaipreview.gif" /> in San Francisco, again as the only designer. I audited the product and shipped features in React. Monthly active users grew about 16× that year.
           </p>
           <p>
-            After the internship I watched a TED talk by a NASA-affiliated data scientist at UMD and sent her a cold email. One coffee chat later I was in her lab. Now building{" "}
-            <PLink href="/work/xylem-institute" label="Xylem Institute" gif="/xylemlabscreenrecording.gif" />, turning 3-day satellite data pipelines into{" "}
-            <Hi color="green">30-minute policy bulletins</Hi> for analysts across 9 countries. Designed the brand, the UX, the entire system. In March 2026 they flew me to <Cur>Nairobi, Kenya</Cur> to train professionals on the tools I&apos;d built. Watching them use it without any confusion, no hand-holding needed. That&apos;s the whole point.
+            After the internship I watched a TED talk by a NASA-affiliated data scientist at UMD and sent her a cold email. One coffee later, I was in her lab. At{" "}
+            <PLink href="/work/xylem-institute" label="Xylem Institute" gif="/xylemlabscreenrecording.gif" /> I turned a satellite workflow that took 2 to 3 analyst days into a{" "}
+            <Hi color="green">bulletin that runs in under 30 minutes</Hi>. I designed the brand, the interface and the pipeline behind it. In March 2026 the lab flew me to <Cur>Nairobi, Kenya</Cur> to train 20 analysts from 9 countries. By the end of the session each had generated a bulletin for their own country. That was the point.
           </p>
           <p>
-            Alongside all of that, I creative-directed{" "}
-            <PLink href="/work/terps-esports" label="Terps Esports" gif="/Esports/displaygif.gif" /> at UMD. Motion graphics, brand identity, event shoots. Started as a one-off project and turned into a full creative operation over two years.
+            Now I lead product design at Jeevy Fabrication, an aerospace fabrication shop in Texas. I design{" "}
+            <PLink href="/work/jeevy-os" label="Jeevy OS" gif="/thumbs/jeevy-os-poster.webp" />, the system the shop runs on. It holds{" "}
+            <Hi color="blue">91 active jobs worth $6.8M</Hi> in contract value, and $3.84M of material has been ordered through it. 364 people have signed in to it since September.
           </p>
           <p>
-            Off the clock: I&apos;ve been collecting{" "}
-            <Hi color="purple">Marvel, Star Wars and comic action figures</Hi> since I was five. It started with Kinder Joy superhero capsules — my parents used them to get me to eat, and I kept every single one. The first full figure I got was Spider-Man. I&apos;m well into my 50s now. Every one of them has a story. My dad also used to bring home Lego sets when I was a kid. Building them was meditative, but what I remember most is losing one piece and the whole set feeling incomplete. That stuck with me more than I expected. A thing is either finished or it isn&apos;t. Applies to design the same way.
+            Alongside all of that, I was creative director for{" "}
+            <PLink href="/work/terps-esports" label="Terps Esports" gif="/Esports/displaygif.gif" /> at UMD: motion graphics, brand identity and event shoots. It started as a one-off project and grew into two years of work.
+          </p>
+          <p>
+            Off the clock, I collect{" "}
+            <Hi color="purple">Marvel, Star Wars and comic action figures</Hi>. I have since I was five. It started with Kinder Joy superhero capsules, which my parents used to get me to eat. I kept every one. My first full figure was Spider-Man. The collection is past 50 now, and each one has a story. My dad also brought home Lego sets. Building them was calming, but what I remember most is losing a single piece and the whole set feeling unfinished. A thing is either finished or it is not. Design works the same way.
           </p>
         </motion.div>
 

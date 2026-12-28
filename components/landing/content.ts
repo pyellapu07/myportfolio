@@ -23,7 +23,7 @@ export const ROLES: Role[] = [
     lon: -97.39,
     lat: 32.35,
     years: "2026",
-    outcome: "I lead design on the OS that runs an aerospace fab shop: scheduling, materials, CAD and the floor, with the design system behind it.",
+    outcome: "I design the system an aerospace fabrication shop runs on. It holds 91 active jobs worth $6.8M in contract value, and $3.84M of material has been ordered through it.",
   },
   {
     role: "Product Research & Designer",
@@ -32,7 +32,7 @@ export const ROLES: Role[] = [
     lon: -76.94,
     lat: 38.99,
     years: "2025–",
-    outcome: "I took a 3-day manual QGIS workflow down to a 30-minute food security bulletin for ministries in 9 countries.",
+    outcome: "I cut a food security bulletin from 2 to 3 analyst days to under 30 minutes, then trained 20 analysts from 9 countries to run it.",
   },
   {
     role: "Product Design & UX Research Intern",
@@ -41,7 +41,7 @@ export const ROLES: Role[] = [
     lon: -122.42,
     lat: 37.77,
     years: "2025",
-    outcome: "I ran a heuristic audit of 20+ screens and usability tests with 12 enterprise users, and cut reporting errors by 15%.",
+    outcome: "I was the only designer. I audited 20+ screens, tested with 12 enterprise users and shipped redesigns in React. Monthly active users grew about 16× in 2025.",
   },
   {
     role: "UX Designer",
@@ -50,7 +50,7 @@ export const ROLES: Role[] = [
     lon: -76.94,
     lat: 38.99,
     years: "2024–25",
-    outcome: "I turned a 33-page application into a 4-step flow that 750+ applicants a year now get through.",
+    outcome: "I replaced a 33-page application with four steps that save as you go. 750+ people apply through it each year.",
   },
   {
     role: "Technical UX Analyst",
@@ -59,7 +59,7 @@ export const ROLES: Role[] = [
     lon: 77.59,
     lat: 12.97,
     years: "2023–24",
-    outcome: "I designed diagnostic dashboards for support teams that cut mean time to resolve by 40%.",
+    outcome: "I designed diagnostic dashboards for support teams. Mean time to resolve dropped 40%.",
   },
   {
     role: "Market Research Analyst, UI/UX",
@@ -68,7 +68,7 @@ export const ROLES: Role[] = [
     lon: 72.57,
     lat: 23.02,
     years: "2022–23",
-    outcome: "I ran user interviews and competitive analysis that fed a 35% jump in revenue.",
+    outcome: "I ran user interviews and competitive analysis for the product team.",
   },
 ];
 
@@ -118,23 +118,23 @@ export const METHOD = [
   {
     key: "listen",
     title: "I listen first",
-    body: "I start with contextual inquiry: I sit with the people doing the job and watch them do it. At Jeevy I surveyed our estimators and learned they lose 3 to 10 minutes per quote just picking files, and that they want to know why a shop is suggested before they trust it.",
+    body: "I sit with the people doing the job and watch before I draw anything. At Jeevy, a survey of our estimators showed they lose 3 to 10 minutes per quote picking files. They also said they will not trust a suggested shop until they can see why it was suggested.",
   },
   {
     key: "system",
-    title: "I turn it into a system",
-    body: "I map what I heard into the information architecture, then into design tokens and components. The Jeevy design system ships in Figma and code together, with automated checks in CI so contrast and spacing can\u2019t quietly drift.",
+    title: "I build the system",
+    body: "What I hear becomes the information architecture, then tokens and components. The Jeevy design system ships in Figma and in code together. Checks in CI catch contrast and spacing problems before they reach a screen.",
   },
   {
     key: "ship",
-    title: "I ship it, then I measure",
-    body: "I prototype in code and put it in front of the same people. On TGI that meant filters that let analysts jump straight to the high-uncertainty fields. On AutoPilot it meant a 3-day workflow that now runs in under 30 minutes.",
+    title: "I ship, then measure",
+    body: "I prototype in code and put it back in front of the same people. On TGI, that meant filters that take analysts straight to the least certain fields. On Xylem AutoPilot, it meant a bulletin that took 2 to 3 analyst days now runs in under 30 minutes.",
   },
 ];
 
 /** The reel between Journey and Method: the work itself, playing. */
 export const REELS = [
-  { video: "/thumbs/jeevy-os.mp4", poster: "/thumbs/jeevy-os-poster.webp", label: "Jeevy OS", caption: "I designed it on the shop floor, with the people who run it. Scheduling, materials, CAD and the floor, in one place." },
-  { video: "/thumbs/xylem.mp4", poster: "/thumbs/xylem-poster.webp", label: "Xylem AutoPilot", caption: "I automated satellite data into food security bulletins. 30 minutes instead of 3 days, across 9 countries." },
-  { video: "/thumbs/tgi.mp4", poster: "/thumbs/tgi-poster.webp", label: "TGI Crop Intelligence", caption: "I designed the workbench analysts use to check cropland estimates in Sudan, where nobody can survey the fields." },
+  { video: "/thumbs/jeevy-os.mp4", poster: "/thumbs/jeevy-os-poster.webp", label: "Jeevy OS", caption: "I designed it on the shop floor with the people who use it. It now runs 91 active jobs worth $6.8M in contract value." },
+  { video: "/thumbs/xylem.mp4", poster: "/thumbs/xylem-poster.webp", label: "Xylem AutoPilot", caption: "I automated the path from satellite data to a food security bulletin. Under 30 minutes, down from 2 to 3 analyst days." },
+  { video: "/thumbs/tgi.mp4", poster: "/thumbs/tgi-poster.webp", label: "TGI Crop Intelligence", caption: "I designed the workbench analysts use to check cropland estimates in Sudan, where nobody can survey the fields. It reports 12 monthly figures where there used to be one a year." },
 ];

@@ -24,7 +24,7 @@ export const LATEST: LatestItem[] = [
   {
     id: "xylemradio",
     kind: "Project",
-    title: "XylemRadio: climate alerts for radio presenters in Karamoja, Uganda",
+    title: "XylemRadio: climate alerts written to be read on air in Karamoja, Uganda",
     source: "Xylem Lab · National Geographic",
     date: "2026-12",
     when: "Dec 2026",
@@ -56,7 +56,7 @@ export const LATEST: LatestItem[] = [
   {
     id: "tgi",
     kind: "Project",
-    title: "TGI Crop Intelligence: cropland estimates for conflict-affected regions",
+    title: "TGI Crop Intelligence: monthly cropland figures for Sudan, where there used to be one a year",
     source: "Taylor Geospatial Institute",
     date: "2026-09",
     when: "Sep 2026",
@@ -67,7 +67,7 @@ export const LATEST: LatestItem[] = [
   {
     id: "jeevy-os",
     kind: "Project",
-    title: "Jeevy OS: an operating system for aerospace fabrication",
+    title: "Jeevy OS: the system behind 91 active aerospace jobs worth $6.8M",
     source: "Jeevy Fabrication",
     date: "2026-07",
     when: "Jul 2026",
@@ -78,7 +78,7 @@ export const LATEST: LatestItem[] = [
   {
     id: "xylem",
     kind: "Project",
-    title: "Xylem AutoPilot: 3-day bulletins in 30 minutes, deployed in Nairobi",
+    title: "Xylem AutoPilot: food security bulletins in under 30 minutes, not 2 to 3 days",
     source: "NASA Harvest · Xylem Lab",
     date: "2026-03",
     when: "Mar 2026",
@@ -89,7 +89,7 @@ export const LATEST: LatestItem[] = [
   {
     id: "marketcrunch",
     kind: "Project",
-    title: "MarketCrunch AI: sole designer, from audit to shipped React",
+    title: "MarketCrunch AI: the only designer while monthly users grew about 16×",
     source: "MarketCrunch AI",
     date: "2025-09",
     when: "Sep 2025",
@@ -99,7 +99,7 @@ export const LATEST: LatestItem[] = [
   {
     id: "hack4impact",
     kind: "Project",
-    title: "Hack4Impact: a recruitment portal for 750+ applicants",
+    title: "Hack4Impact: a 33-page application cut to four steps for 750+ applicants a year",
     source: "Hack4Impact UMD",
     date: "2025-05",
     when: "May 2025",

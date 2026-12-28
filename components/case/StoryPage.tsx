@@ -1,5 +1,5 @@
 import CaseShell, { type CaseMeta } from "./CaseShell";
-import { Grid, ListTile, Media, Section, Stat, Statement, TextRow } from "./blocks";
+import { Grid, ListTile, Media, Section, Stat, Summary, TextRow } from "./blocks";
 import { InventoryLeak, StockFlow, WorkspaceZones } from "./jeevy/StoryFigures";
 
 /** Designed figures a story section can carry in place of a picture. */
@@ -11,6 +11,8 @@ export type Story = {
   subtitle: string;
   year: string;
   blurb: string;
+  /** One sentence a hiring manager can repeat: what I did and what it changed. */
+  outcome?: string;
   facts: { label: string; value: string }[];
   stats?: { value: string; label: string }[];
   sections: {
@@ -23,6 +25,7 @@ export type Story = {
     figure?: keyof typeof FIGURES;
   }[];
   statement?: string;
+  caveats?: string[];
 };
 
 const T = "#C25E43";
@@ -52,13 +55,12 @@ export default function StoryPage({ story, next }: { story: Story; next?: { href
     kind: "Jeevy OS",
     year: story.year,
     accent: T,
-    facts: story.facts.slice(0, 4),
+    facts: [],
     next: next ?? { href: "/work/jeevy-os", title: "Back to Jeevy OS" },
   };
   const all = story.sections.flatMap((s) => s.images ?? []);
   const hero = all[0];
   const stats = story.stats ?? [];
-  const midStatement = Math.min(2, story.sections.length - 1);
   let imgN = 0;
 
   return (
@@ -69,6 +71,14 @@ export default function StoryPage({ story, next }: { story: Story; next?: { href
         return (
           <Section key={s.id} id={s.id}>
             {si === 0 && hero && <Media src={hero.file} alt={hero.alt} bg={T} aspect="16/9" fit="contain" pad={44} frame chip={hero.chip} />}
+            {si === 0 && <Summary outcome={story.outcome ?? story.blurb} items={story.facts} />}
+            {si === 0 && stats.length > 0 && (
+              <div className={`grid gap-2 ${stats.length === 3 ? "md:grid-cols-3" : stats.length === 2 ? "md:grid-cols-2" : ""}`}>
+                {stats.map((st, i) => (
+                  <Stat key={st.label} value={st.value} label={st.label} bg={[T, "#1a1a1c", PAPER][i % 3]} ink={i % 3 === 2 ? "#0c0c0d" : "#fff"} />
+                ))}
+              </div>
+            )}
             <TextRow title={s.title}>
               {s.paragraphs.map((p, i) => (
                 <p key={i}><Rich text={p} /></p>
@@ -87,15 +97,8 @@ export default function StoryPage({ story, next }: { story: Story; next?: { href
               </Grid>
             )}
             {s.list && <ListTile title={s.list.title} items={s.list.items} />}
-            {si === midStatement && story.statement && (
-              <Statement bg={PAPER} ink="#0c0c0d">{story.statement}</Statement>
-            )}
-            {si === story.sections.length - 1 && stats.length > 0 && (
-              <div className={`grid gap-2 ${stats.length === 3 ? "md:grid-cols-3" : stats.length === 2 ? "md:grid-cols-2" : ""}`}>
-                {stats.map((st, i) => (
-                  <Stat key={st.label} value={st.value} label={st.label} bg={[T, "#1a1a1c", PAPER][i % 3]} ink={i % 3 === 2 ? "#0c0c0d" : "#fff"} />
-                ))}
-              </div>
+            {si === story.sections.length - 1 && story.caveats && story.caveats.length > 0 && (
+              <ListTile title="Still open" items={story.caveats.map((c) => { const [head, ...rest] = c.split(". "); return { head, body: rest.join(". ") }; })} />
             )}
           </Section>
         );

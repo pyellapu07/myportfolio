@@ -113,7 +113,7 @@ export function Journey() {
         <div className="mt-20 grid gap-12 lg:grid-cols-[1.05fr_1fr]">
           <figure className="relative mx-auto aspect-square w-full max-w-[640px] self-start lg:sticky lg:top-[10vh]">
             <CareerGlobe roles={ROLES} active={active} />
-            <figcaption className="absolute bottom-0 left-0 text-[15px] text-white/55">From home in Visakhapatnam to Cleburne, as it actually went.</figcaption>
+            <figcaption className="absolute bottom-0 left-0 text-[15px] text-white/55">From Visakhapatnam to Cleburne, in the order it happened.</figcaption>
           </figure>
 
           <ol className="lg:py-[18vh]">
@@ -293,7 +293,7 @@ export function KindWords() {
     >
       <div className={WRAP}>
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-black/25 pb-6">
-          <p className={`${KICKER} text-black/65`}>What people say</p>
+          <p className={`${KICKER} text-black/65`}>What colleagues have said</p>
           <AutoTabs
             items={QUOTES.map((x) => x.name)}
             active={i}
@@ -407,7 +407,7 @@ function AgentCard() {
         {near ? <AgentOrb size={360} bg={BLUE} mood={hover ? "listening" : "idle"} active={inView} /> : <span className="h-[220px] w-[220px] rounded-full bg-white/10" />}
       </button>
       <p className="mt-2 text-[20px] font-bold tracking-[-0.02em]">Or ask my agent.</p>
-      <p className="mt-1 max-w-[300px] text-[15px] leading-snug text-white/75">It knows my work. Ask it anything, or paste a job description to see the fit.</p>
+      <p className="mt-1 max-w-[300px] text-[15px] leading-snug text-white/75">It has read every case study. Ask it a question, or paste a job description to check the fit.</p>
       <button type="button" onClick={ask} className="mt-5 rounded-full bg-white px-5 py-2.5 text-[15px] font-semibold text-[color:var(--blue)] transition-transform hover:scale-[1.03]">
         Ask it now
       </button>
@@ -431,18 +431,18 @@ export function Closing() {
     <footer id="contact" data-header="dark" className="overflow-hidden pb-36 pt-28 text-white sm:pb-40 sm:pt-36" style={{ background: BLUE, ["--blue" as string]: BLUE }}>
       <div className={WRAP}>
         <div className="flex items-end justify-between gap-6 border-b border-white/25 pb-6">
-          <p className={`${KICKER} text-white/70`}>Say hi</p>
-          <p className={`${KICKER} text-white/70`}>Open to relocating</p>
+          <p className={`${KICKER} text-white/70`}>Get in touch</p>
+          <p className={`${KICKER} text-white/70`}>Email is fastest</p>
         </div>
 
         <div className="mt-12 grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <h2 className={HEADLINE}>
-              Let&rsquo;s build
+              I design
               <br />
-              something
+              software people
               <br />
-              people rely on.
+              run a business on.
             </h2>
             <a
               href={`mailto:${CONTACT.email}`}

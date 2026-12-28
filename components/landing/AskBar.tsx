@@ -17,11 +17,11 @@ const EASE = [0.2, 0.6, 0.35, 1] as const;
 
 // Rotating placeholder: real questions, so the input explains itself.
 const PROMPTS = [
-  "Ask how I led Jeevy OS…",
-  "Ask what Xylem AutoPilot automates…",
-  "Ask why I design for conflict regions…",
-  "Ask how I work with engineering…",
-  "Paste a job description to see the fit…",
+  "Ask how I led design on Jeevy OS",
+  "Ask what Xylem AutoPilot automates",
+  "Ask why I design for regions in conflict",
+  "Ask how I work with engineers",
+  "Paste a job description to check the fit",
 ];
 
 // Long pastes are job descriptions: answer with a fit score instead.

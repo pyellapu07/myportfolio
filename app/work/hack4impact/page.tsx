@@ -1,166 +1,153 @@
 import CaseShell, { type CaseMeta } from "@/components/case/CaseShell";
-import { Grid, ListTile, Media, Section, Stat, Statement, TextRow } from "@/components/case/blocks";
+import { Grid, ListTile, Media, Section, Stat, Summary, TextRow } from "@/components/case/blocks";
 import { EntryRouter, FormCompressor, PillPicker } from "@/components/case/hack4impact/Interactives";
 
 const BLUE = "#3651e6";
+const INK = "#1a1a1c";
+const PAPER = "#f3efe9";
 
 const meta: CaseMeta = {
   title: "Hack4Impact",
-  subtitle: "Applying, untangled",
+  subtitle: "An application portal that tells you where you are",
   kind: "Nonprofit tech",
   year: "2025",
   accent: BLUE,
-  facts: [
-    { label: "Role", value: "UX research and design" },
-    { label: "Timeline", value: "Nov 2024 to May 2025" },
-    { label: "Team", value: "PMs, tech leads, engineers, designers" },
-    { label: "Status", value: "Live in production" },
-  ],
+  facts: [],
   next: { href: "/work/jeevy-os", title: "Jeevy OS" },
 };
 
 const sections = [
-  { id: "challenge", label: "Challenge" },
-  { id: "research", label: "Research" },
-  { id: "process", label: "Process" },
-  { id: "flow", label: "The flow" },
-  { id: "details", label: "Details" },
-  { id: "system", label: "System" },
-  { id: "outcome", label: "Outcome" },
+  { id: "overview", label: "Overview" },
+  { id: "problem", label: "Problem" },
+  { id: "constraints", label: "Constraints" },
+  { id: "decisions", label: "Decisions" },
+  { id: "product", label: "The product" },
+  { id: "results", label: "Results" },
+  { id: "reflection", label: "Reflection" },
 ];
 
 export default function Hack4ImpactCase() {
   return (
     <CaseShell meta={meta} sections={sections}>
-      <Section id="challenge">
+      <Section id="overview">
         <Media src="/hack4impact/latestversionview.gif" alt="The redesigned Hack4Impact application portal" bg={BLUE} aspect="16/9" fit="contain" pad={48} frame chip="The new portal" />
-        <TextRow title="Thirty-three pages and no way to tell how many were left">
-          <p>
-            Hack4Impact UMD gets <strong>750+ applications a year</strong>. The portal asking for them was one long form spread over 33 pages, with no progress indicator and no sign your answers were saved.
-          </p>
-          <p>
-            My heuristic evaluation kept landing on the same violation: <strong>visibility of system status</strong>. People were deciding whether to keep going without knowing where they were. An admin login button sat next to the apply button on the very first screen, and applicants kept thinking it was a step they had to take.
-          </p>
-        </TextRow>
-        <Grid>
-          <Stat value="33" label="Pages in the old form" />
-          <Stat value="0" label="Ways to see your application's status" bg="#1a1a1c" />
-        </Grid>
-        <Media src="/hack4impact/formerapplicationformscreenshot.png" alt="The original form: a sidebar of sections and a long checkbox list" bg="#e9e6e1" aspect="16/9" fit="contain" pad={40} frame chip="Where we started" />
-      </Section>
-
-      <Section id="research">
-        <TextRow title="Both sides of the form had a problem">
-          <p>
-            Before opening Figma I ran <strong>contextual inquiry</strong> with current and past applicants and a stakeholder interview with the recruitment manager, so the applicant flow would not break what reviewers needed on the back end.
-          </p>
-          <p>
-            I mapped it as a <strong>dual-lane journey</strong>, applicants on one lane and reviewers on the other, to see where the two collided. They collided at the front door: everyone signed in through the same screen and landed on the same page, whatever they came to do.
-          </p>
-        </TextRow>
-        <Media src="/hack4impact/userflow.png" alt="Dual-lane user flow for applicants and reviewers" bg="#f3efe9" aspect="16/8" fit="contain" pad={36} chip="Dual-lane user flow" />
-        <Grid>
-          <ListTile
-            title="Applicants"
-            items={[
-              { head: "No idea how long it was", body: "Unknown form length raised cognitive load and people quit partway." },
-              { head: "Afraid of losing answers", body: "No autosave and no cue that the session would hold." },
-              { head: "Silence after submitting", body: "No status at all, so they emailed the team to ask." },
-            ]}
-          />
-          <ListTile
-            title="Reviewers"
-            items={[
-              { head: "Blind to drafts", body: "No view of partial applications, so the pipeline had gaps." },
-              { head: "Status by hand", body: "Every change of state meant another manual email." },
-              { head: "No shared UI language", body: "Every screen was styled on its own, which slowed engineering." },
-            ]}
-          />
-        </Grid>
-        <Statement note="The finding that shaped everything else">First-timers and returning applicants were being sent to the same screen.</Statement>
-      </Section>
-
-      <Section id="process">
-        <TextRow title="Discovery and delivery in the same sprint">
-          <p>
-            We worked <strong>Agile UX</strong>: Lean UX thinking on a Scrum cadence, with discovery and delivery running in parallel instead of one after the other. Engineers were writing code while we designed, so waiting was never an option.
-          </p>
-          <p>
-            Every Monday the whole team met. I showed findings and prototypes, engineers flagged constraints, and a dev reviewer from Microsoft gave implementation feedback before each sprint closed. The login screen alone went through <strong>six documented iterations</strong>.
-          </p>
-        </TextRow>
-        <Grid>
-          <Media src="/hack4impact/agile-ux-framework.png" alt="Agile UX sprint structure" bg="#ffffff" aspect="4/3" fit="contain" pad={28} chip="Sprint structure" />
-          <Media src="/hack4impact/login page design versions figma view screenshot.png" alt="Login screen iterations in Figma" bg="#1e1e20" aspect="4/3" fit="cover" chip="Six login iterations" />
+        <Summary
+          outcome="I turned a 33-page application form into four steps with saved progress and a status page. It is live for the 750+ people who apply each year."
+          items={[
+            { label: "Company", value: "Hack4Impact UMD, a student nonprofit that builds software for nonprofits" },
+            { label: "Role", value: "UX researcher and designer" },
+            { label: "I owned", value: "Research, the applicant flow, sign-in routing, the status page and the component library" },
+            { label: "Team", value: "Product managers, tech leads, engineers, designers, a developer reviewer from Microsoft" },
+            { label: "Timeline", value: "Nov 2024 to May 2025" },
+            { label: "Platforms", value: "Web" },
+          ]}
+        />
+        <Grid cols={3}>
+          <Stat value="33 → 4" label="Pages in the old form, steps in the new one" />
+          <Stat value="750+" label="Applications a year go through it" bg={INK} />
+          <Stat value="6" label="Documented iterations of the sign-in screen" bg={PAPER} ink="#0c0c0d" />
         </Grid>
       </Section>
 
-      <Section id="flow">
-        <TextRow title="From a scroll with no end to four steps that tell you where you are">
+      <Section id="problem">
+        <TextRow title="Applicants could not tell how long the form was or whether it had saved">
           <p>
-            I split the form into <strong>four steps</strong>, each one a single cluster of related questions. A step indicator sits on every screen, answers save as you go, and you can go back without losing anything. That is <strong>progressive disclosure</strong>: you only see what the current step needs.
+            Hack4Impact UMD recruits from <strong>750+ applications a year</strong>. Each one went through a single form spread over 33 pages. There was no progress indicator, no autosave and no status after submitting. Applicants emailed the team to ask whether anything had arrived.
           </p>
-          <p>Switch between the two below. The old one never tells you the total.</p>
+          <p>
+            Reviewers had the other half of the problem. They could not see drafts, and every change of status meant a manual email. On the first screen, an admin login sat next to the apply button. Applicants kept treating it as a step. My heuristic evaluation kept landing on one violation: <strong>visibility of system status</strong>.
+          </p>
+        </TextRow>
+        <Media src="/hack4impact/formerapplicationformscreenshot.png" alt="The original form: a sidebar of sections and a long checkbox list" bg="#e9e6e1" aspect="16/9" fit="contain" pad={40} frame chip="Before: 33 pages, no progress" />
+      </Section>
+
+      <Section id="constraints">
+        <TextRow title="We designed while engineers were already building">
+          <ul className="list-disc space-y-2 pl-5">
+            <li><strong>Parallel sprints.</strong> Discovery and delivery ran in the same Scrum sprint. Engineers were writing code while we designed.</li>
+            <li><strong>Two audiences, one front door.</strong> Applicants and reviewers signed in on the same screen and landed on the same page.</li>
+            <li><strong>A live back end.</strong> The recruitment manager needed the reviewer side to keep working through the redesign.</li>
+            <li><strong>No shared UI language.</strong> Every screen had been styled on its own, which slowed engineering.</li>
+          </ul>
+          <p>Every Monday the whole team met. I showed findings and prototypes, engineers flagged constraints, and the developer reviewer gave feedback before each sprint closed.</p>
+        </TextRow>
+        <Media src="/hack4impact/userflow.png" alt="Dual-lane user flow for applicants and reviewers" bg={PAPER} aspect="16/8" fit="contain" pad={36} chip="Applicants and reviewers, mapped side by side" />
+      </Section>
+
+      <Section id="decisions">
+        <TextRow title="I split the form into four steps that save as you go">
+          <p>
+            Each step holds one cluster of related questions. A step indicator sits on every screen, answers save automatically, and going back loses nothing. The trade-off is more screens to build than one long page.
+          </p>
+          <p>
+            Skills used to be a dense checkbox grid. I replaced it with grouped pills that are easier to scan and tap. Switch between the two forms below. The old one never tells you the total.
+          </p>
         </TextRow>
         <FormCompressor />
-        <Media src="/hack4impact/progressindicatorscreenrec.gif" alt="The step indicator in the shipped portal" bg="#e9e6e1" aspect="16/7" fit="contain" pad={36} chip="Shipped step indicator" />
-      </Section>
-
-      <Section id="details">
-        <TextRow title="Every change traces back to something we heard">
-          <p>
-            I fixed the front door first. Sign-in now <strong>routes by context</strong>: first-timers go straight to step one, returning applicants land on their status page, and anyone applying twice in a cycle gets a clear stop instead of a dead end halfway through. The admin login moved to its own route.
-          </p>
-          <p>
-            Skills used to be a dense checkbox grid. I replaced it with <strong>pill multi-select</strong>, grouped and easy to tap, which matches how people think about tagging themselves.
-          </p>
-        </TextRow>
-        <EntryRouter />
         <Grid>
           <PillPicker />
-          <Media src="/hack4impact/improved version.png" alt="The redesigned My applications page" bg={BLUE} aspect="auto" className="min-h-[520px]" fit="contain" pad={40} chip="My applications" />
+          <Media src="/hack4impact/progressindicatorscreenrec.gif" alt="The step indicator in the shipped portal" bg="#e9e6e1" aspect="auto" className="min-h-[520px]" fit="contain" pad={36} chip="Shipped step indicator" />
         </Grid>
-        <TextRow title="And a status page so nobody has to email to ask">
+
+        <TextRow title="I made sign-in route people by what they came to do">
           <p>
-            Applicants kept emailing to ask whether their application had arrived. The status page shows a <strong>three-stage timeline</strong>, submitted, in review, decision, and only offers actions like downloading your application or viewing the decision when they apply.
+            Contextual inquiry with current and past applicants found one root cause. First-timers and returning applicants were sent to the same screen. Now first-timers go straight to step one. Returning applicants land on their status page. Anyone applying twice in a cycle gets a clear stop, not a dead end halfway through.
+          </p>
+          <p>The admin login moved to its own route. It is no longer mistaken for step zero.</p>
+        </TextRow>
+        <EntryRouter />
+        <Media src="/hack4impact/login page design versions figma view screenshot.png" alt="Sign-in screen iterations in Figma" bg="#1e1e20" aspect="16/9" fit="cover" chip="Six sign-in iterations" />
+
+        <TextRow title="I gave applicants a status page so they stop emailing to ask">
+          <p>
+            The status page shows a three-stage timeline: submitted, in review, decision. Actions like downloading your application or viewing the decision appear only when they apply. Applicants get an answer without having to write in.
           </p>
         </TextRow>
         <Grid>
-          <Media src="/hack4impact/latestversion Status Page__active.png" alt="Status page, active" bg="#e9e6e1" aspect="4/3" fit="contain" pad={28} chip="Active" />
-          <Media src="/hack4impact/latestversion Status Page__inactive.png" alt="Status page, inactive" bg="#1a1a1c" aspect="4/3" fit="contain" pad={28} chip="Inactive" />
+          <Media src="/hack4impact/latestversion Status Page__active.png" alt="Status page, active" bg="#e9e6e1" aspect="4/3" fit="contain" pad={28} chip="Status, active" />
+          <Media src="/hack4impact/latestversion Status Page__inactive.png" alt="Status page, inactive" bg={INK} aspect="4/3" fit="contain" pad={28} chip="Status, inactive" />
         </Grid>
       </Section>
 
-      <Section id="system">
-        <TextRow title="One component library, so a change lands everywhere">
+      <Section id="product">
+        <TextRow title="The portal runs on one component library">
           <p>
-            The old portal had no shared design language. I built a <strong>component library in Figma</strong>: inputs and labels, buttons, pill selects, a type scale, spacing tokens and status variants, structured so the reviewer dashboard could reuse it.
-          </p>
-          <p>
-            It paid off in sprint three, when the dev reviewer asked for changes across eight screens. I changed one component and it carried through all of them.
+            I built the library in Figma: inputs and labels, buttons, pill selects, a type scale, spacing tokens and status variants. The reviewer dashboard can reuse it. In sprint three, the developer reviewer asked for changes across eight screens. I changed one component and it carried through all of them.
           </p>
         </TextRow>
-        <Media src="/hack4impact/latestversioncomponents.png" alt="Component library in Figma" bg="#f3efe9" aspect="16/8" fit="contain" pad={40} chip="Component library" />
+        <Media src="/hack4impact/improved version.png" alt="The redesigned My applications page" bg={BLUE} aspect="16/10" fit="contain" pad={40} chip="My applications" />
+        <Media src="/hack4impact/latestversioncomponents.png" alt="Component library in Figma" bg={PAPER} aspect="16/8" fit="contain" pad={40} chip="Component library" />
       </Section>
 
-      <Section id="outcome">
-        <Grid cols={3}>
-          <Stat value="80%" label="Less time spent navigating" />
-          <Stat value="750+" label="Applicants a year" bg="#1a1a1c" />
-          <Stat value="4" label="Steps, down from 33 pages" bg="#f3efe9" ink="#0c0c0d" />
-        </Grid>
-        <TextRow title="What I took from it">
+      <Section id="results">
+        <TextRow title="The new portal is live, and completion was not measured">
           <p>
-            <strong>IA before UI.</strong> Fixing the flow before any visual design saved us two sprints. Polishing screens on top of a broken structure would have been expensive to undo.
+            The redesign shipped to production and now takes every application, <strong>750+ a year</strong>. Applicants see four steps instead of 33 pages, their progress saves, and their status is on a page instead of in an inbox.
           </p>
           <p>
-            <strong>Put engineering in the room.</strong> With a developer reviewing every Monday, constraints showed up while designing, not at handoff.
-          </p>
-          <p>
-            <strong>A system is leverage.</strong> The component library earned back the time it took to build within two weeks.
+            I do not have a before-and-after completion rate, so I will not claim one. That is the first number I would add.
           </p>
         </TextRow>
-        <Media src="/hack4impact/team picture.png" alt="The Hack4Impact team" bg="#1a1a1c" aspect="16/9" fit="cover" chip="The team" />
+      </Section>
+
+      <Section id="reflection">
+        <TextRow title="Fixing the structure first was the right call">
+          <p>
+            I settled the flow before any visual design. Polishing screens on a broken structure would have been expensive to undo. Having a developer in the room every Monday meant constraints arrived while designing, not at handoff.
+          </p>
+          <p>
+            What I would change: add analytics at launch, so the result is a number and not a description. Next, I would bring the reviewer dashboard onto the same library.
+          </p>
+        </TextRow>
+        <ListTile
+          title="Still open"
+          bg={INK}
+          items={[
+            { head: "Completion data", body: "Not measured yet. The first metric to add." },
+            { head: "Reviewer dashboard", body: "The component library is built to cover it." },
+          ]}
+        />
+        <Media src="/hack4impact/team picture.png" alt="The Hack4Impact team" bg={INK} aspect="16/9" fit="cover" chip="The team" />
       </Section>
     </CaseShell>
   );
