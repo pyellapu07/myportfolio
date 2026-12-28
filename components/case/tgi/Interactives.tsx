@@ -20,9 +20,13 @@ const MONTHS = [
 /** A fixed scatter of 492 points so the field reads like the reference set. */
 function useField(n: number, seed = 7) {
   return useMemo(() => {
-    let s = seed;
-    const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-    return Array.from({ length: n }, () => ({ x: r(), y: r(), k: r() }));
+    // Park-Miller sequence, so the same seed always draws the same field.
+    const seq: number[] = [];
+    for (let i = 0, v = seed; i < n * 3; i++) {
+      v = (v * 16807) % 2147483647;
+      seq.push(v / 2147483647);
+    }
+    return Array.from({ length: n }, (_, i) => ({ x: seq[i * 3], y: seq[i * 3 + 1], k: seq[i * 3 + 2] }));
   }, [n, seed]);
 }
 
