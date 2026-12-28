@@ -1,37 +1,24 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { CONTACT, METHOD, QUOTES, ROLES } from "./content";
-import { LineRise } from "./Motion";
-import CareerGlobe from "./CareerGlobe";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { CONTACT, METHOD, QUOTES } from "./content";
 import AgentOrb from "@/components/agent/AgentOrb";
+import HeatField, { type HeatSource } from "./HeatField";
 
-// The page under the hero: full-bleed blocks of colour with oversized type,
-// each carrying a line-drawn figure that says something. One typeface
-// (Manrope) at readable weights; no mono labels, no numbering. Each section
-// tells the header which ink to use (data-header).
+// The page under the terrain, in the same thermal language on warm paper:
+// heat that moves with the reader, read like a printed heat map, one light
+// grotesk. Each section tells the
+// header which ink to use (data-header).
 
-const INK = "#0c0c0d";
-const SIGNAL = "#ff5a1f";
-const BLUE = "#3651e6";
-const PAPER = "#f3efe9";
+const BG = "#f4f1ec";
+const INK = "#141216";
+const HOT = "#e0532b";
 const EASE = [0.16, 0.84, 0.24, 1] as const;
 
 const WRAP = "mx-auto w-full max-w-[1320px] px-5 sm:px-8";
-const KICKER = "text-[14px] font-medium tracking-[-0.01em]";
-const HEADLINE = "text-[clamp(2.8rem,8.6vw,8.8rem)] font-light leading-[0.9] tracking-[-0.035em]";
-
-/** A point on a figure: a solid core in a soft halo. */
-function Node({ x = 0, y = 0, color, r = 5 }: { x?: number; y?: number; color: string; r?: number }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <circle r={r * 2.6} fill={color} opacity="0.14" />
-      <circle r={r * 1.6} fill={color} opacity="0.22" />
-      <circle r={r} fill={color} />
-    </g>
-  );
-}
+const KICKER = "text-[14px] font-normal text-black/50";
+const HEADLINE = "text-[clamp(2.8rem,7.6vw,7.6rem)] font-light leading-[0.92] tracking-[-0.035em]";
 
 /** Tabs that advance on their own, with a bar filling under the active one. */
 function AutoTabs({
@@ -40,17 +27,14 @@ function AutoTabs({
   onPick,
   paused,
   duration,
-  tone,
 }: {
   items: string[];
   active: number;
   onPick: (i: number, byUser: boolean) => void;
   paused: boolean;
   duration: number;
-  tone: "dark" | "light";
 }) {
   const reduce = useReducedMotion();
-  const ink = tone === "dark" ? "#fff" : INK;
   return (
     <div className="flex flex-wrap gap-2">
       {items.map((label, i) => {
@@ -61,14 +45,12 @@ function AutoTabs({
             type="button"
             onClick={() => onPick(i, true)}
             aria-pressed={on}
-            className="relative overflow-hidden rounded-full border px-4 py-2 text-[14px] font-medium tracking-[-0.01em] transition-colors"
-            style={{ borderColor: on ? ink : `color-mix(in srgb, ${ink} 25%, transparent)`, color: ink, opacity: on ? 1 : 0.7 }}
+            className={`relative overflow-hidden rounded-full border px-4 py-2 text-[14px] font-normal transition-colors ${on ? "border-black/70 text-black" : "border-black/15 text-black/55 hover:text-black"}`}
           >
             {on && !reduce && (
               <motion.span
                 key={`${i}-${paused}`}
-                className="absolute inset-y-0 left-0"
-                style={{ background: `color-mix(in srgb, ${ink} 12%, transparent)` }}
+                className="absolute inset-y-0 left-0 bg-black/[0.06]"
                 initial={{ width: "0%" }}
                 animate={{ width: paused ? "0%" : "100%" }}
                 transition={{ duration: paused ? 0.3 : duration, ease: "linear" }}
@@ -83,65 +65,100 @@ function AutoTabs({
   );
 }
 
-// ── Journey: the career as a path across a dot globe ────────────────────────
+const isWide = () => typeof window !== "undefined" && window.innerWidth >= 1024;
 
-export function Journey() {
-  const [active, setActive] = useState(0);
-  const rows = useRef<(HTMLLIElement | null)[]>([]);
-  // The role in the middle of the screen is the one lit, so scrolling walks
-  // through the orbits.
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setActive(Number((e.target as HTMLElement).dataset.i))),
-      { rootMargin: "-48% 0px -48% 0px" },
-    );
-    rows.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
-  }, []);
+// ── Method: the loop, drawn in heat ─────────────────────────────────────────
+// A single heat source traces a figure of eight as you scroll: research on one
+// side, code on the other, the system where they cross. Where it has been
+// stays warm for a moment, so the loop draws itself and cools behind you.
+
+export function Method() {
+  const reduce = !!useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const [step, setStep] = useState(0);
+  const prog = useRef(0);
+  useMotionValueEvent(p, "change", (v) => {
+    prog.current = v;
+    setStep(Math.min(METHOD.length - 1, Math.floor(v * METHOD.length * 0.999)));
+  });
+  const head = useRef(Math.PI / 2);
+
+  const sources = (): HeatSource[] => {
+    // Ease the head toward the scroll position, in small sub-steps so a fast
+    // scroll still lays down a continuous line.
+    const target = prog.current * Math.PI * 2 + Math.PI / 2;
+    const from = head.current;
+    head.current += (target - head.current) * 0.12 + (reduce ? 0 : 0.004);
+    const wide = isWide();
+    const cx = wide ? 0.66 : 0.5;
+    const cy = wide ? 0.52 : 0.34;
+    const ax = wide ? 0.25 : 0.4;
+    const ay = wide ? 0.32 : 0.16;
+    const out: HeatSource[] = [];
+    // A faint ghost of the whole loop, so the figure reads before it is drawn.
+    for (let k = 0; k < 3; k++) {
+      const t = Math.random() * Math.PI * 2;
+      const s = Math.sin(t);
+      const c = Math.cos(t);
+      const d = 1 + s * s;
+      out.push({ x: cx + (ax * c) / d, y: cy + (ay * s * c) / d, r: wide ? 0.006 : 0.012, a: 0.012 });
+    }
+    const n = 6;
+    for (let k = 1; k <= n; k++) {
+      const t = from + ((head.current - from) * k) / n;
+      const s = Math.sin(t);
+      const c = Math.cos(t);
+      const d = 1 + s * s;
+      out.push({ x: cx + (ax * c) / d, y: cy + (ay * s * c) / d, r: wide ? 0.007 : 0.014, a: 0.05 });
+    }
+    return out;
+  };
 
   return (
-    <section id="journey" data-header="dark" className="relative py-28 text-white sm:py-36" style={{ background: INK, ["--sig" as string]: SIGNAL }}>
-      <div className={WRAP}>
-        <div className="flex items-end justify-between gap-6 border-b border-white/15 pb-6">
-          <p className={`${KICKER} text-white/60`}>Where I&rsquo;ve worked</p>
-          <p className={`${KICKER} text-white/60`}>2022 to now</p>
+    <section ref={ref} id="method" data-header="light" data-askbar-hide aria-label="How I work" className="relative" style={{ background: BG, color: INK, height: "320vh" }}>
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
+        <div className="absolute inset-0">
+          <HeatField sources={sources} cool={0.988} cell={6} ceiling={0.9} reduce={reduce} tone="light" />
         </div>
-        <h2 className={`mt-10 ${HEADLINE}`}>
-          <LineRise lines={[{ text: "I\u2019ve built with" }, { text: "six teams" }, { text: "in five cities.", className: "text-[color:var(--sig)]" }]} />
-        </h2>
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(244,241,236,0.9)_0%,rgba(244,241,236,0.5)_34%,transparent_58%)] max-lg:bg-[linear-gradient(0deg,rgba(244,241,236,0.95)_0%,rgba(244,241,236,0.75)_45%,transparent_68%)]" />
+        {/* The two ends of the loop, named. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 hidden text-[13px] font-light text-black/45 lg:block">
+          <span className="absolute left-[38%] top-[51%]">Research</span>
+          <span className="absolute left-[92%] top-[51%]">Code</span>
+        </div>
 
-        <div className="mt-20 grid gap-12 lg:grid-cols-[1.05fr_1fr]">
-          <figure className="relative mx-auto aspect-square w-full max-w-[640px] self-start lg:sticky lg:top-[10vh]">
-            <CareerGlobe roles={ROLES} active={active} />
-            <figcaption className="absolute bottom-0 left-0 text-[15px] text-white/55">From Visakhapatnam to Cleburne, in the order it happened.</figcaption>
-          </figure>
+        <div className={`relative flex h-full flex-col pb-10 pt-24 lg:pt-28 ${WRAP}`}>
+          <div className="flex items-baseline justify-between gap-6">
+            <p className={KICKER}>How I work</p>
+            <p className={`${KICKER} hidden sm:block`}>Designer, researcher, engineer</p>
+          </div>
+          <h2 className={`mt-8 max-w-[11ch] ${HEADLINE}`}>
+            I listen first, <span className="text-black/45">then I ship.</span>
+          </h2>
 
-          <ol className="lg:py-[18vh]">
-            {ROLES.map((r, i) => {
-              const on = active === i;
+          <ol className="mt-auto max-w-[520px] space-y-5 lg:mt-14">
+            {METHOD.map((m, i) => {
+              const on = i === step;
               return (
-                <li
-                  key={r.org + r.years}
-                  ref={(el) => {
-                    rows.current[i] = el;
-                  }}
-                  data-i={i}
-                  onPointerEnter={() => setActive(i)}
-                  className="border-t border-white/12 py-7 transition-opacity duration-500 last:border-b"
-                  style={{ opacity: on ? 1 : 0.38 }}
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <span className="text-[clamp(1.5rem,2.6vw,2.2rem)] font-normal leading-tight tracking-[-0.035em]">{r.org}</span>
-                    <span className="text-[15px] font-medium tabular-nums text-white/60">{r.years}</span>
-                  </div>
-                  <p className="mt-1 text-[15px] text-white/65">
-                    {r.role}, {r.place}
+                <li key={m.key} className="transition-opacity duration-500" style={{ opacity: on ? 1 : 0.32 }}>
+                  <p className="flex items-center gap-3 text-[clamp(1.25rem,1.8vw,1.6rem)] font-normal tracking-[-0.02em]">
+                    <span className={`h-px transition-all duration-700 ${on ? "w-10 bg-[#e0532b]" : "w-4 bg-black/30"}`} />
+                    {m.title}
                   </p>
-                  <div className="grid transition-[grid-template-rows] duration-500" style={{ gridTemplateRows: on ? "1fr" : "0fr" }}>
-                    <p className="overflow-hidden">
-                      <span className="block pt-3 text-[17px] leading-relaxed text-white/90">{r.outcome}</span>
-                    </p>
-                  </div>
+                  <AnimatePresence initial={false}>
+                    {on && (
+                      <motion.p
+                        initial={reduce ? false : { opacity: 0, height: 0, filter: "blur(6px)" }}
+                        animate={{ opacity: 1, height: "auto", filter: "blur(0px)" }}
+                        exit={{ opacity: 0, height: 0, filter: "blur(6px)" }}
+                        transition={{ duration: 0.55, ease: EASE }}
+                        className="overflow-hidden pl-[52px] text-[16px] font-light leading-[1.65] text-black/75"
+                      >
+                        <span className="block pt-3">{m.body}</span>
+                      </motion.p>
+                    )}
+                  </AnimatePresence>
                 </li>
               );
             })}
@@ -152,127 +169,16 @@ export function Journey() {
   );
 }
 
-// ── Method: talk to people, build a system, ship it, as a loop ──────────────
+// ── Kind words: the quote warms up as you read it ───────────────────────────
 
-/** Lemniscate of Bernoulli, x stretched by `a`, y by `b`; t from t0 to t1. */
-function lemniscate(a: number, b: number, t0 = 0, t1 = Math.PI * 2, steps = 160) {
-  const pts: string[] = [];
-  for (let i = 0; i <= steps; i++) {
-    const t = t0 + ((t1 - t0) * i) / steps;
-    const d = 1 + Math.sin(t) ** 2;
-    pts.push(`${(a * Math.cos(t)) / d},${(b * Math.sin(t) * Math.cos(t)) / d}`);
-  }
-  return `M ${pts.join(" L ")}`;
-}
-
-function Loop({ step, reduce }: { step: number; reduce: boolean }) {
-  const paths = useMemo(
-    () => ({
-      outer: lemniscate(420, 380),
-      inner: [lemniscate(330, 380), lemniscate(240, 380), lemniscate(150, 380)],
-      left: lemniscate(420, 380, Math.PI / 2, (Math.PI * 3) / 2) + " Z",
-      right: lemniscate(420, 380, -Math.PI / 2, Math.PI / 2) + " Z",
-    }),
-    [],
-  );
-  const fill = "rgba(54,81,230,0.09)";
-  const label = { fontSize: 17, fontWeight: 500, fontFamily: "var(--font-geist), sans-serif", fill: INK, letterSpacing: "-0.01em" } as const;
+function Word({ w, i, n, p }: { w: string; i: number; n: number; p: MotionValue<number> }) {
+  const a = i / n;
+  const opacity = useTransform(p, [a - 0.08, a + 0.02], [0.14, 1]);
+  const color = useTransform(p, [a - 0.02, a + 0.06, a + 0.22], [HOT, "#9a3b2a", INK]);
   return (
-    <svg viewBox="-520 -210 1040 420" className="h-full w-full overflow-visible" aria-hidden="true">
-      <path d={paths.left} fill={step === 0 ? fill : "transparent"} style={{ transition: "fill .6s" }} />
-      <path d={paths.right} fill={step === 2 ? fill : "transparent"} style={{ transition: "fill .6s" }} />
-      {paths.inner.map((d, i) => (
-        <path key={i} d={d} fill="none" stroke={INK} strokeOpacity={0.3 - i * 0.07} strokeDasharray={i === 0 ? "0" : "2 5"} />
-      ))}
-      <path d={paths.outer} fill="none" stroke={INK} strokeWidth="1.5" />
-      <line x1="-490" y1="0" x2="-430" y2="0" stroke={INK} strokeOpacity="0.3" strokeDasharray="2 5" />
-      <line x1="430" y1="0" x2="490" y2="0" stroke={INK} strokeOpacity="0.3" strokeDasharray="2 5" />
-      <g style={{ opacity: step === 0 ? 1 : 0.3, transition: "opacity .5s" }}>
-        <Node x={-500} color={step === 0 ? BLUE : INK} r={5} />
-      </g>
-      <g style={{ opacity: step === 2 ? 1 : 0.3, transition: "opacity .5s" }}>
-        <Node x={500} color={step === 2 ? BLUE : INK} r={5} />
-      </g>
-      {/* The crossing: where what I heard turns into a system. */}
-      <line x1="0" y1="0" x2="0" y2="170" stroke={INK} strokeOpacity={step === 1 ? 0.7 : 0.2} strokeDasharray="2 5" style={{ transition: "stroke-opacity .5s" }} />
-      <g style={{ opacity: step === 1 ? 1 : 0.3, transition: "opacity .5s" }}>
-        <Node y={180} color={step === 1 ? BLUE : INK} r={5.5} />
-      </g>
-      {/* The work going round: a comet on the loop. */}
-      {!reduce && (
-        <>
-          <path d={paths.outer} pathLength={1} fill="none" stroke={SIGNAL} strokeOpacity="0.35" strokeWidth="4" strokeLinecap="round" strokeDasharray="0.08 0.92" className="orbit-comet" style={{ animationDuration: "8s" }} />
-          <path d={paths.outer} pathLength={1} fill="none" stroke={SIGNAL} strokeWidth="11" strokeLinecap="round" strokeDasharray="0 0.079 0.001 0.92" className="orbit-comet" style={{ animationDuration: "8s" }} />
-        </>
-      )}
-      <text x="-420" y="-160" {...label} opacity={step === 0 ? 1 : 0.45}>Research</text>
-      <text x="420" y="-160" textAnchor="end" {...label} opacity={step === 2 ? 1 : 0.45}>Code</text>
-      <text x="22" y="186" {...label} opacity={step === 1 ? 1 : 0.45}>System</text>
-    </svg>
-  );
-}
-
-export function Method() {
-  const reduce = !!useReducedMotion();
-  const [step, setStep] = useState(0);
-  const [held, setHeld] = useState(false);
-  const m = METHOD[step];
-  return (
-    <section id="method" data-header="light" className="py-28 sm:py-36" style={{ background: PAPER, color: INK, ["--blue" as string]: BLUE }}>
-      <div className={WRAP}>
-        <div className="flex items-end justify-between gap-6 border-b border-black/15 pb-6">
-          <p className={`${KICKER} text-black/55`}>How I work</p>
-          <p className={`${KICKER} text-black/55`}>Designer, researcher, engineer</p>
-        </div>
-        <h2 className={`mt-10 ${HEADLINE}`}>
-          <LineRise lines={[{ text: "I listen first," }, { text: "then I ship.", className: "text-[color:var(--blue)]" }]} />
-        </h2>
-
-        <div className="mt-16 rounded-[28px] border border-black/[0.07] bg-white/50 px-4 py-12 sm:px-10" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)}>
-          <div className="mx-auto aspect-[2.5/1] w-full max-w-[1000px]">
-            <Loop step={step} reduce={reduce} />
-          </div>
-          <div className="mx-auto mt-10 min-h-[9rem] max-w-[600px] text-center">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={m.key}
-                initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: -10, filter: "blur(6px)" }}
-                transition={{ duration: 0.45, ease: EASE }}
-              >
-                <p className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-normal tracking-[-0.035em]">{m.title}</p>
-                <p className="mt-3 text-[17px] leading-relaxed text-black/70">{m.body}</p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-          <div className="mt-8 flex justify-center">
-            <AutoTabs items={METHOD.map((s) => s.title)} active={step} onPick={(i) => setStep(i)} paused={held} duration={4} tone="light" />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ── Kind words: one quote at a time, full bleed and enormous ────────────────
-
-function RisingWords({ text, reduce }: { text: string; reduce: boolean }) {
-  return (
-    <>
-      {text.split(" ").map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.1em] align-top">
-          <motion.span
-            className="inline-block"
-            initial={reduce ? false : { y: "110%" }}
-            animate={{ y: "0%" }}
-            transition={{ duration: 0.85, ease: EASE, delay: i * 0.022 }}
-          >
-            {w}&nbsp;
-          </motion.span>
-        </span>
-      ))}
-    </>
+    <motion.span style={{ opacity, color }} className="inline">
+      {w}{" "}
+    </motion.span>
   );
 }
 
@@ -282,18 +188,36 @@ export function KindWords() {
   const [open, setOpen] = useState(false);
   const [hover, setHover] = useState(false);
   const q = QUOTES[i];
+  const block = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: block, offset: ["start 0.9", "end 0.55"] });
+  const words = `“${q.short}”`.split(" ");
+  const t0 = useRef(0);
+
+  const sources = (): HeatSource[] => {
+    const t = (t0.current += 0.006);
+    return [
+      { x: 0.82 + Math.sin(t) * 0.08, y: 0.25 + Math.cos(t * 0.7) * 0.08, r: 0.09, a: 0.018 },
+      { x: 0.12 + Math.cos(t * 0.8) * 0.06, y: 0.88 + Math.sin(t * 0.6) * 0.05, r: 0.07, a: 0.012 },
+    ];
+  };
+
   return (
     <section
       id="testimonials"
       data-header="light"
-      className="py-28 sm:py-36"
-      style={{ background: SIGNAL, color: INK }}
+      className="relative overflow-hidden py-28 sm:py-40"
+      style={{ background: BG, color: INK }}
       onPointerEnter={() => setHover(true)}
       onPointerLeave={() => setHover(false)}
     >
-      <div className={WRAP}>
-        <div className="flex flex-wrap items-end justify-between gap-6 border-b border-black/25 pb-6">
-          <p className={`${KICKER} text-black/65`}>What colleagues have said</p>
+      <div className="absolute inset-0 opacity-80">
+        <HeatField sources={sources} cool={0.982} cell={9} gain={0.9} ceiling={0.7} reduce={reduce} tone="light" />
+      </div>
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_40%_50%,rgba(244,241,236,0.6),rgba(244,241,236,0.15)_70%)]" />
+
+      <div className={`relative ${WRAP}`}>
+        <div className="flex flex-wrap items-baseline justify-between gap-6">
+          <p className={KICKER}>What colleagues have said</p>
           <AutoTabs
             items={QUOTES.map((x) => x.name)}
             active={i}
@@ -302,34 +226,38 @@ export function KindWords() {
               if (byUser || j !== i) setOpen(false);
             }}
             paused={hover || open}
-            duration={6}
-            tone="light"
+            duration={9}
           />
         </div>
-        <div className="mt-14 min-h-[3.5em] text-[clamp(2rem,5.2vw,5.2rem)] font-light leading-[1] tracking-[-0.045em]">
+
+        <div ref={block} className="mt-16 min-h-[3.2em] max-w-[22ch] text-[clamp(2rem,4.8vw,4.6rem)] font-light leading-[1.06] tracking-[-0.03em] sm:max-w-[24ch]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.blockquote
               key={q.name}
-              exit={{ opacity: 0, y: -18, filter: "blur(8px)" }}
-              transition={{ duration: 0.35, ease: EASE }}
+              initial={reduce ? false : { opacity: 0, filter: "blur(10px)" }}
+              animate={{ opacity: 1, filter: "blur(0px)" }}
+              exit={{ opacity: 0, filter: "blur(10px)" }}
+              transition={{ duration: 0.5, ease: EASE }}
             >
-              <RisingWords text={`“${q.short}”`} reduce={reduce} />
+              {reduce ? `“${q.short}”` : words.map((w, k) => <Word key={k} w={w} i={k} n={words.length} p={scrollYProgress} />)}
             </motion.blockquote>
           </AnimatePresence>
         </div>
+
         <AnimatePresence>
           {open && (
             <motion.p
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="mt-8 max-w-[780px] overflow-hidden text-[18px] leading-relaxed text-black/80"
+              className="mt-10 max-w-[720px] overflow-hidden text-[17px] font-light leading-[1.7] text-black/75"
             >
               {q.full}
             </motion.p>
           )}
         </AnimatePresence>
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-black/25 pt-6">
+
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-6 border-t border-black/10 pt-6">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={q.name}
@@ -340,10 +268,10 @@ export function KindWords() {
               transition={{ duration: 0.4, ease: EASE }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- small, local */}
-              <img src={q.avatar} alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover grayscale" />
+              <img src={q.avatar} alt="" width={52} height={52} className="h-[52px] w-[52px] rounded-full object-cover grayscale" />
               <div>
-                <p className="text-[19px] font-normal tracking-[-0.02em]">{q.name}</p>
-                <p className="text-[15px] text-black/70">
+                <p className="text-[18px] font-normal tracking-[-0.01em]">{q.name}</p>
+                <p className="text-[14px] font-light text-black/55">
                   {q.role}, {q.tag}
                 </p>
               </div>
@@ -353,7 +281,7 @@ export function KindWords() {
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
-            className="rounded-full border border-black px-5 py-2.5 text-[15px] font-medium transition-colors hover:bg-black hover:text-white"
+            className="rounded-full border border-black/20 px-5 py-2.5 text-[15px] font-normal text-[#141216] transition-colors hover:border-black hover:bg-[#141216] hover:text-white"
           >
             {open ? "Show less" : "Read the whole note"}
           </button>
@@ -363,7 +291,7 @@ export function KindWords() {
   );
 }
 
-// ── Contact: a ground station and its uplink ────────────────────────────────
+// ── Contact: a warm horizon, and the cursor as a heat source ────────────────
 
 const timeFmt = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
 const subscribeMinute = (cb: () => void) => {
@@ -402,13 +330,13 @@ function AgentCard() {
         onPointerEnter={() => setHover(true)}
         onPointerLeave={() => setHover(false)}
         aria-label="Ask my agent about my work"
-        className="grid aspect-square w-full max-w-[380px] place-items-center [mask-image:radial-gradient(circle,#000_58%,transparent_71%)]"
+        className="grid aspect-square w-full max-w-[300px] place-items-center [mask-image:radial-gradient(circle,#000_58%,transparent_71%)]"
       >
-        {near ? <AgentOrb size={360} bg={BLUE} mood={hover ? "listening" : "idle"} active={inView} /> : <span className="h-[220px] w-[220px] rounded-full bg-white/10" />}
+        {near ? <AgentOrb size={300} bg={BG} mood={hover ? "listening" : "idle"} active={inView} /> : <span className="h-[180px] w-[180px] rounded-full bg-black/5" />}
       </button>
-      <p className="mt-2 text-[20px] font-normal tracking-[-0.02em]">Or ask my agent.</p>
-      <p className="mt-1 max-w-[300px] text-[15px] leading-snug text-white/75">It has read every case study. Ask it a question, or paste a job description to check the fit.</p>
-      <button type="button" onClick={ask} className="mt-5 rounded-full bg-white px-5 py-2.5 text-[15px] font-medium text-[color:var(--blue)] transition-transform hover:scale-[1.03]">
+      <p className="mt-2 text-[19px] font-normal tracking-[-0.01em]">Or ask my agent.</p>
+      <p className="mt-1 max-w-[290px] text-[15px] font-light leading-snug text-black/60">It has read every case study. Ask it a question, or paste a job description to check the fit.</p>
+      <button type="button" onClick={ask} className="mt-5 rounded-full bg-[#141216] px-5 py-2.5 text-[15px] font-normal text-white transition-transform hover:scale-[1.03]">
         Ask it now
       </button>
     </div>
@@ -416,6 +344,7 @@ function AgentCard() {
 }
 
 export function Closing() {
+  const reduce = !!useReducedMotion();
   const time = useSyncExternalStore(subscribeMinute, () => timeFmt.format(new Date()), () => "");
   const [copied, setCopied] = useState(false);
   const copy = async () => {
@@ -425,28 +354,41 @@ export function Closing() {
       setTimeout(() => setCopied(false), 1800);
     } catch {}
   };
-  const btn = "rounded-full border border-white/50 px-5 py-2.5 text-[15px] font-medium text-white transition-colors hover:bg-white hover:text-[color:var(--blue)]";
+  const t0 = useRef(0);
+  // A low sun under the bottom edge, breathing slowly.
+  const sources = (): HeatSource[] => {
+    const t = (t0.current += 0.01);
+    const out: HeatSource[] = [];
+    for (let k = 0; k < 7; k++) {
+      out.push({ x: 0.08 + k * 0.14, y: 1.02, r: 0.07, a: 0.022 * (0.7 + 0.3 * Math.sin(t + k * 1.3)) });
+    }
+    return out;
+  };
+  const btn = "rounded-full border border-black/20 px-5 py-2.5 text-[15px] font-normal text-[#141216] transition-colors hover:border-black hover:bg-[#141216] hover:text-white";
 
   return (
-    <footer id="contact" data-header="dark" className="overflow-hidden pb-36 pt-28 text-white sm:pb-40 sm:pt-36" style={{ background: BLUE, ["--blue" as string]: BLUE }}>
-      <div className={WRAP}>
-        <div className="flex items-end justify-between gap-6 border-b border-white/25 pb-6">
-          <p className={`${KICKER} text-white/70`}>Get in touch</p>
-          <p className={`${KICKER} text-white/70`}>Email is fastest</p>
+    <footer id="contact" data-header="light" className="relative overflow-hidden pb-36 pt-28 sm:pb-40 sm:pt-36" style={{ background: BG, color: INK }}>
+      <div className="absolute inset-0">
+        <HeatField sources={sources} cool={0.978} cell={9} ceiling={0.86} reduce={reduce} tone="light" />
+      </div>
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(244,241,236,0.92)_0%,rgba(244,241,236,0.55)_55%,rgba(244,241,236,0.1)_100%)]" />
+
+      <div className={`relative ${WRAP}`}>
+        <div className="flex items-baseline justify-between gap-6">
+          <p className={KICKER}>Get in touch</p>
+          <p className={KICKER}>Email is fastest</p>
         </div>
 
-        <div className="mt-12 grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mt-12 grid items-end gap-14 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <h2 className={HEADLINE}>
-              I design
+            <h2 className="text-[clamp(2.6rem,6vw,6.2rem)] font-light leading-[0.95] tracking-[-0.035em]">
+              I design software
               <br />
-              software people
-              <br />
-              run a business on.
+              <span className="text-black/45">people run a business on.</span>
             </h2>
             <a
               href={`mailto:${CONTACT.email}`}
-              className="mt-10 inline-block break-all text-[clamp(1.3rem,3.2vw,2.6rem)] font-medium tracking-[-0.035em] underline decoration-white/40 decoration-2 underline-offset-[0.18em] hover:decoration-white"
+              className="mt-12 inline-block break-all text-[clamp(1.3rem,2.8vw,2.3rem)] font-light tracking-[-0.02em] underline decoration-black/20 decoration-1 underline-offset-[0.22em] transition-colors hover:decoration-[#e0532b]"
             >
               {CONTACT.email}
             </a>
@@ -462,17 +404,17 @@ export function Closing() {
           <AgentCard />
         </div>
 
-        <div className="mt-20 grid gap-8 border-t border-white/25 pt-8 sm:grid-cols-3">
+        <div className="mt-20 grid gap-8 border-t border-black/10 pt-8 sm:grid-cols-3">
           <div>
-            <p className={`${KICKER} text-white/65`}>My time</p>
-            <p className="mt-2 text-[24px] font-normal tabular-nums tracking-[-0.02em]">{time || " "}</p>
+            <p className={KICKER}>My time</p>
+            <p className="mt-2 text-[22px] font-light tabular-nums tracking-[-0.01em]">{time || " "}</p>
           </div>
           <div className="sm:col-span-2">
-            <p className={`${KICKER} text-white/65`}>Elsewhere</p>
+            <p className={KICKER}>Elsewhere</p>
             <ul className="mt-2 flex flex-wrap gap-x-7 gap-y-2">
               {CONTACT.links.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-[24px] font-normal tracking-[-0.02em] underline decoration-white/30 underline-offset-4 hover:decoration-white">
+                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-[22px] font-light tracking-[-0.01em] text-black/85 transition-colors hover:text-[#e0532b]">
                     {l.label} ↗
                   </a>
                 </li>
@@ -482,13 +424,13 @@ export function Closing() {
         </div>
 
         {/* Sign-off: the name across the full width. */}
-        <p aria-hidden="true" className="mt-24 select-none whitespace-nowrap text-[clamp(2.6rem,11.2vw,10.5rem)] font-light leading-[0.95] tracking-[-0.035em]">
+        <p aria-hidden="true" className="mt-24 select-none whitespace-nowrap text-[clamp(2.6rem,11.2vw,10.5rem)] font-light leading-[0.95] tracking-[-0.04em] text-black/90">
           Pradeep Yellapu
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/25 pt-5 text-[14px] font-medium text-white/70">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-5 text-[14px] font-light text-black/55">
           <span>© {new Date().getFullYear()} Pradeep Yellapu</span>
           <span>Built with Next.js and three.js</span>
-          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="hover:text-white">
+          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="hover:text-black">
             Back to top ↑
           </button>
         </div>
