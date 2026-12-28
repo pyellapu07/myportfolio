@@ -152,7 +152,7 @@ export function TextRow({ title, children, kicker }: { title: ReactNode; childre
       <div>
         {kicker && <p className="mb-2 text-[14px] font-medium text-white/45">{kicker}</p>}
         <motion.h2
-          className="max-w-[16ch] text-[30px] font-semibold leading-[1.08] tracking-tight md:text-[38px]"
+          className="max-w-[22ch] text-[26px] font-normal leading-[1.15] tracking-tight md:text-[30px]"
           initial={reduce ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}

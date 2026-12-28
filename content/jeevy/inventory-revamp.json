@@ -44,7 +44,8 @@
       "paragraphs": [
         "People at Jeevy buy things all day. Almost nothing after the purchase got recorded. A box shows up, someone opens it, the parts go on a shelf or straight to a job, and the system never hears about it.",
         "So when our VP asked <strong>\"what is in the shop right now?\"</strong>, nobody could answer. Not the software, not the people. On Nov 24 he made inventory the priority and gave me a test: in about a week, Inventory should show what is really in the shop.",
-        "Part of what broke was mine. Over the summer I had redesigned the project Materials tab and put item details, order history, quotes, the PO view and the catalog into one 360px right panel. The main file grew to 6,664 lines. Then it went live early, nobody owned the whole flow, and from August to November about 100 commits from other teammates each added their own button. The result was a tab with many ways in and no clear path through."
+        "It started in June. The shop ran its bills of materials in a <strong>15-tab spreadsheet tracking $800,036.25 of material</strong>, with no record of who changed what, and the old app could send a purchase order of any size without anyone signing off. Over the summer I replaced the sheet with one materials ledger and put a <strong>$1,000 sign-off limit</strong> in front of every PO, set per shop and checked on the server.",
+        "Part of what broke later was mine. In the same push I had redesigned the project Materials tab and put item details, order history, quotes, the PO view and the catalog into one 360px right panel. The main file grew to 6,664 lines. Then it went live early, nobody owned the whole flow, and from August to November about 100 commits from other teammates each added their own button. The result was a tab with many ways in and no clear path through."
       ],
       "list": {
         "title": "What I took from the summer",
@@ -69,6 +70,12 @@
           "alt": "The 59 second demo: buy, receive, hand out, count",
           "chip": "The 59-second demo",
           "aspect": "16/9"
+        },
+        {
+          "file": "/jeevy/mat-legacy-quote-sheet.webp",
+          "alt": "The 15-tab skid quote spreadsheet the shop used to track $800,036.25 of material",
+          "chip": "Before: the $800k spreadsheet",
+          "aspect": "1894/981"
         }
       ]
     },

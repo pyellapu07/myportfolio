@@ -31,32 +31,6 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
   const [active, setActive] = useState(sections[0]?.id);
   const [menu, setMenu] = useState(false);
   const lenis = useRef<Lenis | null>(null);
-  // The facts card shows only when the whole sidebar fits, so "Next case"
-  // is never pushed below the fold on a short window or a long contents list.
-  const asideRef = useRef<HTMLElement>(null);
-  const factsRef = useRef<HTMLDListElement>(null);
-  const factsH = useRef(0);
-  const [factsOn, setFactsOn] = useState(true);
-  const [compact, setCompact] = useState(false);
-  useEffect(() => {
-    const a = asideRef.current;
-    if (!a) return;
-    const fit = () => {
-      if (factsRef.current) factsH.current = factsRef.current.offsetHeight + 12;
-      setFactsOn((on) => {
-        const spare = a.clientHeight - a.scrollHeight;
-        if (on) return spare >= 0;
-        return spare >= factsH.current;
-      });
-    };
-    fit();
-    // Still too tall without the facts: drop the subtitle and kind lines too.
-    const squeeze = () => setCompact(window.innerHeight < 700 && a.scrollHeight > a.clientHeight + 1);
-    requestAnimationFrame(squeeze);
-    const ro = new ResizeObserver(() => { setCompact(false); fit(); requestAnimationFrame(squeeze); });
-    ro.observe(a);
-    return () => ro.disconnect();
-  }, []);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
@@ -134,7 +108,7 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
         </div>
 
         <div className="mx-auto flex max-w-[1680px] gap-4 px-3 pb-4 lg:px-4">
-          <aside ref={asideRef} className="sticky top-0 hidden h-screen w-[300px] shrink-0 flex-col gap-3 overflow-y-auto overscroll-contain py-4 [scrollbar-width:none] lg:flex xl:w-[330px] [&::-webkit-scrollbar]:hidden">
+          <aside className="sticky top-0 hidden h-screen w-[300px] shrink-0 flex-col gap-3 overflow-y-auto overscroll-contain py-4 [scrollbar-width:none] lg:flex xl:w-[330px] [&::-webkit-scrollbar]:hidden">
             <div className="flex shrink-0 items-center gap-4 rounded-2xl bg-white/[0.05] px-5 py-4">
               <Link href="/" className="text-[17px] font-bold tracking-tight">pradeep.</Link>
               <nav className="flex items-center gap-2 text-[13px]">
@@ -145,15 +119,11 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
             </div>
 
             <div className="mt-[clamp(12px,4.5vh,48px)] pl-5">
-              <h1 className="text-[27px] font-semibold leading-[1.12] tracking-tight">{meta.title}</h1>
-              {!compact && (
-                <>
-                  <p className="text-[27px] font-medium leading-[1.12] tracking-tight text-white/40">{meta.subtitle}</p>
-                  <p className="mt-4 text-[13px] font-medium text-white/60">
-                    {meta.kind} · {meta.year}
-                  </p>
-                </>
-              )}
+              <h1 className="text-[28px] font-normal leading-[1.15] tracking-tight">{meta.title}</h1>
+              <p className="text-[28px] font-normal leading-[1.15] tracking-tight text-white/45">{meta.subtitle}</p>
+              <p className="mt-5 text-[13px] text-white/55">
+                {meta.kind} · {meta.year}
+              </p>
             </div>
 
             <div className="relative mt-[clamp(8px,3.5vh,40px)] pl-5">
@@ -184,32 +154,39 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
               </ul>
             </div>
 
-            {factsOn && (
-            <dl ref={factsRef} className={`mt-auto grid shrink-0 grid-cols-2 gap-x-4 gap-y-3 rounded-2xl bg-white/[0.04] p-5`}>
-              {meta.facts.map((f) => (
-                <div key={f.label}>
-                  <dt className="text-[12px] text-white/40">{f.label}</dt>
-                  <dd className="mt-0.5 text-[13.5px] leading-snug text-white/85">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-            )}
-            {meta.next && (
-              <Link href={meta.next.href} className={`group flex shrink-0 items-center justify-between rounded-2xl ${factsOn ? "" : "mt-auto"} bg-white/[0.04] px-5 py-4 transition hover:bg-white/[0.08]`}>
-                <span>
-                  <span className="block text-[12px] text-white/40">Next case</span>
-                  <span className="text-[15px] font-medium">{meta.next.title}</span>
-                </span>
-                <span className="text-xl transition group-hover:translate-x-1">→</span>
-              </Link>
-            )}
           </aside>
 
-          <main id="main" className="min-w-0 flex-1 space-y-2 py-2 lg:py-4">
+          <main id="main" data-case-shell className="min-w-0 flex-1 space-y-2 py-2 lg:py-4">
             {children}
+            <CaseFooter meta={meta} />
           </main>
         </div>
       </div>
     </AccentCtx.Provider>
+  );
+}
+
+/** Credits and the way on, set quietly at the end instead of crowding the sidebar. */
+function CaseFooter({ meta }: { meta: CaseMeta }) {
+  return (
+    <footer className="grid gap-10 border-t border-white/10 px-2 pb-10 pt-6 md:grid-cols-2 md:px-6">
+      <dl className="grid grid-cols-2 gap-x-8 gap-y-5 self-start">
+        {meta.facts.map((f) => (
+          <div key={f.label}>
+            <dt className="text-[13px] text-white/40">{f.label}</dt>
+            <dd className="mt-1 text-[15px] leading-snug text-white/80">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+      {meta.next && (
+        <Link href={meta.next.href} className="group flex items-end justify-between gap-6 rounded-2xl bg-white/[0.04] p-6 transition hover:bg-white/[0.08] md:p-8">
+          <span>
+            <span className="block text-[13px] text-white/45">Next case</span>
+            <span className="mt-2 block text-[clamp(28px,3vw,40px)] font-normal leading-none tracking-tight">{meta.next.title}</span>
+          </span>
+          <span className="text-2xl transition group-hover:translate-x-1">&rarr;</span>
+        </Link>
+      )}
+    </footer>
   );
 }

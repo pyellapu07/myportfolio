@@ -479,7 +479,7 @@ export default function DeliverablesMapDashboardPage() {
             <GhostLink href="/work/jeevy-os/tasking-cpm-engine" size={14}>
               ← Previous blueprint: 05. Tasking &amp; Critical Path Scheduling
             </GhostLink>
-            <GhostLink href="/work/jeevy-os/materials-procurement" size={14}>
+            <GhostLink href="/work/jeevy-os/inventory-revamp" size={14}>
               Next blueprint: 01. Field Materials &amp; Mobile Yard Logistics →
             </GhostLink>
           </div>

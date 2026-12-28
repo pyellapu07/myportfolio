@@ -44,7 +44,7 @@ export const PROJECTS: Project[] = [
   { id: "jeevy-deliverables", title: "Deliverables map", role: "Jeevy OS", href: "/work/jeevy-os/deliverables-map-dashboard", thumb: "/thumbs/jeevy-deliverables.webp", ...JEEVY, parent: "jeevy-os" },
   { id: "jeevy-design-system", title: "Industrial design system", role: "Jeevy OS", href: "/work/jeevy-os/industrial-design-system", thumb: "/thumbs/jeevy-design-system.webp", ...JEEVY, parent: "jeevy-os" },
   { id: "jeevy-kiosk", title: "Shop kiosk", role: "Jeevy OS", href: "/work/jeevy-os/shop-kiosk-feedback", thumb: "/thumbs/jeevy-kiosk.webp", ...JEEVY, parent: "jeevy-os" },
-  { id: "jeevy-materials", title: "Materials procurement", role: "Jeevy OS", href: "/work/jeevy-os/materials-procurement", thumb: "/thumbs/jeevy-materials.webp", ...JEEVY, parent: "jeevy-os" },
+  { id: "jeevy-inventory", title: "Inventory", role: "Jeevy OS", href: "/work/jeevy-os/inventory-revamp", thumb: "/thumbs/jeevy-inventory.webp", ...JEEVY, parent: "jeevy-os" },
   { id: "jeevy-blueprint", title: "Blueprint & CAD manager", role: "Jeevy OS", href: "/work/jeevy-os/blueprint-cad-manager", thumb: "/thumbs/jeevy-blueprint.webp", ...JEEVY, parent: "jeevy-os" },
   { id: "hack4impact", title: "Hack4Impact portal", role: "Product design", href: "/work/hack4impact", thumb: "/thumbs/hack4impact.webp", ...UMD },
   { id: "terps-esports", title: "Terps Esports", role: "Creative direction", href: "/work/terps-esports", thumb: "/thumbs/terps-esports.webp", ...UMD },

@@ -15,6 +15,8 @@ export default function ScrollToTop() {
       const scrolled = window.scrollY;
       const total = document.documentElement.scrollHeight - window.innerHeight;
       if (total <= 0) return;
+      // Case studies end on their own Next case card, which this pill would cover.
+      if (document.querySelector("[data-case-shell]")) return setVisible(false);
       setVisible(scrolled / total >= 0.9);
     };
 

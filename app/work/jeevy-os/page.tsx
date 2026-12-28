@@ -41,7 +41,6 @@ const LATER = [
 ];
 
 const ENGINES = [
-  { href: "/work/jeevy-os/materials-procurement", src: "/thumbs/jeevy-materials.webp", title: "Materials and sourcing ledger", body: "Replacing an $800k spreadsheet with an append-only ledger, a $1k spend gate and four-step quantity QC." },
   { href: "/work/jeevy-os/shop-kiosk-feedback", src: "/thumbs/jeevy-kiosk.webp", title: "Shop-floor kiosk", body: "Six-digit PIN sign-in, break arithmetic that can't drift, and blocker notes for the person holding the torch." },
   { href: "/work/jeevy-os/blueprint-cad-manager", src: "/thumbs/jeevy-blueprint.webp", title: "Blueprint and CAD manager", body: "Scrapping my own prototype for the file-explorer model the shop lead actually uses, with in-browser 2D and 3D." },
   { href: "/work/jeevy-os/industrial-design-system", src: "/thumbs/jeevy-design-system.webp", title: "Industrial design system", body: "101 semantic tokens, a glare-proof surface ladder, and what migrating 31 production files taught me." },
@@ -149,7 +148,7 @@ export default function JeevyCase() {
       </Section>
 
       <Section id="engines">
-        <TextRow title="Six engines, each its own deep dive">
+        <TextRow title="The first engines, each its own deep dive">
           <p>Each engine has a full write-up with the research, the trade-offs and the screens. Start anywhere.</p>
         </TextRow>
         <Grid cols={3}>

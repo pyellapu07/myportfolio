@@ -397,7 +397,7 @@ export default function TaskingCpmEnginePage() {
               into the scheduling graph, the Gantt chart stops being a decorative presentation of the
               plan and becomes an authoritative industrial operating tool. The same instinct runs
               through the{" "}
-              <GhostLink href="/work/jeevy-os/materials-procurement">
+              <GhostLink href="/work/jeevy-os/inventory-revamp">
                 materials and procurement ledger ↗
               </GhostLink>
               , where the constraint was the receipt rather than the schedule.

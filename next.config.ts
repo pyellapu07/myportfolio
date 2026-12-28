@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
      */
     qualities: [75, 90],
   },
+  async redirects() {
+    return [
+      // The summer Materials work now lives inside the Inventory story.
+      { source: "/work/jeevy-os/materials-procurement", destination: "/work/jeevy-os/inventory-revamp", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

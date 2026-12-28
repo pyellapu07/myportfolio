@@ -265,7 +265,7 @@ export default function ShopKioskFeedbackPage() {
               <span className="text-white">Pending.</span> Requires a structured explanation note, say missing 4x gusset plates from the cutting table. The system halts the labor timer,
               flags the task, and sends a live escalation straight to the project manager&rsquo;s queue.
               Those notes are what feed the material gates in the{" "}
-              <GhostLink href="/work/jeevy-os/materials-procurement">
+              <GhostLink href="/work/jeevy-os/inventory-revamp">
                 materials ledger ↗
               </GhostLink>
               .
@@ -442,7 +442,7 @@ export default function ShopKioskFeedbackPage() {
         {/* ══ 8. BOTTOM RAIL ══ */}
         <Prose>
           <div className="flex flex-col gap-5 border-t border-white/10 pt-10">
-            <GhostLink href="/work/jeevy-os/materials-procurement" size={14}>
+            <GhostLink href="/work/jeevy-os/inventory-revamp" size={14}>
               ← Previous blueprint: 01. Materials &amp; Procurement Ledger
             </GhostLink>
             <GhostLink href="/work/jeevy-os/blueprint-cad-manager" size={14}>
