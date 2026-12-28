@@ -170,14 +170,14 @@ export default function JeevyCase() {
 
       <Section id="outcome">
         <Grid cols={3}>
-          <Stat value="273" label="Jobs run through it, 73 of them invoiced" />
-          <Stat value="$3.84M" label="Of material ordered on the active jobs" bg="#1a1a1c" />
-          <Stat value="114" label="Vendors in one directory instead of inboxes" bg={PAPER} ink="#0c0c0d" />
+          <Stat value="$6.8M" label="Contract value on the 91 active jobs it runs" />
+          <Stat value="$3.84M" label="Of material ordered through it on those jobs" bg="#1a1a1c" />
+          <Stat value="273" label="Jobs since launch, 73 of them invoiced" bg={PAPER} ink="#0c0c0d" />
         </Grid>
         <Grid cols={3}>
-          <Stat value="$283K" label="Of work outsourced to partner shops on 12 jobs" bg="#1a1a1c" />
-          <Stat value="58" label="Bids sent in by 24 people at partner shops" bg={PAPER} ink="#0c0c0d" />
-          <Stat value="364" label="Signed-in people since September, outside our test accounts" />
+          <Stat value="$283K" label="Of work sent to partner shops on 12 jobs" bg="#1a1a1c" />
+          <Stat value="58" label="Bids back from 24 people at partner shops" bg={PAPER} ink="#0c0c0d" />
+          <Stat value="364" label="People signed in since September, test accounts excluded" />
         </Grid>
         <TextRow title="What a second plant taught me">
           <p>
