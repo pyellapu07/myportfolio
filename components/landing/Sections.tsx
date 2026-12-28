@@ -18,7 +18,6 @@ const EASE = [0.16, 0.84, 0.24, 1] as const;
 
 const WRAP = "mx-auto w-full max-w-[1320px] px-5 sm:px-8";
 const KICKER = "text-[14px] font-normal text-black/50";
-const HEADLINE = "text-[clamp(2.8rem,7.6vw,7.6rem)] font-light leading-[0.92] tracking-[-0.035em]";
 
 /** Tabs that advance on their own, with a bar filling under the active one. */
 function AutoTabs({
@@ -133,8 +132,8 @@ export function Method() {
             <p className={KICKER}>How I work</p>
             <p className={`${KICKER} hidden sm:block`}>Designer, researcher, engineer</p>
           </div>
-          <h2 className={`mt-8 max-w-[11ch] ${HEADLINE}`}>
-            I own the work, <span className="text-black/45">start to ship.</span>
+          <h2 className="mt-8 max-w-[16ch] text-[clamp(2.4rem,5.2vw,5.4rem)] font-light leading-[0.95] tracking-[-0.035em]">
+            I own the work, <span className="text-black/45">from first interview to release.</span>
           </h2>
 
           <ol className="mt-auto max-w-[520px] space-y-5 lg:mt-14">

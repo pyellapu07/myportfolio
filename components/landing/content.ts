@@ -23,7 +23,7 @@ export const ROLES: Role[] = [
     lon: -97.39,
     lat: 32.35,
     years: "2026",
-    outcome: "I design the system an aerospace fabrication shop runs on. It holds 91 active jobs worth $6.8M in contract value, and $3.84M of material has been ordered through it.",
+    outcome: "The system an aerospace fabrication shop runs on, designed and led by me. It holds 91 active jobs worth $6.8M in contract value, and $3.84M of material has been ordered through it.",
   },
   {
     role: "Product Research & Designer",
@@ -32,7 +32,7 @@ export const ROLES: Role[] = [
     lon: -76.94,
     lat: 38.99,
     years: "2025–",
-    outcome: "I cut a food security bulletin from 2 to 3 analyst days to under 30 minutes, then trained 20 analysts from 9 countries to run it.",
+    outcome: "A food security bulletin that took 2 to 3 analyst days now runs in under 30 minutes. Then the lab flew me to Nairobi to train 20 analysts from 9 countries on it.",
   },
   {
     role: "Product Design & UX Research Intern",
@@ -41,7 +41,7 @@ export const ROLES: Role[] = [
     lon: -122.42,
     lat: 37.77,
     years: "2025",
-    outcome: "I was the only designer. I audited 20+ screens, tested with 12 enterprise users and shipped redesigns in React. Monthly active users grew about 16× in 2025.",
+    outcome: "Sole designer on the product. An audit of 20+ screens and tests with 12 enterprise users fed redesigns shipped in React. Monthly active users grew about 16× in 2025.",
   },
   {
     role: "UX Designer",
@@ -50,7 +50,7 @@ export const ROLES: Role[] = [
     lon: -76.94,
     lat: 38.99,
     years: "2024–25",
-    outcome: "I replaced a 33-page application with four steps that save as you go. 750+ people apply through it each year.",
+    outcome: "A 33-page application became four steps that save as you go. 750+ people apply through it each year.",
   },
   {
     role: "Technical UX Analyst",
@@ -59,7 +59,7 @@ export const ROLES: Role[] = [
     lon: 77.59,
     lat: 12.97,
     years: "2023–24",
-    outcome: "I designed diagnostic dashboards for support teams. Mean time to resolve dropped 40%.",
+    outcome: "Diagnostic dashboards for the support teams. Mean time to resolve dropped 40%.",
   },
   {
     role: "Market Research Analyst, UI/UX",
@@ -68,7 +68,7 @@ export const ROLES: Role[] = [
     lon: 72.57,
     lat: 23.02,
     years: "2022–23",
-    outcome: "I ran user interviews and competitive analysis for the product team.",
+    outcome: "User interviews and competitive analysis that shaped what the product team built next.",
   },
 ];
 
@@ -118,23 +118,23 @@ export const METHOD = [
   {
     key: "listen",
     title: "I own the problem",
-    body: "I take a product from research to launch and stay accountable for the outcome. At Jeevy I sat with the estimators first. Picking files cost them 3 to 10 minutes per quote, and they would not trust a suggested shop until they could see why.",
+    body: "From the first interview to the launch, the outcome is mine to answer for. At Jeevy that started with the estimators. Picking files cost them 3 to 10 minutes per quote, and a suggested shop meant nothing to them until they could see why.",
   },
   {
     key: "system",
     title: "I start what the business needs",
-    body: "I don't wait for a ticket. When I see something slowing the business down, I bring a plan to the stakeholders, get it on the roadmap and build it. At Jeevy that meant one design system in Figma and in code, with checks that catch contrast and spacing problems before they ship.",
+    body: "No ticket needed. When something is slowing the business down, a plan goes to the stakeholders, onto the roadmap and into the build. At Jeevy that meant one design system in Figma and in code, with checks that catch contrast and spacing problems before they ship.",
   },
   {
     key: "ship",
     title: "I lead the team through the final sprint",
-    body: "I set the scope, keep design and engineering in step, and get the release over the line. On Xylem AutoPilot, a bulletin that took 2 to 3 analyst days now runs in under 30 minutes.",
+    body: "Clear scope, design and engineering in step, and a release that actually goes out. On Xylem AutoPilot, a bulletin that took 2 to 3 analyst days now runs in under 30 minutes.",
   },
 ];
 
 /** The reel between Journey and Method: the work itself, playing. */
 export const REELS = [
-  { video: "/thumbs/jeevy-os.mp4", poster: "/thumbs/jeevy-os-poster.webp", label: "Jeevy OS", caption: "I designed it on the shop floor with the people who use it. It now runs 91 active jobs worth $6.8M in contract value." },
-  { video: "/thumbs/xylem.mp4", poster: "/thumbs/xylem-poster.webp", label: "Xylem AutoPilot", caption: "I automated the path from satellite data to a food security bulletin. Under 30 minutes, down from 2 to 3 analyst days." },
-  { video: "/thumbs/tgi.mp4", poster: "/thumbs/tgi-poster.webp", label: "TGI Crop Intelligence", caption: "I designed the workbench analysts use to check cropland estimates in Sudan, where nobody can survey the fields. It reports 12 monthly figures where there used to be one a year." },
+  { video: "/thumbs/jeevy-os.mp4", poster: "/thumbs/jeevy-os-poster.webp", label: "Jeevy OS", caption: "Designed on the shop floor, with the people who use it every day. It now runs 91 active jobs worth $6.8M in contract value." },
+  { video: "/thumbs/xylem.mp4", poster: "/thumbs/xylem-poster.webp", label: "Xylem AutoPilot", caption: "From satellite data to a food security bulletin in under 30 minutes. It used to take 2 to 3 analyst days." },
+  { video: "/thumbs/tgi.mp4", poster: "/thumbs/tgi-poster.webp", label: "TGI Crop Intelligence", caption: "In Sudan nobody can survey the fields, so analysts check cropland from orbit. This workbench gives them 12 monthly figures where there used to be one a year." },
 ];
