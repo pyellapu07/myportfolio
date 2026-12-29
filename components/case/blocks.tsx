@@ -6,6 +6,16 @@ import { animate, motion, useInView, useReducedMotion, useScroll, useTransform }
 import { useAccent } from "./CaseShell";
 
 const EASE = [0.16, 0.84, 0.24, 1] as const;
+const CARD = "#ebe6de";
+
+/** True when a tile colour is dark enough to need light type. */
+function isDark(bg: string) {
+  const m = bg.match(/^#([0-9a-f]{6})$/i);
+  if (!m) return false;
+  const n = parseInt(m[1], 16);
+  const l = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+  return l < 0.5;
+}
 
 /** A section anchor for the sidebar contents. */
 export function Section({ id, children }: { id: string; children: ReactNode }) {
@@ -22,7 +32,7 @@ export function Section({ id, children }: { id: string; children: ReactNode }) {
  */
 export function Tile({
   children,
-  bg = "#1a1a1c",
+  bg = CARD,
   className = "",
   aspect,
   style,
@@ -45,10 +55,10 @@ export function Tile({
   return (
     <motion.div
       ref={ref}
-      className={`relative overflow-hidden rounded-[12px] ${className}`}
+      className={`relative overflow-hidden rounded-[16px] ring-1 ring-inset ring-black/[0.05] ${className}`}
       style={{ background: bg, aspectRatio: aspect, ...style }}
-      initial={reduce ? false : { clipPath: "inset(14% 0% 0% 0% round 12px)", opacity: 0.2 }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0% round 12px)", opacity: 1 }}
+      initial={reduce ? false : { clipPath: "inset(14% 0% 0% 0% round 16px)", opacity: 0.2 }}
+      whileInView={{ clipPath: "inset(0% 0% 0% 0% round 16px)", opacity: 1 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 1.1, ease: EASE }}
     >
@@ -92,7 +102,7 @@ export function Media({
   return (
     <Tile bg={bg} aspect={aspect} className={className}>
       <div className="absolute inset-0" style={{ padding: pad ? `clamp(10px, 3.4vw, ${pad}px)` : 0 }}>
-        <div className={`relative h-full w-full ${frame ? "overflow-hidden rounded-[8px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.55)]" : ""}`}>
+        <div className={`relative h-full w-full ${frame ? "overflow-hidden rounded-[8px] shadow-[0_30px_80px_-24px_rgba(20,18,22,0.35)]" : ""}`}>
           {isVideo ? (
             <PausableVideo src={src} fit={fit} />
           ) : (
@@ -135,7 +145,7 @@ function PausableVideo({ src, fit }: { src: string; fit: "cover" | "contain" }) 
 export function Chip({ children, tone = "light", className = "absolute bottom-4 left-4" }: { children: ReactNode; tone?: "light" | "dark"; className?: string }) {
   const accent = useAccent();
   return (
-    <span className={`z-10 inline-flex items-stretch overflow-hidden rounded-[5px] text-[13px] font-medium ${tone === "light" ? "bg-white text-black" : "bg-black/70 text-white"} ${className}`}>
+    <span className={`z-10 inline-flex items-stretch overflow-hidden rounded-[6px] text-[13px] font-normal ${tone === "light" ? "bg-white text-black" : "bg-black/70 text-white"} ${className}`}>
       <span className="grid w-6 place-items-center" style={{ background: accent }}>
         <span className="h-1.5 w-1.5 rounded-full bg-white" />
       </span>
@@ -148,11 +158,11 @@ export function Chip({ children, tone = "light", className = "absolute bottom-4 
 export function TextRow({ title, children, kicker }: { title: ReactNode; children: ReactNode; kicker?: string }) {
   const reduce = useReducedMotion();
   return (
-    <div className="grid gap-6 border-t border-white/10 px-2 pb-16 pt-6 md:grid-cols-2 md:gap-10 md:px-6 md:pb-24">
+    <div className="grid gap-6 border-t border-black/10 px-2 pb-16 pt-6 md:grid-cols-2 md:gap-10 md:px-6 md:pb-24">
       <div>
-        {kicker && <p className="mb-2 text-[14px] font-medium text-white/45">{kicker}</p>}
+        {kicker && <p className="mb-2 text-[14px] font-light text-black/50">{kicker}</p>}
         <motion.h2
-          className="max-w-[22ch] text-[26px] font-normal leading-[1.15] tracking-tight md:text-[30px]"
+          className="max-w-[22ch] text-[28px] font-light leading-[1.12] tracking-[-0.02em] md:text-[34px]"
           initial={reduce ? false : { opacity: 0, y: 24, filter: "blur(10px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, amount: 0.5 }}
@@ -162,7 +172,7 @@ export function TextRow({ title, children, kicker }: { title: ReactNode; childre
         </motion.h2>
       </div>
       <motion.div
-        className="max-w-[58ch] space-y-5 text-[17px] leading-[1.6] text-white/70 [&_strong]:font-medium [&_strong]:text-white"
+        className="max-w-[58ch] space-y-5 text-[17px] font-light leading-[1.7] text-black/70 [&_strong]:font-normal [&_strong]:text-black"
         initial={reduce ? false : { opacity: 0, y: 24, filter: "blur(8px)" }}
         whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
         viewport={{ once: true, amount: 0.3 }}
@@ -209,10 +219,10 @@ export function Stat({ value, label, bg, ink = "#fff" }: { value: string; label:
   return (
     <Tile bg={bg ?? accent} aspect="4/3">
       <div className="@container absolute inset-0 flex flex-col justify-between p-6 md:p-8" style={{ color: ink }}>
-        <span className="text-[15px] font-medium opacity-80">{label}</span>
+        <span className="max-w-[30ch] text-[15px] font-light leading-snug opacity-80">{label}</span>
         {/* Sized to the tile, by character count, so a 2-up and a 3-up both fit. */}
         <span
-          className="whitespace-nowrap font-medium leading-[0.85] tracking-[-0.04em]"
+          className="whitespace-nowrap font-light leading-[0.85] tracking-[-0.045em]"
           style={{ fontSize: `min(148px, ${Math.min(42, 165 / Math.max(value.length, 2)).toFixed(1)}cqw)` }}
         >
           <CountUp value={value} />
@@ -229,9 +239,9 @@ export function Statement({ children, bg, ink = "#fff", note }: { children: Reac
   return (
     <Tile bg={bg ?? accent}>
       <div className="relative flex min-h-[60vh] flex-col justify-end p-6 md:p-12" style={{ color: ink }}>
-        {note && <p className="absolute left-6 top-6 max-w-[34ch] text-[15px] font-medium opacity-75 md:left-12 md:top-12">{note}</p>}
+        {note && <p className="absolute left-6 top-6 max-w-[34ch] text-[15px] font-light opacity-75 md:left-12 md:top-12">{note}</p>}
         <motion.p
-          className={`font-medium ${typeof children === "string" && children.length > 70 ? "max-w-[24ch] text-[clamp(32px,4.2vw,72px)]" : "max-w-[18ch] text-[clamp(40px,6.2vw,104px)]"}`}
+          className={`font-light ${typeof children === "string" && children.length > 70 ? "max-w-[24ch] text-[clamp(32px,4.2vw,72px)]" : "max-w-[18ch] text-[clamp(40px,6.2vw,104px)]"}`}
           style={{ lineHeight: 0.98, letterSpacing: "-0.035em" }}
           initial={reduce ? false : { y: 40, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
@@ -246,20 +256,21 @@ export function Statement({ children, bg, ink = "#fff", note }: { children: Reac
 }
 
 /** A labelled list on a dark tile: findings, principles, lessons. */
-export function ListTile({ title, items, bg = "#1a1a1c" }: { title: string; items: { head: string; body: string }[]; bg?: string }) {
+export function ListTile({ title, items, bg = CARD }: { title: string; items: { head: string; body: string }[]; bg?: string }) {
   const accent = useAccent();
+  const dark = isDark(bg);
   return (
     <Tile bg={bg} className="h-full">
-      <div className="relative p-6 md:p-8">
+      <div className={`relative p-6 md:p-8 ${dark ? "text-white" : "text-[#141216]"}`}>
         <Chip className="relative">{title}</Chip>
         <ul className="mt-6 space-y-5">
           {items.map((it) => (
-            <li key={it.head} className="border-t border-white/10 pt-4">
-              <p className="text-[18px] font-medium leading-snug">
+            <li key={it.head} className={`border-t pt-4 ${dark ? "border-white/10" : "border-black/10"}`}>
+              <p className="text-[19px] font-normal leading-snug tracking-[-0.01em]">
                 <span className="mr-2 inline-block h-2 w-2 -translate-y-0.5 rounded-full" style={{ background: accent }} />
                 {it.head}
               </p>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-white/60">{it.body}</p>
+              <p className={`mt-1.5 text-[15px] font-light leading-relaxed ${dark ? "text-white/60" : "text-black/60"}`}>{it.body}</p>
             </li>
           ))}
         </ul>
@@ -279,20 +290,20 @@ export function TryIt({ children = "Try it" }: { children?: ReactNode }) {
 }
 
 /** A picture that opens another page: the image eases in on hover, an arrow slides. */
-export function LinkTile({ href, src, title, body, bg = "#1a1a1c", tag }: { href: string; src: string; title: string; body: string; bg?: string; tag?: string }) {
+export function LinkTile({ href, src, title, body, bg = CARD, tag }: { href: string; src: string; title: string; body: string; bg?: string; tag?: string }) {
   return (
     <Tile bg={bg} className="group h-full">
-      <a href={href} className="relative flex h-full flex-col">
+      <a href={href} className={`relative flex h-full flex-col ${isDark(bg) ? "text-white" : "text-[#141216]"}`}>
         <div className="relative aspect-[16/10] overflow-hidden">
           <Image src={src} alt="" fill sizes="(min-width:1024px) 35vw, 100vw" className="object-cover object-left-top transition duration-700 ease-out group-hover:scale-[1.04]" />
           {tag && <Chip className="absolute left-3 top-3">{tag}</Chip>}
         </div>
         <div className="flex flex-1 flex-col p-5 md:p-6">
-          <p className="flex items-start justify-between gap-4 text-[19px] font-medium leading-snug tracking-tight">
+          <p className="flex items-start justify-between gap-4 text-[20px] font-normal leading-snug tracking-[-0.01em]">
             {title}
             <span className="mt-0.5 transition duration-500 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
           </p>
-          <p className="mt-2 text-[15px] leading-relaxed text-white/60">{body}</p>
+          <p className={`mt-2 text-[15px] font-light leading-relaxed ${isDark(bg) ? "text-white/60" : "text-black/60"}`}>{body}</p>
         </div>
       </a>
     </Tile>
@@ -304,22 +315,22 @@ export function Summary({ items, outcome }: { items: { label: string; value: Rea
   const reduce = useReducedMotion();
   return (
     <motion.div
-      className="grid gap-8 border-t border-white/10 px-2 pb-16 pt-6 md:grid-cols-2 md:gap-10 md:px-6 md:pb-20"
+      className="grid gap-8 border-t border-black/10 px-2 pb-16 pt-6 md:grid-cols-2 md:gap-10 md:px-6 md:pb-20"
       initial={reduce ? false : { opacity: 0, y: 24, filter: "blur(8px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.9, ease: EASE }}
     >
       {outcome ? (
-        <p className="max-w-[24ch] text-[26px] font-normal leading-[1.2] tracking-tight md:text-[30px]">{outcome}</p>
+        <p className="max-w-[24ch] text-[28px] font-light leading-[1.15] tracking-[-0.02em] md:text-[34px]">{outcome}</p>
       ) : (
         <span />
       )}
       <dl className="grid grid-cols-2 gap-x-8 gap-y-6">
         {items.map((f) => (
           <div key={f.label}>
-            <dt className="text-[13px] text-white/45">{f.label}</dt>
-            <dd className="mt-1 text-[15px] leading-snug text-white/85">{f.value}</dd>
+            <dt className="text-[13px] font-light text-black/45">{f.label}</dt>
+            <dd className="mt-1 text-[15px] font-light leading-snug text-black/85">{f.value}</dd>
           </div>
         ))}
       </dl>

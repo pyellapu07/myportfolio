@@ -5,7 +5,8 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import Lenis from "lenis";
 
-export const INK = "#0c0c0d";
+export const INK = "#141216";
+export const PAPER_BG = "#f4f1ec";
 const EASE = [0.16, 0.84, 0.24, 1] as const;
 
 export type CaseSection = { id: string; label: string };
@@ -77,14 +78,14 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
 
   return (
     <AccentCtx.Provider value={meta.accent}>
-      <div className="min-h-screen text-white" style={{ background: INK }}>
+      <div className="min-h-screen" style={{ background: PAPER_BG, color: INK }}>
         <EdgeBlur />
         {/* Phone and tablet: a slim bar that names the section and opens the contents. */}
         <div className="sticky top-0 z-40 px-3 pt-3 lg:hidden">
-          <div className="rounded-2xl bg-[#1a1a1c]/90 backdrop-blur-md">
+          <div className="rounded-2xl bg-[#f4f1ec]/90 ring-1 ring-black/[0.06] backdrop-blur-md">
             <div className="flex items-center gap-3 px-4 py-3">
               <Link href="/#work" className="text-[15px] font-normal tracking-tight">pradeep.</Link>
-              <button onClick={() => setMenu((m) => !m)} className="ml-auto flex items-center gap-2 text-[14px] text-white/80" aria-expanded={menu}>
+              <button onClick={() => setMenu((m) => !m)} className="ml-auto flex items-center gap-2 text-[14px] text-black/75" aria-expanded={menu}>
                 <span className="h-1.5 w-1.5 rounded-full" style={{ background: meta.accent }} />
                 {current?.label}
                 <motion.svg animate={{ rotate: menu ? 180 : 0 }} width="12" height="12" viewBox="0 0 12 12" fill="none" className="opacity-60">
@@ -97,7 +98,7 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
                 <motion.ul initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: 0.4, ease: EASE }} className="overflow-hidden px-4">
                   {sections.map((s) => (
                     <li key={s.id}>
-                      <button onClick={() => go(s.id)} className={`block w-full py-2 text-left text-[16px] ${s.id === active ? "text-white" : "text-white/45"}`}>{s.label}</button>
+                      <button onClick={() => go(s.id)} className={`block w-full py-2 text-left text-[16px] ${s.id === active ? "text-black" : "text-black/45"}`}>{s.label}</button>
                     </li>
                   ))}
                   <li className="h-3" />
@@ -110,26 +111,26 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
 
         <div className="mx-auto flex max-w-[1680px] gap-4 px-3 pb-4 lg:px-4">
           <aside className="sticky top-0 z-40 hidden h-screen w-[300px] shrink-0 flex-col gap-3 overflow-y-auto overscroll-contain py-4 [scrollbar-width:none] lg:flex xl:w-[330px] [&::-webkit-scrollbar]:hidden">
-            <div className="flex shrink-0 items-center gap-4 rounded-2xl bg-white/[0.05] px-5 py-4">
+            <div className="flex shrink-0 items-center gap-4 rounded-2xl bg-black/[0.04] px-5 py-4">
               <Link href="/" className="text-[17px] font-normal tracking-tight">pradeep.</Link>
               <nav className="flex items-center gap-2 text-[13px]">
-                <Link href="/#work" className="font-medium text-white/85 transition hover:text-white">Work</Link>
-                <span className="text-white/25">/</span>
-                <span className="text-white/45">{meta.title}</span>
+                <Link href="/#work" className="font-normal text-black/80 transition hover:text-black">Work</Link>
+                <span className="text-black/25">/</span>
+                <span className="text-black/45">{meta.title}</span>
               </nav>
             </div>
 
             <div className="mt-[clamp(12px,4.5vh,48px)] pl-5">
-              <h1 className="text-[28px] font-normal leading-[1.15] tracking-tight">{meta.title}</h1>
-              <p className="text-[28px] font-normal leading-[1.15] tracking-tight text-white/45">{meta.subtitle}</p>
-              <p className="mt-5 text-[13px] text-white/55">
+              <h1 className="text-[30px] font-light leading-[1.1] tracking-[-0.02em]">{meta.title}</h1>
+              <p className="text-[30px] font-light leading-[1.1] tracking-[-0.02em] text-black/45">{meta.subtitle}</p>
+              <p className="mt-5 text-[13px] font-light text-black/55">
                 {meta.kind} · {meta.year}
               </p>
             </div>
 
             <div className="relative mt-[clamp(8px,3.5vh,40px)] pl-5">
               {/* A rail that fills as you read. */}
-              <div className="absolute bottom-1 left-0 top-1 w-[3px] overflow-hidden rounded-full bg-white/[0.07]">
+              <div className="absolute bottom-1 left-0 top-1 w-[3px] overflow-hidden rounded-full bg-black/[0.07]">
                 <motion.div className="h-full w-full origin-top rounded-full" style={{ scaleY: progress, background: meta.accent }} />
               </div>
               <ul className="space-y-[clamp(0px,0.5vh,6px)]">
@@ -139,9 +140,9 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
                     <li key={s.id}>
                       <button onClick={() => go(s.id)} className="group relative flex items-center py-[3px] text-left">
                         <motion.span
-                          animate={{ x: on ? 14 : 0, color: on ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.42)" }}
+                          animate={{ x: on ? 14 : 0, color: on ? "rgba(20,18,22,1)" : "rgba(20,18,22,0.42)" }}
                           transition={{ duration: 0.5, ease: EASE }}
-                          className="text-[clamp(15px,1.9vh,17px)] group-hover:!text-white/80"
+                          className="text-[clamp(15px,1.9vh,17px)] font-light group-hover:!text-black/80"
                         >
                           {s.label}
                         </motion.span>
@@ -170,20 +171,20 @@ export default function CaseShell({ meta, sections, children }: { meta: CaseMeta
 /** Credits and the way on, set quietly at the end instead of crowding the sidebar. */
 function CaseFooter({ meta }: { meta: CaseMeta }) {
   return (
-    <footer className="grid gap-10 border-t border-white/10 px-2 pb-10 pt-6 md:grid-cols-2 md:px-6">
+    <footer className="grid gap-10 border-t border-black/10 px-2 pb-10 pt-6 md:grid-cols-2 md:px-6">
       <dl className="grid grid-cols-2 gap-x-8 gap-y-5 self-start">
         {meta.facts.map((f) => (
           <div key={f.label}>
-            <dt className="text-[13px] text-white/40">{f.label}</dt>
-            <dd className="mt-1 text-[15px] leading-snug text-white/80">{f.value}</dd>
+            <dt className="text-[13px] font-light text-black/45">{f.label}</dt>
+            <dd className="mt-1 text-[15px] font-light leading-snug text-black/80">{f.value}</dd>
           </div>
         ))}
       </dl>
       {meta.next && (
-        <Link href={meta.next.href} className="group flex items-end justify-between gap-6 rounded-2xl bg-white/[0.04] p-6 transition hover:bg-white/[0.08] md:p-8">
+        <Link href={meta.next.href} className="group flex items-end justify-between gap-6 rounded-2xl bg-black/[0.04] p-6 transition hover:bg-black/[0.07] md:p-8">
           <span>
-            <span className="block text-[13px] text-white/45">Next case</span>
-            <span className="mt-2 block text-[clamp(28px,3vw,40px)] font-normal leading-none tracking-tight">{meta.next.title}</span>
+            <span className="block text-[13px] font-light text-black/50">Next case</span>
+            <span className="mt-2 block text-[clamp(28px,3vw,40px)] font-light leading-none tracking-[-0.02em]">{meta.next.title}</span>
           </span>
           <span className="text-2xl transition group-hover:translate-x-1">&rarr;</span>
         </Link>
@@ -207,7 +208,7 @@ function EdgeBlur() {
         const mask = `linear-gradient(${dir}, transparent ${from}%, black ${Math.min(100, from + 25)}%)`;
         return <div key={b} className="absolute inset-0" style={{ backdropFilter: `blur(${b}px)`, WebkitBackdropFilter: `blur(${b}px)`, maskImage: mask, WebkitMaskImage: mask }} />;
       })}
-      <div className="absolute inset-0" style={{ background: `linear-gradient(${edge === "top" ? "to bottom" : "to top"}, ${INK}cc, transparent)` }} />
+      <div className="absolute inset-0" style={{ background: `linear-gradient(${edge === "top" ? "to bottom" : "to top"}, ${PAPER_BG}d9, transparent)` }} />
     </div>
   );
   return (
