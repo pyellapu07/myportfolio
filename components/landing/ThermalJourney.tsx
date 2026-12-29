@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 import { ROLES } from "./content";
+import { buildLandmark, landmarkFor, landmarkName } from "./landmarks";
 
 // Where I've worked, as a low flight over thermal terrain. Each role is a
 // peak along one ridge line, oldest first. Scrolling flies a drone camera from
@@ -142,8 +143,21 @@ function Terrain({
     geo.translate(((N - 1) * GAP) / 2, 0, 0);
     const pos = geo.attributes.position as THREE.BufferAttribute;
     let maxH = 0;
+    // Each summit is levelled into a small plateau for its landmark.
+    const tops = PEAKS.map((p) => height(p.x, p.z) * 0.96);
+    const level = (x: number, z: number, y: number) => {
+      for (let k = 0; k < N; k++) {
+        const d = Math.hypot(x - PEAKS[k].x, z - PEAKS[k].z);
+        if (d < 2.2) {
+          const t = Math.min(1, Math.max(0, (d - 1.3) / 0.9));
+          const f = t * t * (3 - 2 * t);
+          y = tops[k] * (1 - f) + Math.min(y, tops[k] + 0.4) * f;
+        }
+      }
+      return y;
+    };
     for (let i = 0; i < pos.count; i++) {
-      const y = height(pos.getX(i), pos.getZ(i));
+      const y = level(pos.getX(i), pos.getZ(i), height(pos.getX(i), pos.getZ(i)));
       pos.setY(i, y);
       maxH = Math.max(maxH, y);
     }
@@ -193,7 +207,9 @@ function Terrain({
           float fm = fwidth(cm);
           float major = 1.0 - smoothstep(0.0, fm * 1.6, abs(fract(cm - 0.5) - 0.5));
           vec3 ink = mix(vec3(0.75,0.72,0.95), vec3(1.0,0.95,0.85), clamp(heat*1.4,0.0,1.0));
-          col += ink * (line * 0.10 + major * 0.22) * (0.4 + heat);
+          // No contours on the levelled summits: a flat face would only shimmer.
+          float plateau = smoothstep(0.985, 0.998, vN.y);
+          col += ink * (line * 0.10 + major * 0.22) * (0.4 + heat) * (1.0 - plateau);
           // Sensor grain and distance fog.
           col += (grain(gl_FragCoord.xy + uTime) - 0.5) * 0.025;
           float dist = length(vW - uCam);
@@ -203,23 +219,16 @@ function Terrain({
     });
     scene.add(new THREE.Mesh(geo, mat));
 
-    // Survey beams: a thin column of light rising from each summit.
-    const crests = PEAKS.map((p) => new THREE.Vector3(p.x, height(p.x, p.z), p.z));
-    const beamMats: THREE.ShaderMaterial[] = [];
-    crests.forEach((c) => {
-      const bm = new THREE.ShaderMaterial({
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        uniforms: { uOn: { value: 0 } },
-        vertexShader: /* glsl */ `varying float vY; void main(){ vY = uv.y; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-        fragmentShader: /* glsl */ `uniform float uOn; varying float vY; void main(){ gl_FragColor = vec4(1.0,0.86,0.62, (1.0-vY) * 0.45 * uOn); }`,
-      });
-      beamMats.push(bm);
-      const beam = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 2.6, 1, 1), bm);
-      beam.position.set(c.x, c.y + 1.3, c.z);
-      scene.add(beam);
-      beam.onBeforeRender = () => beam.quaternion.copy(camera.quaternion);
+    // A model of each place stands on its summit, lit as the flight reaches it.
+    const crests = PEAKS.map((p, k) => new THREE.Vector3(p.x, tops[k], p.z));
+    const marks = STEPS.map((r, k) => {
+      const m = buildLandmark(landmarkFor(r.place, r.org), "#12081c", "#ffd9a0");
+      const c = crests[k];
+      m.group.scale.setScalar(/San Francisco/.test(r.place) ? 1.25 : 1.6);
+      m.group.position.set(c.x, c.y - 0.02, c.z);
+      m.group.rotation.y = -0.65;
+      scene.add(m.group);
+      return m;
     });
 
     // The flight: viewpoints off to the side of each summit, joined by a smooth path.
@@ -239,7 +248,7 @@ function Terrain({
       // On wide screens the copy sits left, so frame the summit right of centre.
       camera.clearViewOffset();
       if (w >= 1024) camera.setViewOffset(w, h, -w * 0.16, 0, w, h);
-      else camera.setViewOffset(w, h, 0, h * 0.18, w, h);
+      else camera.setViewOffset(w, h, 0, h * 0.1, w, h);
       camera.updateProjectionMatrix();
     };
     fit();
@@ -292,7 +301,9 @@ function Terrain({
       for (let i = 0; i < N; i++) {
         const target = i < here ? 0.55 : i === here ? 1 : 0;
         warmth[i] += (target - warmth[i]) * 0.05;
-        beamMats[i].uniforms.uOn.value = warmth[i];
+        marks[i].solid.opacity = Math.min(1, warmth[i] * 1.6) * 0.92;
+        marks[i].edge.opacity = Math.min(1, 0.15 + warmth[i] * 1.2);
+        marks[i].group.position.y = crests[i].y - 0.02 - (1 - Math.min(1, warmth[i] * 1.5)) * 0.25;
         // Summit labels follow their peaks on screen.
         const lab = labels.current[i];
         if (lab) {
@@ -394,6 +405,7 @@ export default function ThermalJourney() {
             >
               <span className="mr-1.5 inline-block h-1 w-1 translate-y-[-2px] rounded-full bg-[#ffd9a0]" />
               {r.place.split(",")[0]} &middot; {r.years}
+              <span className="block pl-3 text-white/45">{landmarkName(r.place, r.org)}</span>
             </div>
           ))}
         </div>
