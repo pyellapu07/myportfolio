@@ -224,7 +224,8 @@ function Terrain({
     const marks = STEPS.map((r, k) => {
       const m = buildLandmark(landmarkFor(r.place, r.org), "#12081c", "#ffd9a0");
       const c = crests[k];
-      m.group.scale.setScalar(/San Francisco/.test(r.place) ? 1.25 : 1.6);
+      m.group.userData.base = /San Francisco/.test(r.place) ? 1.25 : 1.6;
+      m.group.scale.setScalar(m.group.userData.base);
       m.group.position.set(c.x, c.y - 0.02, c.z);
       m.group.rotation.y = -0.65;
       scene.add(m.group);
@@ -250,6 +251,9 @@ function Terrain({
       if (w >= 1024) camera.setViewOffset(w, h, -w * 0.16, 0, w, h);
       else camera.setViewOffset(w, h, 0, h * 0.1, w, h);
       camera.updateProjectionMatrix();
+      // Phones frame the summits tighter, so the models come down a size.
+      const k = w < 1024 ? 0.78 : 1;
+      marks.forEach((m) => m.group.scale.setScalar(m.group.userData.base * k));
     };
     fit();
     const ro = new ResizeObserver(fit);
