@@ -4,8 +4,9 @@ import { GlareLadder, GloveTargets, SteelSchedule } from "@/components/case/jeev
 import { ReceivingVersions } from "@/components/case/jeevy/StoryFigures";
 
 const T = "#C25E43";
-const PAPER = "#f3efe9";
-const INK = "#1a1a1c";
+const PAPER = "#fbf9f5";
+const INK = "#141216";
+const CARD = "#e9e3d9";
 
 const meta: CaseMeta = {
   title: "Jeevy OS",
@@ -84,8 +85,8 @@ export default function JeevyCase() {
           </ul>
         </TextRow>
         <Grid>
-          <Media src="/jeevy/interview-groundstaff-weld-shop.jpg" alt="Field research with the crew in the welding bays" bg={INK} aspect="4/3" chip="Field research" />
-          <Media src="/jeevy/cleburne-hangar-skid-handoff.jpg" alt="A skid handoff inside the Cleburne hangar" bg={INK} aspect="4/3" chip="The hangar" />
+          <Media src="/jeevy/interview-groundstaff-weld-shop.jpg" alt="Field research with the crew in the welding bays" bg={CARD} aspect="4/3" chip="Field research" />
+          <Media src="/jeevy/cleburne-hangar-skid-handoff.jpg" alt="A skid handoff inside the Cleburne hangar" bg={CARD} aspect="4/3" chip="The hangar" />
         </Grid>
       </Section>
 
@@ -108,7 +109,7 @@ export default function JeevyCase() {
             It is slower to change than a UI rule. That is the point.
           </p>
         </TextRow>
-        <Media src="/jeevy/inventory-revamp/new-po.mp4" alt="Raising a purchase order in the current Jeevy design" bg={INK} aspect="16/9" fit="contain" chip="Raising a PO" />
+        <Media src="/jeevy/inventory-revamp/new-po.mp4" alt="Raising a purchase order in the current Jeevy design" bg={CARD} aspect="16/9" fit="contain" chip="Raising a PO" />
 
         <TextRow title="I designed for gloves and glare before I designed screens">
           <p>
@@ -122,7 +123,7 @@ export default function JeevyCase() {
           <GloveTargets />
           <GlareLadder />
         </Grid>
-        <Media src="/jeevy/ds-v11/surface-ladder-status-tints.webp" alt="The surface ladder and status tints in the current design system" bg={INK} aspect="1600/930" fit="contain" pad={20} chip="Surface ladder" />
+        <Media src="/jeevy/ds-v11/surface-ladder-status-tints.webp" alt="The surface ladder and status tints in the current design system" bg={CARD} aspect="1600/930" fit="contain" pad={20} chip="Surface ladder" />
       </Section>
 
       <Section id="product">
@@ -131,14 +132,14 @@ export default function JeevyCase() {
         </TextRow>
         <ReceivingVersions />
         <Grid>
-          <Media src="/jeevy/partner-network/pm-review-offer-held.webp" alt="A project manager reviewing a partner shop's offer" bg={INK} aspect="16/10" fit="contain" pad={16} chip="Partner offers" />
-          <Media src="/jeevy/shop-ranking/ranked-shop-picker.webp" alt="The ranked partner shop picker" bg={INK} aspect="16/10" fit="contain" pad={16} chip="Shop ranking" />
+          <Media src="/jeevy/partner-network/pm-review-offer-held.webp" alt="A project manager reviewing a partner shop's offer" bg={CARD} aspect="16/10" fit="contain" pad={16} chip="Partner offers" />
+          <Media src="/jeevy/shop-ranking/ranked-shop-picker.webp" alt="The ranked partner shop picker" bg={CARD} aspect="16/10" fit="contain" pad={16} chip="Shop ranking" />
         </Grid>
         <Grid>
-          <Media src="/jeevy/command-center/financials-pnl-dark.webp" alt="A project's live gross profit statement" bg={INK} aspect="16/10" fit="contain" pad={16} chip="Live job P&L" />
+          <Media src="/jeevy/command-center/financials-pnl-dark.webp" alt="A project's live gross profit statement" bg={CARD} aspect="16/10" fit="contain" pad={16} chip="Live job P&L" />
           <Media src="/jeevy/inventory-revamp/to-buy-by-vendor.webp" alt="Parts to buy, grouped by vendor" bg={PAPER} aspect="16/10" fit="contain" pad={16} chip="To buy, by vendor" />
         </Grid>
-        <Media src="/jeevy/my-workspace/workspace-dark-overview.webp" alt="My Workspace, the personal landing page" bg={INK} aspect="1810/611" fit="contain" pad={16} chip="My Workspace" />
+        <Media src="/jeevy/my-workspace/workspace-dark-overview.webp" alt="My Workspace, the personal landing page" bg={CARD} aspect="1810/611" fit="contain" pad={16} chip="My Workspace" />
       </Section>
 
       <Section id="results">
@@ -186,7 +187,7 @@ export default function JeevyCase() {
             { head: "BOM trees", body: "Built and tested, waiting on the shop's planning process." },
           ]}
         />
-        <Media src="/jeevy/team-onsite-cleburne.jpg" alt="Pradeep on site in Cleburne with the VP of Technology and an engineer" bg={INK} aspect="16/10" chip="On site in Cleburne" />
+        <Media src="/jeevy/team-onsite-cleburne.jpg" alt="Pradeep on site in Cleburne with the VP of Technology and an engineer" bg={CARD} aspect="16/10" chip="On site in Cleburne" />
       </Section>
     </CaseShell>
   );

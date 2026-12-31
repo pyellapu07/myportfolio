@@ -3,8 +3,9 @@ import CaseShell, { type CaseMeta } from "@/components/case/CaseShell";
 import { Grid, ListTile, Media, Section, Stat, Summary, TextRow } from "@/components/case/blocks";
 
 const V = "#7c3aed";
-const PAPER = "#f4f2fa";
-const INK = "#1a1a1c";
+const PAPER = "#fbf9f5";
+const INK = "#141216";
+const CARD = "#e9e3d9";
 const IMG = "/Marketcrunchai";
 
 const meta: CaseMeta = {
@@ -39,7 +40,7 @@ function MarketCrunchCase() {
   return (
     <CaseShell meta={meta} sections={sections}>
       <Section id="overview">
-        <Media src={`${IMG}/latest&currentanalyzepagedesignscreenrecording.gif`} alt="The redesigned Analyze page in production" bg={INK} aspect="1898/988" fit="contain" chip="Analyze page, in production" />
+        <Media src={`${IMG}/latest&currentanalyzepagedesignscreenrecording.gif`} alt="The redesigned Analyze page in production" bg={CARD} aspect="1898/988" fit="contain" chip="Analyze page, in production" />
         <Summary
           outcome="I was the only designer at an AI stock research startup. I redesigned its core pages around one question: can I trust this prediction?"
           items={[
@@ -100,7 +101,7 @@ function MarketCrunchCase() {
           </p>
         </TextRow>
         <Grid>
-          <Media src={`${IMG}/hitratecloseupview.gif`} alt="The Hit Rate component in the live product" bg={INK} aspect="1900/908" fit="contain" chip="Hit Rate, live" />
+          <Media src={`${IMG}/hitratecloseupview.gif`} alt="The Hit Rate component in the live product" bg={CARD} aspect="1900/908" fit="contain" chip="Hit Rate, live" />
           <Media src={`${IMG}/hitratecomponents.png`} alt="Hit Rate component variants" bg={PAPER} aspect="1900/908" fit="contain" pad={20} chip="Hit Rate variants" />
         </Grid>
 
@@ -113,7 +114,7 @@ function MarketCrunchCase() {
           </p>
         </TextRow>
         <Media src={`${IMG}/tickerbarcomparisionoldvsnew.png`} alt="The ticker bar before and after the redesign" bg={PAPER} aspect="1627/502" fit="contain" pad={20} chip="Ticker bar, before and after" />
-        <Media src={`${IMG}/Analyzepage - Desktopproposeddesignv1.png`} alt="The redesigned Analyze page on desktop" bg={INK} aspect="2115/1101" fit="contain" pad={16} chip="Analyze page, desktop" />
+        <Media src={`${IMG}/Analyzepage - Desktopproposeddesignv1.png`} alt="The redesigned Analyze page on desktop" bg={CARD} aspect="2115/1101" fit="contain" pad={16} chip="Analyze page, desktop" />
 
         <TextRow title="I gave mobile a persistent bottom tab bar">
           <p>
@@ -125,7 +126,7 @@ function MarketCrunchCase() {
         </TextRow>
         <Grid>
           <Media src={`${IMG}/oldtonewcomparisionofbottomnavmobileview.png`} alt="Mobile navigation before and after the bottom tab bar" bg={PAPER} aspect="4/5" fit="contain" pad={20} chip="Mobile navigation, before and after" />
-          <Media src={`${IMG}/latestviewanalyzepagemobileprototypevideo.gif`} alt="The mobile Analyze page prototype with the bottom tab bar" bg={INK} aspect="4/5" fit="contain" pad={20} chip="Mobile prototype" />
+          <Media src={`${IMG}/latestviewanalyzepagemobileprototypevideo.gif`} alt="The mobile Analyze page prototype with the bottom tab bar" bg={CARD} aspect="4/5" fit="contain" pad={20} chip="Mobile prototype" />
         </Grid>
       </Section>
 
@@ -135,9 +136,9 @@ function MarketCrunchCase() {
             I built part of this myself in React, using Cursor, and handed the rest to engineering through Figma Dev Mode. Each component had its states documented: default, hover, active, disabled and error. The left navigation and the Analyze page went to production. The AI Picks layouts and the payments flow were proposals.
           </p>
         </TextRow>
-        <Media src={`${IMG}/navbarnewdesignlivescreenrecording.gif`} alt="The redesigned left navigation in production" bg={INK} aspect="1900/908" fit="contain" chip="Left navigation, in production" />
+        <Media src={`${IMG}/navbarnewdesignlivescreenrecording.gif`} alt="The redesigned left navigation in production" bg={CARD} aspect="1900/908" fit="contain" chip="Left navigation, in production" />
         <Grid>
-          <Media src={`${IMG}/Marcwindowopenlatest&current.gif`} alt="The Marc AI chat window opening in the product" bg={INK} aspect="1898/908" fit="contain" chip="Marc AI chat" />
+          <Media src={`${IMG}/Marcwindowopenlatest&current.gif`} alt="The Marc AI chat window opening in the product" bg={CARD} aspect="1898/908" fit="contain" chip="Marc AI chat" />
           <Media src={`${IMG}/oldtonewcomparisionofmostviewedmobileview.png`} alt="The Most Viewed table on mobile, before and after" bg={PAPER} aspect="2960/2584" fit="contain" pad={16} chip="Most Viewed, before and after" />
         </Grid>
         <TextRow title="Marc, the AI assistant, needed a face people would trust with money">
@@ -146,7 +147,7 @@ function MarketCrunchCase() {
           </p>
         </TextRow>
         <Grid>
-          <Media src={`${IMG}/AI Picks- Desktopproposeddesignv1.png`} alt="Proposed AI Picks page with gated content" bg={INK} aspect="2036/1024" fit="contain" pad={12} chip="AI Picks, proposal" />
+          <Media src={`${IMG}/AI Picks- Desktopproposeddesignv1.png`} alt="Proposed AI Picks page with gated content" bg={CARD} aspect="2036/1024" fit="contain" pad={12} chip="AI Picks, proposal" />
           <Media src={`${IMG}/leftnav_upgradetopro_card.png`} alt="The Upgrade to Pro card in the left navigation" bg={PAPER} aspect="1623/1350" fit="contain" pad={16} chip="Upgrade card" />
         </Grid>
         <Media src={`${IMG}/Components.png`} alt="The MarketCrunch component library" bg={PAPER} aspect="4838/1887" fit="contain" pad={20} chip="Component library" />

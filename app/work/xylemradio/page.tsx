@@ -9,7 +9,8 @@ export const metadata: Metadata = {
 };
 
 const Y = "#f5b70a";
-const INK = "#1a1a1c";
+const INK = "#141216";
+const CARD = "#e9e3d9";
 const LIVE_URL = "https://xylem-lab.github.io/xylemradio/";
 
 const meta: CaseMeta = {

@@ -2,8 +2,9 @@ import CaseShell, { type CaseMeta } from "@/components/case/CaseShell";
 import { Grid, ListTile, Media, Section, Stat, Summary, TextRow } from "@/components/case/blocks";
 
 const T = "#6366F1";
-const PAPER = "#f5f5f7";
-const INK = "#1a1a1c";
+const PAPER = "#fbf9f5";
+const INK = "#141216";
+const CARD = "#e9e3d9";
 const FD = "/Faculty Dashboard";
 
 const meta: CaseMeta = {
@@ -161,7 +162,7 @@ export default function WorkflowCase() {
             { head: "Validation", body: "The concept has not been usability tested with faculty." },
           ]}
         />
-        <Media src={`${FD}/pictureduringthewallwalkactivityofourproject.png`} alt="The team during the affinity wall walk" bg={INK} aspect="720/531" chip="The wall walk" />
+        <Media src={`${FD}/pictureduringthewallwalkactivityofourproject.png`} alt="The team during the affinity wall walk" bg={CARD} aspect="720/531" chip="The wall walk" />
       </Section>
     </CaseShell>
   );

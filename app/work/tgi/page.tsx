@@ -5,7 +5,8 @@ import { OneWrongLabel, SeasonScrubber } from "@/components/case/tgi/Interactive
 
 const LEAF = "#3B6B22";
 const SAND = "#efe9dc";
-const INK = "#1a1a1c";
+const INK = "#141216";
+const CARD = "#e9e3d9";
 const LIVE_URL = "https://tgi-gifs-ui.vercel.app/";
 
 const meta: CaseMeta = {
@@ -37,7 +38,7 @@ export default function TgiPage() {
       note={
         <>
           This case study is shared on request.{" "}
-          <a href="mailto:pyellapu@umd.edu" className="text-primary underline underline-offset-2 transition-opacity hover:opacity-75">
+          <a href="mailto:pyellapu@umd.edu" className="text-black underline decoration-black/25 underline-offset-4 transition hover:decoration-black">
             Reach out
           </a>{" "}
           for access.
@@ -94,7 +95,7 @@ function TgiCase() {
         </TextRow>
         <Grid>
           <Media src="/tgi/fig-4-1-planet-basic-ux-failure.webp" alt="A competitor's research assistant showing a figure with no interval" bg={SAND} aspect="16/10" fit="contain" pad={24} chip="Before: a figure with no interval" />
-          <Media src="/tgi/fig-1-1-conflict-background.webp" alt="Conflict background in Al Jazirah" bg={INK} aspect="16/10" fit="contain" pad={24} chip="Why there are no field surveys" />
+          <Media src="/tgi/fig-1-1-conflict-background.webp" alt="Conflict background in Al Jazirah" bg={CARD} aspect="16/10" fit="contain" pad={24} chip="Why there are no field surveys" />
         </Grid>
       </Section>
 
@@ -109,7 +110,7 @@ function TgiCase() {
             <li><strong>Accessibility as a gate.</strong> A build fails if any text pair drops below WCAG AA in either theme.</li>
           </ul>
         </TextRow>
-        <Media src="/tgi/02-workspace-persona.webp" alt="The persona switcher from an early build" bg={INK} aspect="16/10" fit="contain" pad={24} frame chip="Early build: pick a reader first" />
+        <Media src="/tgi/02-workspace-persona.webp" alt="The persona switcher from an early build" bg={CARD} aspect="16/10" fit="contain" pad={24} frame chip="Early build: pick a reader first" />
       </Section>
 
       <Section id="decisions">
@@ -162,12 +163,12 @@ function TgiCase() {
           </p>
           <p>Figures use tabular digits, so 1.04M can become 1.75M without the column moving.</p>
         </TextRow>
-        <Media src="/tgi/01-hero-full-platform.webp" alt="The full platform: command bar, map of reference pins, decision column" bg={INK} aspect="16/10" fit="contain" pad={36} frame chip="The workbench" />
-        <Media src="/tgi/03-unified-command-bar.webp" alt="The unified command bar" bg={INK} aspect="21/4" fit="contain" pad={28} chip="Where, When, What, Status" />
+        <Media src="/tgi/01-hero-full-platform.webp" alt="The full platform: command bar, map of reference pins, decision column" bg={CARD} aspect="16/10" fit="contain" pad={36} frame chip="The workbench" />
+        <Media src="/tgi/03-unified-command-bar.webp" alt="The unified command bar" bg={CARD} aspect="21/4" fit="contain" pad={28} chip="Where, When, What, Status" />
         <SeasonScrubber />
         <Grid>
-          <Media src="/tgi/04b-visual-verification-swipe.webp" alt="Swipe compare between 2022 and 2024 imagery" bg={INK} aspect="16/10" fit="contain" pad={20} chip="Swipe compare, 2022 to 2024" />
-          <Media src="/tgi/12-ceo-upload-loaded.webp" alt="A Collect Earth Online upload parsed in the browser" bg={INK} aspect="16/10" fit="contain" pad={20} chip="Field data, parsed on the device" />
+          <Media src="/tgi/04b-visual-verification-swipe.webp" alt="Swipe compare between 2022 and 2024 imagery" bg={CARD} aspect="16/10" fit="contain" pad={20} chip="Swipe compare, 2022 to 2024" />
+          <Media src="/tgi/12-ceo-upload-loaded.webp" alt="A Collect Earth Online upload parsed in the browser" bg={CARD} aspect="16/10" fit="contain" pad={20} chip="Field data, parsed on the device" />
           <Media src="/tgi/card-map-pins.webp" alt="Map pin states with a darker stroke and an amber ring for high uncertainty" bg={SAND} aspect="16/10" fit="contain" pad={20} chip="Pins that pass 3:1 contrast" />
           <Media src="/tgi/card-ask-do-chips.webp" alt="Ask chips lead with a sparkle, Do chips end with an arrow" bg={SAND} aspect="16/10" fit="contain" pad={20} chip="Ask and Do chips" />
         </Grid>
@@ -186,7 +187,7 @@ function TgiCase() {
             The research lead rated the compare slider above their own Sudan tool: &ldquo;This helps me so much.&rdquo; I make no dollar claim. The workbench measures cropland area, not yield or outcomes. Operational hand-off is planned for August 2027.
           </p>
         </TextRow>
-        <Media src="/tgi/17-production-492-in-season.webp" alt="492 reference pins over Al Jazirah in September 2022, with the month dock" bg={INK} aspect="10/9" fit="contain" pad={32} frame chip="492 reference points, September 2022" />
+        <Media src="/tgi/17-production-492-in-season.webp" alt="492 reference pins over Al Jazirah in September 2022, with the month dock" bg={CARD} aspect="10/9" fit="contain" pad={32} frame chip="492 reference points, September 2022" />
       </Section>
 
       <Section id="reflection">

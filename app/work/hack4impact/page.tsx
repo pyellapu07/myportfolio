@@ -3,8 +3,9 @@ import { Grid, ListTile, Media, Section, Stat, Summary, TextRow } from "@/compon
 import { EntryRouter, FormCompressor, PillPicker } from "@/components/case/hack4impact/Interactives";
 
 const BLUE = "#3651e6";
-const INK = "#1a1a1c";
-const PAPER = "#f3efe9";
+const INK = "#141216";
+const CARD = "#e9e3d9";
+const PAPER = "#fbf9f5";
 
 const meta: CaseMeta = {
   title: "Hack4Impact",
@@ -105,7 +106,7 @@ export default function Hack4ImpactCase() {
         </TextRow>
         <Grid>
           <Media src="/hack4impact/latestversion Status Page__active.png" alt="Status page, active" bg="#e9e6e1" aspect="4/3" fit="contain" pad={28} chip="Status, active" />
-          <Media src="/hack4impact/latestversion Status Page__inactive.png" alt="Status page, inactive" bg={INK} aspect="4/3" fit="contain" pad={28} chip="Status, inactive" />
+          <Media src="/hack4impact/latestversion Status Page__inactive.png" alt="Status page, inactive" bg={CARD} aspect="4/3" fit="contain" pad={28} chip="Status, inactive" />
         </Grid>
       </Section>
 
@@ -147,7 +148,7 @@ export default function Hack4ImpactCase() {
             { head: "Reviewer dashboard", body: "The component library is built to cover it." },
           ]}
         />
-        <Media src="/hack4impact/team picture.png" alt="The Hack4Impact team" bg={INK} aspect="16/9" fit="cover" chip="The team" />
+        <Media src="/hack4impact/team picture.png" alt="The Hack4Impact team" bg={CARD} aspect="16/9" fit="cover" chip="The team" />
       </Section>
     </CaseShell>
   );

@@ -2,8 +2,9 @@ import CaseShell, { type CaseMeta } from "@/components/case/CaseShell";
 import { Grid, ListTile, Media, Section, Stat, Summary, TextRow } from "@/components/case/blocks";
 
 const T = "#4F46E5";
-const PAPER = "#f5f5f7";
-const INK = "#1a1a1c";
+const PAPER = "#fbf9f5";
+const INK = "#141216";
+const CARD = "#e9e3d9";
 
 const meta: CaseMeta = {
   title: "Transurban Express Lanes",
@@ -70,7 +71,7 @@ export default function TransurbanCase() {
             <li><strong>A policy audience.</strong> Findings went to a product and policy team who think in collections and retention, not heuristics.</li>
           </ul>
         </TextRow>
-        <Media src="/transurban/researchplanonboard1.png" alt="The research plan on a whiteboard at the Transurban office on day one" bg={INK} aspect="4/3" chip="Day one research plan" />
+        <Media src="/transurban/researchplanonboard1.png" alt="The research plan on a whiteboard at the Transurban office on day one" bg={CARD} aspect="4/3" chip="Day one research plan" />
       </Section>
 
       <Section id="decisions">
@@ -82,7 +83,7 @@ export default function TransurbanCase() {
             The trade-off was less room for surprises in the interviews. In return, eight sessions went to the problems most people had, instead of the ones I guessed.
           </p>
         </TextRow>
-        <Media src="/transurban/affinitymapping on board.png" alt="Affinity map built from 8 interviews and 127 survey responses" bg={INK} aspect="4/3" chip="Affinity map" />
+        <Media src="/transurban/affinitymapping on board.png" alt="Affinity map built from 8 interviews and 127 survey responses" bg={CARD} aspect="4/3" chip="Affinity map" />
 
         <TextRow title="I treated the letters, signs and install sheet as test material">
           <p>
@@ -134,7 +135,7 @@ export default function TransurbanCase() {
         />
         <Grid>
           <Media src="/transurban/bettertransponderdesign.png" alt="My recommended transponder placement guide" bg={PAPER} aspect="665/383" fit="contain" pad={20} chip="Recommended install guide" />
-          <Media src="/transurban/megivingpresentationtostakeholders.jpeg" alt="Presenting findings to the Transurban team in Virginia" bg={INK} aspect="665/383" chip="Presenting in Virginia" />
+          <Media src="/transurban/megivingpresentationtostakeholders.jpeg" alt="Presenting findings to the Transurban team in Virginia" bg={CARD} aspect="665/383" chip="Presenting in Virginia" />
         </Grid>
       </Section>
 
@@ -155,7 +156,7 @@ export default function TransurbanCase() {
             The materials were the best data we had. A penalty letter on the table said more than an hour of interview notes. Next time I would ask for read-failure logs from the gantries and the unopened-letter rate, so the findings had Transurban&rsquo;s own numbers behind them. I would also test a rewritten letter before presenting, not only describe one.
           </p>
         </TextRow>
-        <Media src="/transurban/teampicture.png" alt="The Usabilathon team at Transurban's Virginia offices" bg={INK} aspect="4/3" chip="The Usabilathon team" />
+        <Media src="/transurban/teampicture.png" alt="The Usabilathon team at Transurban's Virginia offices" bg={CARD} aspect="4/3" chip="The Usabilathon team" />
       </Section>
     </CaseShell>
   );

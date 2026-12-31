@@ -29,8 +29,8 @@ export type Story = {
 };
 
 const T = "#C25E43";
-const PAPER = "#f3efe9";
-const BGS = [PAPER, "#1a1a1c", "#ffffff", "#1a1a1c"];
+const PAPER = "#fbf9f5";
+const BGS = ["#e9e3d9", PAPER, "#efe4d8", PAPER];
 
 function wide(a?: string) {
   if (!a) return false;
@@ -75,7 +75,7 @@ export default function StoryPage({ story, next }: { story: Story; next?: { href
             {si === 0 && stats.length > 0 && (
               <div className={`grid gap-2 ${stats.length === 3 ? "md:grid-cols-3" : stats.length === 2 ? "md:grid-cols-2" : ""}`}>
                 {stats.map((st, i) => (
-                  <Stat key={st.label} value={st.value} label={st.label} bg={[T, "#1a1a1c", PAPER][i % 3]} ink={i % 3 === 2 ? "#0c0c0d" : "#fff"} />
+                  <Stat key={st.label} value={st.value} label={st.label} bg={[T, "#141216", PAPER][i % 3]} ink={i % 3 === 2 ? "#0c0c0d" : "#fff"} />
                 ))}
               </div>
             )}

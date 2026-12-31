@@ -377,7 +377,7 @@ export function ReceivingVersions() {
   const [i, setI] = useState(VERSIONS.length - 1);
   const v = VERSIONS[i];
   return (
-    <Tile bg="#1a1a1c">
+    <Tile bg="#141216">
       <div className="flex flex-col gap-5 p-5 md:p-8">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Receiving, version history">
           {VERSIONS.map((x, k) => (

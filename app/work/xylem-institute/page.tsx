@@ -3,8 +3,9 @@ import CaseShell, { type CaseMeta } from "@/components/case/CaseShell";
 import { Grid, ListTile, Media, Section, Stat, Summary, TextRow } from "@/components/case/blocks";
 
 const C = "#D97352";
-const PAPER = "#f2efe8";
-const INK = "#1a1a1c";
+const PAPER = "#fbf9f5";
+const INK = "#141216";
+const CARD = "#e9e3d9";
 const IMG = "/xylem-autopilot";
 const TRAINING_URL = "https://xylem-lab.github.io/agra_rfbs_training/kenya2026.html";
 
@@ -40,7 +41,7 @@ function XylemCase() {
   return (
     <CaseShell meta={meta} sections={sections}>
       <Section id="overview">
-        <Media src={`${IMG}/01-nairobi-live-demo.webp`} alt="Presenting the AutoPilot pipeline to partner analysts in Nairobi, with the notebook on a large screen" bg={INK} aspect="2000/1334" chip="Nairobi, March 2026" />
+        <Media src={`${IMG}/01-nairobi-live-demo.webp`} alt="Presenting the AutoPilot pipeline to partner analysts in Nairobi, with the notebook on a large screen" bg={CARD} aspect="2000/1334" chip="Nairobi, March 2026" />
         <Summary
           outcome="I designed and built the pipeline that turns monthly crop forecasts into food security bulletins for six African countries. A country bulletin went from 2 to 3 analyst days to under 30 minutes."
           items={[
@@ -74,7 +75,7 @@ function XylemCase() {
         </TextRow>
         <Grid>
           <Media src={`${IMG}/03-fifty-maps-november.webp`} alt="A folder of about fifty map images for the November 2025 cycle" bg={PAPER} aspect="1676/1324" fit="contain" pad={16} chip="Before: 50 maps, made by hand" />
-          <Media src={`${IMG}/02-qgis-manual-styling.webp`} alt="A Kenya yield raster in QGIS with hand-placed county labels" bg={INK} aspect="2000/1126" fit="contain" chip="Before: styling in QGIS" />
+          <Media src={`${IMG}/02-qgis-manual-styling.webp`} alt="A Kenya yield raster in QGIS with hand-placed county labels" bg={CARD} aspect="2000/1126" fit="contain" chip="Before: styling in QGIS" />
         </Grid>
       </Section>
 
@@ -124,7 +125,7 @@ function XylemCase() {
             Most of the two hours is Earth Engine exporting on its own servers. The operator&rsquo;s attention is needed for about 20 minutes.
           </p>
         </TextRow>
-        <Media src={`${IMG}/05-colab-five-cell-notebook.webp`} alt="The Colab notebook form for folders, month, filter mode and the Tanzania season override" bg={INK} aspect="2000/1082" fit="contain" chip="The map cell's form" />
+        <Media src={`${IMG}/05-colab-five-cell-notebook.webp`} alt="The Colab notebook form for folders, month, filter mode and the Tanzania season override" bg={CARD} aspect="2000/1082" fit="contain" chip="The map cell's form" />
       </Section>
 
       <Section id="product">
@@ -136,16 +137,16 @@ function XylemCase() {
             Every bar carries a min to max whisker, and every region gets a condition badge: Exceptional, Favorable, Watch or Poor. Each badge maps to a ministry action. The bulletin is one HTML file that opens offline from a ZIP.
           </p>
         </TextRow>
-        <Media src={`${IMG}/20-bulletin-header-tabs.webp`} alt="The bulletin header with tabs for Overview, Executive Summary, each country and Appendix" bg={INK} aspect="2000/1250" fit="contain" chip="Tabs as the disclosure model" />
+        <Media src={`${IMG}/20-bulletin-header-tabs.webp`} alt="The bulletin header with tabs for Overview, Executive Summary, each country and Appendix" bg={CARD} aspect="2000/1250" fit="contain" chip="Tabs as the disclosure model" />
         <Grid>
           <Media src={`${IMG}/13-umd-usda-fao-chart.webp`} alt="Production by country from USDA, FAO and UMD, with whiskers on the UMD bars" bg={PAPER} aspect="874/461" fit="contain" pad={16} chip="UMD beside USDA and FAO" />
           <Media src={`${IMG}/10-tanzania-production-whiskers.webp`} alt="Tanzania production by region with min to max whiskers" bg={PAPER} aspect="1500/900" fit="contain" pad={16} chip="Whisker length is the uncertainty" />
         </Grid>
         <Grid>
-          <Media src={`${IMG}/21-bulletin-regional-chart-maize.webp`} alt="Tanzania regional chart for maize, top five regions" bg={INK} aspect="1470/1052" fit="contain" chip="Regional chart, maize" />
-          <Media src={`${IMG}/22-bulletin-regional-chart-beans-empty.webp`} alt="The same chart for beans, with flat bars" bg={INK} aspect="1470/1052" fit="contain" chip="Beans: Tanzania reports no area" />
+          <Media src={`${IMG}/21-bulletin-regional-chart-maize.webp`} alt="Tanzania regional chart for maize, top five regions" bg={CARD} aspect="1470/1052" fit="contain" chip="Regional chart, maize" />
+          <Media src={`${IMG}/22-bulletin-regional-chart-beans-empty.webp`} alt="The same chart for beans, with flat bars" bg={CARD} aspect="1470/1052" fit="contain" chip="Beans: Tanzania reports no area" />
         </Grid>
-        <Media src={`${IMG}/23-bulletin-regional-table.webp`} alt="Tanzania regional table with crop and condition filters and a CSV download" bg={INK} aspect="1794/930" fit="contain" chip="The analyst layer" />
+        <Media src={`${IMG}/23-bulletin-regional-table.webp`} alt="Tanzania regional table with crop and condition filters and a CSV download" bg={CARD} aspect="1794/930" fit="contain" chip="The analyst layer" />
       </Section>
 
       <Section id="results">
@@ -161,8 +162,8 @@ function XylemCase() {
           </p>
         </TextRow>
         <Grid>
-          <Media src={`${IMG}/24-nairobi-hands-on.webp`} alt="Partner analysts running the pipeline on their own laptops" bg={INK} aspect="2000/1334" chip="Every analyst on their own laptop" />
-          <Media src={`${IMG}/27-nairobi-cohort.webp`} alt="The workshop cohort of analysts and facilitators" bg={INK} aspect="2000/1334" chip="The Nairobi cohort" />
+          <Media src={`${IMG}/24-nairobi-hands-on.webp`} alt="Partner analysts running the pipeline on their own laptops" bg={CARD} aspect="2000/1334" chip="Every analyst on their own laptop" />
+          <Media src={`${IMG}/27-nairobi-cohort.webp`} alt="The workshop cohort of analysts and facilitators" bg={CARD} aspect="2000/1334" chip="The Nairobi cohort" />
         </Grid>
         <Grid>
           <Media src={`${IMG}/17-policy-brief-1-cover.webp`} alt="Cover of the policy brief on data gaps in EO and ML tools" bg={PAPER} aspect="4/5" fit="contain" pad={20} chip="Brief 1: data gaps" />

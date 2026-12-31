@@ -3,8 +3,9 @@ import { Chip, Grid, ListTile, Media, Section, Stat, Summary, TextRow } from "@/
 
 const RED = "#E21833";
 const GOLD = "#FFD200";
-const INK = "#1a1a1c";
-const PAPER = "#f3f1ee";
+const INK = "#141216";
+const CARD = "#e9e3d9";
+const PAPER = "#fbf9f5";
 
 const meta: CaseMeta = {
   title: "Terps Esports",
@@ -40,7 +41,7 @@ export default function TerpsEsportsCase() {
   return (
     <CaseShell meta={meta} sections={sections}>
       <Section id="overview">
-        <Media src="/Esports/displaygif.gif" alt="Terps Esports game day graphics and crew" bg={INK} aspect="3/2" chip="Terps Esports" />
+        <Media src="/Esports/displaygif.gif" alt="Terps Esports game day graphics and crew" bg={CARD} aspect="3/2" chip="Terps Esports" />
         <Summary
           outcome="I turned Terps Esports from one-off match graphics into one brand, and directed a green-screen intro film for the Co-Ed Valorant team."
           items={[
@@ -68,7 +69,7 @@ export default function TerpsEsportsCase() {
             Fans, alumni and donors saw a stream of posts with no shared look. The team photos were static and looked the same from season to season. The creative director put the question plainly: what makes Terps Esports recognisable at a glance?
           </p>
         </TextRow>
-        <Media src="/Esports/Val UMD COach Interview thumbnail.png" alt="An early game day thumbnail for the Valorant team" bg={INK} aspect="16/9" chip="An early match graphic" />
+        <Media src="/Esports/Val UMD COach Interview thumbnail.png" alt="An early game day thumbnail for the Valorant team" bg={CARD} aspect="16/9" chip="An early match graphic" />
       </Section>
 
       <Section id="constraints">
@@ -92,8 +93,8 @@ export default function TerpsEsportsCase() {
           </p>
         </TextRow>
         <Grid>
-          <Media src="/Esports/valorant premier 2_1.5x_2x.jpg" alt="Valorant Premier match graphic" bg={INK} aspect="16/9" chip="Valorant Premier" />
-          <Media src="/Esports/hype up overwatch bec2_1.5x.png" alt="Overwatch hype graphic" bg={INK} aspect="16/9" chip="Overwatch hype post" />
+          <Media src="/Esports/valorant premier 2_1.5x_2x.jpg" alt="Valorant Premier match graphic" bg={CARD} aspect="16/9" chip="Valorant Premier" />
+          <Media src="/Esports/hype up overwatch bec2_1.5x.png" alt="Overwatch hype graphic" bg={CARD} aspect="16/9" chip="Overwatch hype post" />
         </Grid>
 
         <TextRow title="I turned the team photo shoot into a short film">
@@ -115,12 +116,12 @@ export default function TerpsEsportsCase() {
         </TextRow>
         <Embed src="https://docs.google.com/presentation/d/1w58d4kyFiArqaRsV-YmZ8QnDTc5l8eqx7KAlmoCmkr0/embed?start=false&loop=false&delayms=4000" title="Co-Ed Valorant intro storyboard" chip="The storyboard" />
         <Grid>
-          <Media src="/Esports/Explaiing Seth about the player positions while doing a mock with him (me and seth in the frame).mp4" alt="Walking the videographer through player positions during a mock take" bg={INK} aspect="16/9" chip="Blocking a mock take" />
-          <Media src="/Esports/in the frame is AnPhu where I'm holding the camera doing mock shooting.mp4" alt="A test shot with one of the players" bg={INK} aspect="16/9" chip="Test shot" />
+          <Media src="/Esports/Explaiing Seth about the player positions while doing a mock with him (me and seth in the frame).mp4" alt="Walking the videographer through player positions during a mock take" bg={CARD} aspect="16/9" chip="Blocking a mock take" />
+          <Media src="/Esports/in the frame is AnPhu where I'm holding the camera doing mock shooting.mp4" alt="A test shot with one of the players" bg={CARD} aspect="16/9" chip="Test shot" />
         </Grid>
         <Grid>
-          <Media src="/Esports/me explaining seth the camera man for the camera angles.jpeg" alt="Explaining camera angles to the videographer" bg={INK} aspect="3/2" chip="Setting camera angles" />
-          <Media src="/Esports/Me hustling days and nights editing the footage from the office post production.jpeg" alt="Editing the footage in the office" bg={INK} aspect="3/2" chip="The edit" />
+          <Media src="/Esports/me explaining seth the camera man for the camera angles.jpeg" alt="Explaining camera angles to the videographer" bg={CARD} aspect="3/2" chip="Setting camera angles" />
+          <Media src="/Esports/Me hustling days and nights editing the footage from the office post production.jpeg" alt="Editing the footage in the office" bg={CARD} aspect="3/2" chip="The edit" />
         </Grid>
       </Section>
 
@@ -134,9 +135,9 @@ export default function TerpsEsportsCase() {
           <Embed src="https://www.youtube.com/embed/l4u8BRluzqM" title="UMD Giving Day campaign video" chip="Giving Day video" aspect="4/5" />
         </Grid>
         <Grid cols={3}>
-          <Media src="/Esports/rl-grand-champions-poster.webp" alt="Rocket League LAN event poster" bg={INK} aspect="16/9" chip="Rocket League LAN" />
-          <Media src="/Esports/NJC valorant thumbnail_1.5x.png" alt="NJC Valorant thumbnail" bg={INK} aspect="16/9" chip="NJC Valorant" />
-          <Media src="/Esports/thumbnail RL6_2x.png" alt="Rocket League match thumbnail" bg={INK} aspect="16/9" chip="Rocket League" />
+          <Media src="/Esports/rl-grand-champions-poster.webp" alt="Rocket League LAN event poster" bg={CARD} aspect="16/9" chip="Rocket League LAN" />
+          <Media src="/Esports/NJC valorant thumbnail_1.5x.png" alt="NJC Valorant thumbnail" bg={CARD} aspect="16/9" chip="NJC Valorant" />
+          <Media src="/Esports/thumbnail RL6_2x.png" alt="Rocket League match thumbnail" bg={CARD} aspect="16/9" chip="Rocket League" />
         </Grid>
       </Section>
 
@@ -168,7 +169,7 @@ export default function TerpsEsportsCase() {
             { head: "Newsletters", body: "Seasonal issues continue, with director's notes, results and upcoming events." },
           ]}
         />
-        <Media src="/Esports/TeamPicturewiththecrew.jpg" alt="The crew after the green screen shoot" bg={INK} aspect="3/2" chip="The crew, after six hours of green screen" />
+        <Media src="/Esports/TeamPicturewiththecrew.jpg" alt="The crew after the green screen shoot" bg={CARD} aspect="3/2" chip="The crew, after six hours of green screen" />
       </Section>
     </CaseShell>
   );
